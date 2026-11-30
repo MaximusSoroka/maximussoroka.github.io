@@ -2,7 +2,7 @@
 
 Static website: an honest, sourced recommendation of n8n, plus a directory of 19 automation and AI-agent tools. English is primary; German lives under `/de/`.
 
-Live URL: [https://maximussoroka.github.io/](https://maximussoroka.github.io/)
+Live URL: [https://desire-agency.com/](https://desire-agency.com/)
 
 ## Pages
 
