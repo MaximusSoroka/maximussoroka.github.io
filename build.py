@@ -956,6 +956,9 @@ WEBSITES = {
         "not": "Not included: shops, booking systems, member areas, WordPress, logo design, photography, ad campaigns. Anything beyond the package is quoted before we start.",
         "example": "Live example: this website.",
         "contact": "Questions first? Write to us",
+        "offer_title": "Introductory offer, until 31 December 2026",
+        "offer_body": "A one-page Vitrine site is ready in 5–7 working days after a complete briefing. You pay only after the site is finished, with no deposit. Until 31 December 2026, the first clients get 25% off our public website packages, in exchange for permission to show the project as a reference or case study.",
+        "offer_cta": "Get a written quote",
     },
     "de": {
         "title": "Websites für kleine Betriebe in Lissabon — Desire Agency",
@@ -982,6 +985,9 @@ WEBSITES = {
         "not": "Nicht enthalten: Shops, Buchungssysteme, Mitgliederbereiche, WordPress, Logo-Design, Fotos, Werbekampagnen. Alles darüber hinaus bekommst du vorher als Angebot.",
         "example": "Live-Beispiel: diese Website.",
         "contact": "Erst Fragen? Schreib uns",
+        "offer_title": "Startangebot, bis 31. Dezember 2026",
+        "offer_body": "Eine einseitige Vitrine-Website ist in 5–7 Werktagen nach vollständigem Briefing fertig. Sie zahlen erst, wenn die Website fertig ist, ohne Anzahlung. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete, im Gegenzug für die Erlaubnis, das Projekt als Referenz oder Fallstudie zu zeigen.",
+        "offer_cta": "Schriftliches Angebot anfragen",
     },
     "pt": {
         "title": "Sites para pequenos negócios em Lisboa — Desire Agency",
@@ -1008,6 +1014,9 @@ WEBSITES = {
         "not": "Não inclui: lojas online, sistemas de reservas, áreas de cliente, WordPress, design de logótipo, fotografia, campanhas de publicidade. Tudo o que vá além do pacote é orçamentado antes de começarmos.",
         "example": "Exemplo real: este site.",
         "contact": "Tem dúvidas? Escreva-nos",
+        "offer_title": "Oferta de arranque, até 31 de dezembro de 2026",
+        "offer_body": "Um site Vitrine de uma página fica pronto em 5–7 dias úteis após um briefing completo. Só paga quando o site estiver concluído, sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites, em troca da autorização para mostrar o projeto como referência ou estudo de caso.",
+        "offer_cta": "Pedir um orçamento por escrito",
     },
 }
 
@@ -1228,6 +1237,11 @@ def websites_body(lang: str) -> str:
       <div class="products products-4">{''.join(cards)}
       </div>
       <p class="note">{esc(t["vat"])} {esc(t["time_note"])}</p>
+      <aside class="intro-offer" id="startangebot">
+        <h2>{esc(t["offer_title"])}</h2>
+        <p>{esc(t["offer_body"])}</p>
+        <p class="actions"><a class="btn btn-ghost" href="#contacto">{esc(t["offer_cta"])} <span class="arrow" aria-hidden="true">→</span></a></p>
+      </aside>
       <section class="section">
         <div class="split">
           <div class="panel"><h3>{esc(t["common_title"])}</h3><ul class="checks">{common}</ul></div>
