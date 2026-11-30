@@ -1998,7 +1998,7 @@ def not_found() -> str:
 """
 
 
-SITE_URL = "https://maximussoroka.github.io"
+SITE_URL = "https://desire-agency.com"
 
 
 def site_url(path: str) -> str:
@@ -2286,7 +2286,7 @@ def build() -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Desire Agency – Sites para pequenos negócios</title>
   <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://maximussoroka.github.io/pt/websites/">
+  <link rel="canonical" href="https://desire-agency.com/pt/websites/">
   <meta http-equiv="refresh" content="0; url=websites/">
   <script>location.replace("websites/" + location.search + location.hash);</script>
 </head>
