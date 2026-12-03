@@ -334,13 +334,14 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
             f'  <link rel="alternate" hreflang="x-default" href="{site_url(CANONICAL[("en", page)])}">\n'
         )
     elif page == "home":
+        # No Portuguese homepage yet (/pt/ is only a noindex redirect to /pt/websites/).
+        # Do not mark /pt/websites/ as the pt-PT alternate of the homepage; that
+        # conflicts with the websites hreflang cluster and can confuse canonicals.
         en_url = site_url(CANONICAL[("en", page)])
         de_url = site_url(CANONICAL[("de", page)])
-        pt_url = site_url(CANONICAL[("pt", "websites")])
         alt = (
             f'  <link rel="alternate" hreflang="en" href="{en_url}">\n'
             f'  <link rel="alternate" hreflang="de" href="{de_url}">\n'
-            f'  <link rel="alternate" hreflang="pt-PT" href="{pt_url}">\n'
             f'  <link rel="alternate" hreflang="x-default" href="{en_url}">\n'
         )
     elif page != "templates":
@@ -2232,7 +2233,7 @@ def write_sitemap() -> None:
         ("/tools.json", "0.6", "weekly"),
     ]
     lastmod_default = "2026-11-21"
-    lastmod_today = "2026-11-26"
+    lastmod_today = "2026-12-03"
     urls = []
     for path, prio, freq in paths:
         lastmod = lastmod_today if path in ("/", "/de/", "/n8n/", "/de/n8n/", "/templates/", "/directory/", "/de/directory/", "/legal/", "/de/legal/", "/websites/", "/de/websites/", "/pt/websites/", "/demos/", "/llms.txt", "/tools.json") else lastmod_default
