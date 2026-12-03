@@ -15,8 +15,10 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 TOOLS = json.loads((DATA / "tools.json").read_text())
 TOOLS_EN = json.loads((DATA / "tools_en.json").read_text())
+TOOLS_PT = json.loads((DATA / "tools_pt.json").read_text())
 PRUEF = "18.11.2026"
 PRUEF_EN = "18 November 2026"
+PRUEF_PT = "18 de novembro de 2026"
 N_TOOLS = int(TOOLS.get("n_eintraege") or len(TOOLS["tools"]))
 
 def esc(s) -> str:
@@ -29,6 +31,16 @@ def prefix(depth: int) -> str:
 
 def tool_view(src: dict, lang: str) -> dict:
     en = TOOLS_EN.get(src["id"], {})
+    if lang == "pt":
+        pt = TOOLS_PT.get(src["id"], {})
+        return {
+            **src,
+            "kategorie": pt.get("kategorie") or src["kategorie"],
+            "kurz": pt.get("kurz") or src["kurz"],
+            "preis": pt.get("preis") or src["preis"],
+            "preis_status": pt.get("preis_status") or src["preis_status"],
+            "affiliate_detail": pt.get("affiliate_detail") or src["affiliate_detail"],
+        }
     if lang == "en":
         return {
             **src,
@@ -50,9 +62,9 @@ def group_of(t: dict) -> str:
 
 def status_class(status: str) -> str:
     s = (status or "").lower()
-    if "unbekannt" in s or s == "unknown":
+    if "unbekannt" in s or s in ("unknown", "desconhecido"):
         return "badge-unknown"
-    if "teilweise" in s or "partial" in s or "vorbehalt" in s or "caveat" in s:
+    if "teilweise" in s or "partial" in s or "parcial" in s or "vorbehalt" in s or "caveat" in s or "ressalva" in s:
         return "badge-partial"
     return ""
 
@@ -69,9 +81,9 @@ NAV = {
     "pt": [
         ("home", "Início"),
         ("websites", "Sites"),
-        ("n8n", "n8n (EN)"),
+        ("n8n", "Recomendação n8n"),
         ("templates", "Templates"),
-        ("directory", "Diretório (EN)"),
+        ("directory", "Diretório"),
         ("legal", "Aviso legal"),
     ],
     "en": [
@@ -108,105 +120,55 @@ FOOT = {
         f"Stand der Preise und Programmbedingungen: {PRUEF}, offizielle Seiten der Anbieter. "
         "Keine Finanzberatung."
     ),
-    "pt": "Não é aconselhamento financeiro.",
+    "pt": (
+        f"Preços e condições dos programas a {PRUEF_PT}, a partir das páginas oficiais dos fornecedores. "
+        "Não é aconselhamento financeiro."
+    ),
 }
 
 
-def page_paths(lang: str, depth: int) -> dict:
-    p = prefix(depth)
-    if lang == "en":
-        return {
-            "home": "./" if depth == 0 else p,
-            "n8n": p + "n8n/",
-            "templates": p + "templates/",
-            "directory": p + "directory/",
-            "websites": p + "websites/",
-            "legal": p + "legal/",
-            "other_lang": p + "de/" if depth == 0 else (p + "de/" if depth == 1 else "../../de/"),
-            "config": p + "config.js",
-            "css": p + "css/site.css",
-            "js_aff": p + "js/affiliate.js",
-            "js_dir": p + "js/directory.js",
-        }
-    if lang == "pt":  # only /pt/websites/ exists; that page is the PT home
-        return {
-            "home": "./", "n8n": "../../n8n/", "templates": "../../templates/",
-            "directory": "../../directory/", "websites": "./", "legal": "../../legal/",
-            "other_lang": "../../websites/", "config": "../../config.js", "css": "../../css/site.css",
-            "js_aff": "../../js/affiliate.js", "js_dir": "../../js/directory.js",
-        }
-    # German lives under /de/
-    if depth == 1:  # /de/index.html
-        return {
-            "home": "./",
-            "n8n": "./n8n/",
-            "templates": "../templates/",
-            "directory": "./directory/",
-            "websites": "./websites/",
-            "legal": "./legal/",
-            "other_lang": "../",
-            "config": "../config.js",
-            "css": "../css/site.css",
-            "js_aff": "../js/affiliate.js",
-            "js_dir": "../js/directory.js",
-        }
-    # depth 2: /de/n8n/ etc.
-    return {
-        "home": "../",
-        "n8n": "../n8n/",
-        "templates": "../../templates/",
-        "directory": "../directory/",
-        "websites": "../websites/",
-        "legal": "../legal/",
-        "other_lang": "../../",
-        "config": "../../config.js",
-        "css": "../../css/site.css",
-        "js_aff": "../../js/affiliate.js",
-        "js_dir": "../../js/directory.js",
-    }
+PAGES = ("home", "websites", "n8n", "templates", "directory", "legal")
+LANGS = (("en", "en"), ("de", "de"), ("pt", "pt-PT"))
+CANONICAL = {}
+for _l, _pre in (("en", ""), ("de", "/de"), ("pt", "/pt")):
+    for _p in PAGES:
+        CANONICAL[(_l, _p)] = _pre + "/" if _p == "home" else f"{_pre}/{_p}/"
 
 
-def lang_switch_hrefs(lang: str, page: str, depth: int) -> dict:
-    """Relative EN / DE / PT hrefs from the current page. PT lands on the offer page
-    when a Portuguese translation of this page does not exist."""
-    if page == "websites":
-        return {
-            "en": {"en": "#", "de": "../de/websites/", "pt": "../pt/websites/"},
-            "de": {"en": "../../websites/", "de": "#", "pt": "../../pt/websites/"},
-            "pt": {"en": "../../websites/", "de": "../../de/websites/", "pt": "#"},
-        }[lang]
-    pt = {0: "pt/websites/", 1: "../pt/websites/", 2: "../../pt/websites/"}[depth]
-    other = lang_href(lang, page, depth)
-    if lang == "en":
-        return {"en": "#", "de": other, "pt": pt}
-    if lang == "de":
-        return {"en": other, "de": "#", "pt": pt}
-    return {"en": "../../websites/", "de": "../../de/websites/", "pt": "#"}
+def rel(frm: str, to: str) -> str:
+    """Relative URL between two site paths (both directory-style, e.g. /de/n8n/ -> /n8n/ = ../../n8n/)."""
+    f = [x for x in frm.split("/") if x]
+    t = [x for x in to.split("/") if x]
+    i = 0
+    while i < len(f) and i < len(t) and f[i] == t[i]:
+        i += 1
+    out = "../" * (len(f) - i) + ("/".join(t[i:]) + "/" if t[i:] else "")
+    return out or "./"
 
 
-def lang_href(lang: str, page: str, depth: int) -> str:
-    """URL of the same page in the other language."""
-    # Templates exist in English only; the DE language switch goes to the German home.
-    if page == "websites":
-        return "../de/websites/" if lang == "en" else "../../websites/"
-    if lang == "pt":
-        return "../../websites/"
-    if page == "templates":
-        if lang == "en":
-            return "../de/" if depth >= 1 else "de/"
-        return "../templates/" if depth == 1 else "../../templates/"
-    if lang == "en":
-        if depth == 0:
-            return {"home": "de/", "n8n": "de/n8n/", "directory": "de/directory/", "legal": "de/legal/"}[page]
-        return {"home": "../de/", "n8n": "../de/n8n/", "directory": "../de/directory/", "legal": "../de/legal/"}[page]
-    if depth == 1:
-        return {"home": "../", "n8n": "../n8n/", "directory": "../directory/", "legal": "../legal/"}[page]
-    return {
-        "home": "../",
-        "n8n": "../../n8n/",
-        "directory": "../../directory/",
-        "legal": "../../legal/",
-    }[page]
+def page_paths(lang: str, depth: int = 0, page: str = "home") -> dict:
+    """Relative links from (lang, page) to every other page plus shared assets. depth is kept for old callers."""
+    cur = CANONICAL[(lang, page)]
+    root = rel(cur, "/")
+    d = {k: rel(cur, CANONICAL[(lang, k)]) for k in PAGES}
+    d.update({
+        "config": root + "config.js", "css": root + "css/site.css",
+        "js_aff": root + "js/affiliate.js", "js_dir": root + "js/directory.js",
+        "root": root,
+    })
+    return d
+
+
+def lang_switch_hrefs(lang: str, page: str, depth: int = 0) -> dict:
+    """Relative EN / DE / PT hrefs from the current page to the same page in every language."""
+    cur = CANONICAL[(lang, page)]
+    return {c: ("#" if c == lang else rel(cur, CANONICAL[(c, page)])) for c, _ in LANGS}
+
+
+def lang_href(lang: str, page: str, depth: int = 0) -> str:
+    """URL of the same page in the other (German/English) language; kept for compatibility."""
+    other = "de" if lang == "en" else "en"
+    return rel(CANONICAL[(lang, page)], CANONICAL[(other, page)])
 
 
 GUIDE_URL = "https://desireagencyai.gumroad.com/l/blhhwg"
@@ -234,15 +196,6 @@ ICON = {
     "book": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5v-2Z"/><path d="M8 7h8M8 11h6"/></svg>',
     "sheet": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>',
     "flow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><path d="M9 6h6M18 9v6"/></svg>',
-}
-
-CANONICAL = {
-    ("en", "home"): "/", ("en", "n8n"): "/n8n/", ("en", "templates"): "/templates/",
-    ("en", "directory"): "/directory/", ("en", "legal"): "/legal/",
-    ("de", "home"): "/de/", ("de", "n8n"): "/de/n8n/", ("de", "directory"): "/de/directory/",
-    ("de", "legal"): "/de/legal/",
-    ("en", "websites"): "/websites/", ("de", "websites"): "/de/websites/",
-    ("pt", "websites"): "/pt/websites/",
 }
 
 FOOTER_TEXT = {
@@ -301,8 +254,8 @@ GSC_FILE = "google20671475e05eab02.html"
 
 
 def shell(lang: str, page: str, depth: int, title: str, description: str, body: str, extra_js: str = "", extra_head: str = "") -> str:
-    paths = page_paths(lang, depth)
-    root = paths["css"][: -len("css/site.css")]
+    paths = page_paths(lang, depth, page)
+    root = paths["root"]
     nav = []
     for key, label in NAV[lang]:
         if key == "legal":
@@ -317,41 +270,13 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
                 nav.append(f'<a class="nav-hot" href="{href}"{cur}>{esc(label)} <small>{frm}</small></a>')
             continue
         nav.append(f'<a href="{href}"{cur}>{esc(label)}</a>')
-    other = T3(lang, "Deutsch", "English", "English")
-    other_href = lang_href(lang, page, depth)
-    en_cur = ' aria-current="true"' if lang == "en" else ""
-    de_cur = ' aria-current="true"' if lang == "de" else ""
     wrap = "wrap-narrow" if page in ("n8n", "legal", "templates") else "wrap"
     dir_js = f'\n<script src="{paths["js_dir"]}" defer></script>' if page == "directory" else ""
     progress = '\n  <div class="progress" aria-hidden="true"></div>' if page in ("n8n", "templates", "legal") else ""
     canon = site_url(CANONICAL[(lang, page)])
-    alt = ""
-    if page == "websites":
-        alt = (
-            f'  <link rel="alternate" hreflang="en" href="{site_url(CANONICAL[("en", page)])}">\n'
-            f'  <link rel="alternate" hreflang="de" href="{site_url(CANONICAL[("de", page)])}">\n'
-            f'  <link rel="alternate" hreflang="pt-PT" href="{site_url(CANONICAL[("pt", page)])}">\n'
-            f'  <link rel="alternate" hreflang="x-default" href="{site_url(CANONICAL[("en", page)])}">\n'
-        )
-    elif page == "home":
-        # No Portuguese homepage yet (/pt/ is only a noindex redirect to /pt/websites/).
-        # Do not mark /pt/websites/ as the pt-PT alternate of the homepage; that
-        # conflicts with the websites hreflang cluster and can confuse canonicals.
-        en_url = site_url(CANONICAL[("en", page)])
-        de_url = site_url(CANONICAL[("de", page)])
-        alt = (
-            f'  <link rel="alternate" hreflang="en" href="{en_url}">\n'
-            f'  <link rel="alternate" hreflang="de" href="{de_url}">\n'
-            f'  <link rel="alternate" hreflang="x-default" href="{en_url}">\n'
-        )
-    elif page != "templates":
-        en_url = site_url(CANONICAL[("en", page)])
-        de_url = site_url(CANONICAL[("de", page)])
-        alt = (
-            f'  <link rel="alternate" hreflang="en" href="{en_url}">\n'
-            f'  <link rel="alternate" hreflang="de" href="{de_url}">\n'
-            f'  <link rel="alternate" hreflang="x-default" href="{en_url}">\n'
-        )
+    alt = "".join(
+        f'  <link rel="alternate" hreflang="{hl}" href="{site_url(CANONICAL[(c, page)])}">\n' for c, hl in LANGS
+    ) + f'  <link rel="alternate" hreflang="x-default" href="{site_url(CANONICAL[("en", page)])}">\n'
     og_img = site_url("/img/og.png") if (ROOT / "img" / "og.png").exists() else site_url("/og.png")
     # Binary assets are added separately; only reference them once they exist in the repo.
     og_tags = tw_img = png_icons = ""
@@ -368,8 +293,12 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
     sub_label = SUBSCRIBE_LABEL[lang]
     cur_attr = ' aria-current="true"'
     sw = lang_switch_hrefs(lang, page, depth)
+    LANG_NAME = {"en": "English", "de": "Deutsch", "pt": "Português"}
+    foot_langs = "".join(
+        f'\n            <li><a href="{rel(CANONICAL[(lang, page)], CANONICAL[(c, page)])}" hreflang="{hl}" lang="{hl}">{LANG_NAME[c]}</a></li>'
+        for c, hl in LANGS if c != lang)
     lang_links = "".join(
-        f'\n          <a href="{sw[c]}"{cur_attr if c == lang else ""} hreflang="{hl}" lang="{hl}">{c.upper()}</a>'
+        f'\n          <a href="{sw[c]}"{cur_attr if c == lang else ""} hreflang="{hl}" lang="{hl}" title="{LANG_NAME[c]}">{c.upper()}</a>'
         for c, hl in (("en", "en"), ("de", "de"), ("pt", "pt-PT")))
     gsc = ('\n  <meta name="google-site-verification" content="' + GSC_TOKEN + '" />') if (page == "home" and lang == "en") else ""
     return f"""<!DOCTYPE html>
@@ -413,7 +342,7 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
       <nav aria-label="{T3(lang, "Main", "Hauptnavigation", "Navegação principal")}">
         {''.join(nav)}
         <a class="btn btn-primary btn-sm nav-cta" href="{paths['websites']}#contacto">{T3(lang, "Get a written quote", "Angebot anfragen", "Pedir orçamento")}</a>
-        <span class="lang lang-3" aria-label="Language">{lang_links}
+        <span class="lang lang-3" aria-label="{T3(lang, "Language", "Sprache", "Idioma")}">{lang_links}
         </span>
       </nav>
       <button type="button" class="theme-toggle" aria-label="{T3(lang, "Toggle theme", "Design wechseln", "Mudar tema")}">{THEME_ICONS}</button>
@@ -443,9 +372,9 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
             <li><a href="{paths['home']}">{esc(NAV[lang][0][1])}</a></li>
             <li><a href="{paths['websites']}">{esc(NAV[lang][1][1])}</a></li>
             <li><a href="{paths['n8n']}">{esc(NAV[lang][2][1])}</a></li>
+            <li><a href="{paths['templates']}">{esc(NAV[lang][3][1])}</a></li>
             <li><a href="{paths['directory']}">{esc(NAV[lang][4][1])}</a></li>
-            <li><a href="{paths['legal']}">{T3(lang, "Legal notice / Impressum", "Impressum / Kontakt", "Aviso legal / Impressum (EN)")}</a></li>
-            <li><a href="{other_href}">{other}</a></li>
+            <li><a href="{paths['legal']}">{T3(lang, "Legal notice / Impressum", "Impressum / Kontakt", "Aviso legal / Impressum")}</a></li>{foot_langs}
           </ul>
         </div>
         <div class="footer-col">
@@ -501,13 +430,14 @@ HOME = {
         "link_tpl": "Free n8n templates",
         "link_journal": "Free trading journal",
         "link_n8n": "Why we recommend n8n",
-        "hero_note": "Written quote first · Pay after completion, no deposit",
+        "hero_note": "Free written quote in 24 hours · Pay after completion, no deposit",
         "offer_title": "At a glance",
         "offer_meta": "Lisbon",
         "offer_benefits": [
-            "From 5–7 working days after a complete briefing",
+            "Ready in 5–7 working days after a complete briefing",
             "PT · EN · DE",
             "Payment only after completion",
+            "Free written quote within 24 hours",
         ],
         "offer_cta": "Free written quote",
         "bip_kicker": "The studio",
@@ -596,13 +526,14 @@ HOME = {
         "link_tpl": "Kostenlose n8n-Vorlagen",
         "link_journal": "Kostenloses Trading-Journal",
         "link_n8n": "Warum wir n8n empfehlen",
-        "hero_note": "Zuerst schriftliches Angebot · Zahlung erst nach Fertigstellung, keine Anzahlung",
+        "hero_note": "Kostenloses schriftliches Angebot in 24 Stunden · Zahlung erst nach Fertigstellung, keine Anzahlung",
         "offer_title": "Auf einen Blick",
         "offer_meta": "Lissabon",
         "offer_benefits": [
-            "Ab 5–7 Werktagen nach vollständigem Briefing",
+            "Fertig in 5–7 Werktagen nach vollständigem Briefing",
             "PT · EN · DE",
             "Zahlung erst nach Fertigstellung",
+            "Kostenloses schriftliches Angebot in 24 Stunden",
         ],
         "offer_cta": "Kostenloses schriftliches Angebot",
         "bip_kicker": "Das Studio",
@@ -872,7 +803,7 @@ def compare_widget(lang: str, root: str) -> str:
     Without JS it shows a static 50/50 split; site.js syncs --pos and aria-valuetext."""
     t, c = CASE[lang], COMPARE[lang]
     img = lambda src, alt: f'<img src="{root}img/{src}" width="960" height="600" loading="lazy" decoding="async" alt="{esc(alt)}">'
-    return (f'<figure class="mock compare" style="--pos:50%"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>maximussoroka.github.io</span></div>'
+    return (f'<figure class="mock compare" style="--pos:50%"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>desire-agency.com</span></div>'
             f'<div class="compare-stage">{img("case-after.svg", t["alt_after"])}<div class="compare-before">{img("case-before.svg", t["alt_before"])}</div>'
             f'<span class="compare-tag is-b" aria-hidden="true">{esc(t["before"])}</span><span class="compare-tag is-a" aria-hidden="true">{esc(t["after"])}</span>'
             f'<span class="compare-handle" aria-hidden="true"><span></span></span>'
@@ -895,9 +826,10 @@ def process_section(lang: str) -> str:
 
 def stack_section(lang: str) -> str:
     t = STACK[lang]
+    descs = STACK_DESC[lang]
     items = "".join(
-        f'<li class="stack-item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{svg}</svg><span><b>{esc(n)}</b><small>{esc(d)}</small></span></li>'
-        for n, d, svg in STACK["items"]
+        f'<li class="stack-item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{svg}</svg><span><b>{esc(n)}</b><small>{esc(descs[i])}</small></span></li>'
+        for i, (n, d, svg) in enumerate(STACK["items"])
     )
     return f"""
       <section class="section" id="stack">
@@ -913,7 +845,7 @@ def case_section(lang: str, paths: dict, cta_href: str = "") -> str:
     cta_href = cta_href or paths["websites"]
     pts = "".join(f"<li>{esc(x)}</li>" for x in t["points"])
     def frame(src, cap, alt, cls=""):
-        return (f'<figure class="mock {cls}"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>maximussoroka.github.io</span></div>'
+        return (f'<figure class="mock {cls}"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>desire-agency.com</span></div>'
                 f'<img src="{root}img/{src}" width="960" height="600" loading="lazy" decoding="async" alt="{esc(alt)}"><figcaption>{esc(cap)}</figcaption></figure>')
     return f"""
       <section class="section" id="case-study">
@@ -940,7 +872,7 @@ WEBSITES = {
         "status": "Send the form or an email and you get a written quote by email first. Payment after completion – no deposit.",
         "cta_quote": "Get a written quote",
         "cta_demos": "See packages and demos",
-        "trust": "Written quote first · Pay after completion, no deposit · Example demos, clearly labelled as fictional",
+        "trust": "Free written quote in 24 hours · Pay after completion, no deposit · Example demos, clearly labelled as fictional",
         "vat": "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal).",
         "from": "from", "per_month": "/ month",
         "delivery": "Delivery", "revisions": "Revisions",
@@ -969,7 +901,7 @@ WEBSITES = {
         "status": "Formular oder E-Mail genügt: Du bekommst zuerst ein schriftliches Angebot per E-Mail. Zahlung erst nach Fertigstellung – keine Anzahlung.",
         "cta_quote": "Schriftliches Angebot anfragen",
         "cta_demos": "Pakete und Demos",
-        "trust": "Zuerst schriftliches Angebot · Zahlung erst nach Fertigstellung, keine Anzahlung · Beispiel-Demos, eindeutig als fiktiv gekennzeichnet",
+        "trust": "Kostenloses schriftliches Angebot in 24 Stunden · Zahlung erst nach Fertigstellung, keine Anzahlung · Beispiel-Demos, eindeutig als fiktiv gekennzeichnet",
         "vat": "Endpreise. Keine MwSt. – Steuerbefreiung nach Art. 53 CIVA (Portugal).",
         "from": "ab", "per_month": "/ Monat",
         "delivery": "Lieferzeit", "revisions": "Korrekturen",
@@ -998,7 +930,7 @@ WEBSITES = {
         "status": "Basta o formulário ou um e-mail: recebe primeiro um orçamento por escrito, por e-mail. Pagamento só após conclusão – sem sinal.",
         "cta_quote": "Pedir orçamento",
         "cta_demos": "Ver pacotes e demos",
-        "trust": "Orçamento por escrito primeiro · Pagamento só após conclusão, sem sinal · Demos de exemplo, claramente assinaladas como fictícias",
+        "trust": "Orçamento gratuito por escrito em 24 horas · Pagamento só após conclusão, sem sinal · Demos de exemplo, claramente assinaladas como fictícias",
         "vat": "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA.",
         "from": "a partir de", "per_month": "/ mês",
         "delivery": "Prazo", "revisions": "Revisões",
@@ -1196,8 +1128,7 @@ def contact_form(lang: str) -> str:
 
 def websites_body(lang: str) -> str:
     t = WEBSITES[lang]
-    paths = page_paths(lang, 1 if lang == "en" else 2)
-    # PT home is the offer page itself (see page_paths).
+    paths = page_paths(lang, 0, "websites")
     cards = []
     for i, (name, sub, who, feats, price, monthly, delivery, revs) in enumerate(t["packages"]):
         fl = "".join(f"<li>{esc(f)}</li>" for f in feats)
@@ -1623,7 +1554,7 @@ def article_body(lang: str) -> str:
         <p>{esc(t["aff_intro"])}</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>{esc(t["th"][0]) or ("Field" if lang == "en" else "Feld")}</th><th>{esc(t["th"][1])}</th><th>{esc(t["th"][2])}</th></tr></thead>
+            <thead><tr><th>{esc(t["th"][0]) or T3(lang, "Field", "Feld", "Campo")}</th><th>{esc(t["th"][1])}</th><th>{esc(t["th"][2])}</th></tr></thead>
             <tbody>{rows}</tbody>
           </table>
         </div>
@@ -1708,7 +1639,7 @@ def directory_body(lang: str) -> str:
     for i, raw in enumerate(TOOLS["tools"], 1):
         item = tool_view(raw, lang)
         featured = item["id"] == "n8n"
-        group = group_of(item)
+        group = group_of(raw)
         search = " ".join(
             [
                 item["name"],
@@ -1861,7 +1792,7 @@ def legal_body(lang: str) -> str:
       <dl class="placeholder-box">{fields}</dl>
       <p>{esc(t["status"])}</p>
       <p>{esc(t["ad"])}</p>
-      <h2>{"Privacy" if lang == "en" else "Datenschutz"}</h2>
+      <h2>{T3(lang, "Privacy", "Datenschutz", "Privacidade")}</h2>
       <p>{esc(t["privacy"])}</p>
       </div>
 """
@@ -1937,32 +1868,76 @@ TEMPLATES = [
 ]
 
 
-def templates_body() -> str:
-    parts = [
-        """
+import i18n_de_extra
+import i18n_pt
+
+_PT = i18n_pt.make(N_TOOLS, GUIDE_EARLY_URL, JOURNAL_URL)
+for _name in ("HOME", "TEAM", "FAQ", "PROCESS", "ARTICLE", "DIR", "LEGAL"):
+    globals()[_name]["pt"] = _PT[_name]
+STACK["pt"] = _PT["STACK"]
+STACK_DESC = {**i18n_de_extra.STACK_DESC, "pt": _PT["STACK"]["items"]}
+TEMPLATES_PAGES = {"en": TEMPLATES_PAGE, "de": i18n_de_extra.TEMPLATES_PAGE, "pt": _PT["TEMPLATES_PAGE"]}
+TEMPLATES_TR = {"de": i18n_de_extra.TEMPLATES, "pt": _PT["TEMPLATES"]}
+
+TPL_UI = {
+    "en": {
+        "h1": "Three free n8n templates",
+        "lede": "Small starting points you can import into your own n8n, test, and only then turn on. They are free. The JSON files contain no real passwords, keys or accounts — only placeholders you replace with your own.",
+        "intro": "In n8n, use <strong>… → Import from File</strong> and choose the <code>workflow.json</code> for the template you want. Follow the setup steps below. Leave the workflow inactive until a test run works.",
+        "download": "Download workflow.json", "copy": "Copy file link", "setup": "Setup", "good": "Good to know",
+        "cred": "Credentials in this file are placeholders: {c}. Attach your own credentials in n8n before you activate the workflow.",
+        "news_h": "Get the build log",
+        "news_p": "We write about the websites, templates and tools we are building in Lisbon in the Desire Agency newsletter.",
+    },
+    "de": {
+        "h1": "Drei kostenlose n8n-Vorlagen",
+        "lede": "Kleine Startpunkte, die du in dein eigenes n8n importieren, testen und erst dann einschalten kannst. Sie sind kostenlos. Die JSON-Dateien enthalten keine echten Passwörter, Schlüssel oder Konten — nur Platzhalter, die du durch deine eigenen Angaben ersetzt.",
+        "intro": "In n8n wählst du <strong>… → Import from File</strong> und die <code>workflow.json</code> der gewünschten Vorlage. Folge den Einrichtungsschritten unten. Lass den Workflow inaktiv, bis ein Testlauf funktioniert.",
+        "download": "workflow.json herunterladen", "copy": "Dateilink kopieren", "setup": "Einrichtung", "good": "Gut zu wissen",
+        "cred": "Die Zugangsdaten in dieser Datei sind Platzhalter: {c}. Weise in n8n deine eigenen Zugangsdaten zu, bevor du den Workflow aktivierst.",
+        "news_h": "Build-Log abonnieren",
+        "news_p": "Im Newsletter von Desire Agency schreiben wir über die Websites, Vorlagen und Tools, die wir in Lissabon bauen.",
+    },
+    "pt": {
+        "h1": "Três templates n8n gratuitos",
+        "lede": "Pequenos pontos de partida que pode importar para o seu próprio n8n, testar e só depois ligar. São gratuitos. Os ficheiros JSON não contêm palavras-passe, chaves nem contas reais — apenas marcadores que substitui pelos seus dados.",
+        "intro": "No n8n, use <strong>… → Import from File</strong> e escolha o <code>workflow.json</code> do template que quer. Siga os passos de configuração abaixo. Mantenha o fluxo inativo até um teste funcionar.",
+        "download": "Descarregar workflow.json", "copy": "Copiar ligação do ficheiro", "setup": "Configuração", "good": "Bom saber",
+        "cred": "As credenciais deste ficheiro são marcadores: {c}. Associe as suas próprias credenciais no n8n antes de ativar o fluxo.",
+        "news_h": "Receber o build log",
+        "news_p": "Na newsletter da Desire Agency escrevemos sobre os sites, templates e ferramentas que estamos a construir em Lisboa.",
+    },
+}
+
+
+def templates_body(lang: str = "en") -> str:
+    u = TPL_UI[lang]
+    paths = page_paths(lang, 0, "templates")
+    parts = [f"""
       <article>
-        <h1>Three free n8n templates</h1>
-        <p class="lede">Small starting points you can import into your own n8n, test, and only then turn on. They are free. The JSON files contain no real passwords, keys or accounts — only placeholders you replace with your own.</p>
-        <p>In n8n, use <strong>… → Import from File</strong> and choose the <code>workflow.json</code> for the template you want. Follow the setup steps below. Leave the workflow inactive until a test run works.</p>
-"""
-    ]
-    for t in TEMPLATES:
-        steps = "\n".join(f"          <li>{esc(s)}</li>" for s in t["steps"])
+        <h1>{esc(u["h1"])}</h1>
+        <p class="lede">{esc(u["lede"])}</p>
+        <p>{u["intro"]}</p>
+"""]
+    for base in TEMPLATES:
+        t = {**base, **TEMPLATES_TR.get(lang, {}).get(base["id"], {})}
+        steps = "\n".join(f"          <li>{esc(x)}</li>" for x in t["steps"])
         notes = "\n".join(f"          <li>{esc(n)}</li>" for n in t["notes"])
+        href = rel(CANONICAL[(lang, "templates")], CANONICAL[("en", "templates")]) + t["file"]  # workflow.json files live under /templates/ only
         parts.append(f"""
         <section class="section tpl-card" id="{esc(t['id'])}">
           <h2>{esc(t['title'])}</h2>
           <p>{esc(t['summary'])}</p>
           <div class="actions">
-            <a class="btn btn-primary" href="{esc(t['file'])}" download>Download workflow.json</a>
-            <button type="button" class="btn btn-ghost copy-btn" data-copy="{esc(t['file'])}">Copy file link</button>
+            <a class="btn btn-primary" href="{esc(href)}" download>{esc(u["download"])}</a>
+            <button type="button" class="btn btn-ghost copy-btn" data-copy="{esc(href)}">{esc(u["copy"])}</button>
           </div>
-          <h3>Setup</h3>
+          <h3>{esc(u["setup"])}</h3>
           <ol>
 {steps}
           </ol>
-          <p class="note">Credentials in this file are placeholders: {esc(t['credentials'])}. Attach your own credentials in n8n before you activate the workflow.</p>
-          <h3>Good to know</h3>
+          <p class="note">{esc(u["cred"].format(c=t['credentials']))}</p>
+          <h3>{esc(u["good"])}</h3>
           <ul>
 {notes}
           </ul>
@@ -1970,10 +1945,10 @@ def templates_body() -> str:
 """)
     parts.append(f"""
         <section class="section">
-          <h2>Get the build log</h2>
-          <p>We write about the websites, templates and tools we are building in Lisbon in the Desire Agency newsletter.</p>
+          <h2>{esc(u["news_h"])}</h2>
+          <p>{esc(u["news_p"])}</p>
           <div class="actions">
-            <a class="btn btn-primary" href="{esc(SUBSCRIBE_URL)}">{esc(SUBSCRIBE_LABEL['en'])}</a>
+            <a class="btn btn-primary" href="{esc(SUBSCRIBE_URL)}">{esc(SUBSCRIBE_LABEL[lang])}</a>
           </div>
         </section>
       </article>
@@ -2002,10 +1977,11 @@ def not_found() -> str:
   <main class="wrap-narrow nf">
     <div class="code">404</div>
     <h1>Page not found</h1>
-    <p class="lede" style="margin-left:auto;margin-right:auto">This URL is not part of the site. / Diese Adresse gehört nicht zur Seite.</p>
+    <p class="lede" style="margin-left:auto;margin-right:auto">This URL is not part of the site. / Diese Adresse gehört nicht zur Seite. / Este endereço não faz parte do site.</p>
     <div class="actions" style="justify-content:center">
       <a class="btn btn-primary" href="/">Home (English)</a>
       <a class="btn btn-ghost" href="/de/">Start (Deutsch)</a>
+      <a class="btn btn-ghost" href="/pt/">Início (Português)</a>
     </div>
   </main>
 </body>
@@ -2070,7 +2046,8 @@ def directory_jsonld(lang: str) -> str:
         "name": t["h1"],
         "description": t["description"],
         "numberOfItems": N_TOOLS,
-        "url": site_url("/directory/" if lang == "en" else "/de/directory/"),
+        "url": site_url(CANONICAL[(lang, "directory")]),
+        "inLanguage": dict(LANGS)[lang],
         "datePublished": "2026-11-19",
         "dateModified": "2026-11-19",
         "itemListElement": elements,
@@ -2089,6 +2066,7 @@ def public_tools_payload() -> dict:
     for raw in TOOLS["tools"]:
         en = tool_view(raw, "en")
         de = tool_view(raw, "de")
+        pt = tool_view(raw, "pt")
         entry = {
             "id": raw["id"],
             "name": raw["name"],
@@ -2111,6 +2089,13 @@ def public_tools_payload() -> dict:
                 "price_status": de["preis_status"],
                 "affiliate_detail": de.get("affiliate_detail") or "",
             },
+            "pt": {
+                "category": pt["kategorie"],
+                "summary": pt["kurz"],
+                "price": pt["preis"],
+                "price_status": pt["preis_status"],
+                "affiliate_detail": pt.get("affiliate_detail") or "",
+            },
         }
         if raw.get("affiliate_quelle"):
             entry["programme_url"] = raw["affiliate_quelle"]
@@ -2119,6 +2104,7 @@ def public_tools_payload() -> dict:
         "name": "Desire Agency tool directory",
         "url": site_url("/directory/"),
         "url_de": site_url("/de/directory/"),
+        "url_pt": site_url("/pt/directory/"),
         "checked_on": TOOLS["pruefdatum"],
         "timezone": TOOLS["timezone_pruefung"],
         "affiliate_links_active": False,
@@ -2129,6 +2115,12 @@ def public_tools_payload() -> dict:
             "There are no active affiliate links on this site. "
             "Prices can change; check the official page before you buy."
         ),
+        "note_pt": (
+            "Os preços vêm apenas de páginas oficiais públicas dos fornecedores na data de verificação. "
+            "Quando um valor não era legível de forma fiável, price_status é desconhecido ou parcial. "
+            "Não há ligações de afiliados ativas neste site. "
+            "Os preços podem mudar; consulte a página oficial antes de comprar."
+        ),
         "note_de": (
             "Preise nur aus offiziellen öffentlichen Anbieterseiten vom Prüfdatum. "
             "Wo ein Betrag nicht zuverlässig ablesbar war, ist price_status unbekannt oder teilweise. "
@@ -2136,15 +2128,10 @@ def public_tools_payload() -> dict:
             "Preise können sich ändern; prüfe die offizielle Seite vor dem Kauf."
         ),
         "pages": {
-            "home_en": site_url("/"),
-            "home_de": site_url("/de/"),
-            "n8n_en": site_url("/n8n/"),
-            "n8n_de": site_url("/de/n8n/"),
-            "templates_en": site_url("/templates/"),
-            "directory_en": site_url("/directory/"),
-            "directory_de": site_url("/de/directory/"),
-            "legal_en": site_url("/legal/"),
-            "legal_de": site_url("/de/legal/"),
+            **{f"{pg}_{lg}": site_url(CANONICAL[(lg, pg)]) for pg in PAGES for lg in ("en", "de", "pt")},
+            "demos_pt": site_url("/demos/"),
+            "demos_en": site_url("/demos/en/"),
+            "demos_de": site_url("/demos/de/"),
             "newsletter_subscribe": SUBSCRIBE_URL,
             "llms_txt": site_url("/llms.txt"),
             "tools_json": site_url("/tools.json"),
@@ -2156,6 +2143,8 @@ def public_tools_payload() -> dict:
                 "title": t["title"],
                 "summary": t["summary"],
                 "page": site_url("/templates/") + "#" + t["id"],
+                "page_de": site_url("/de/templates/") + "#" + t["id"],
+                "page_pt": site_url("/pt/templates/") + "#" + t["id"],
                 "download": site_url("/templates/" + t["file"]),
                 "price": "free",
             }
@@ -2171,38 +2160,33 @@ def write_public_tools_json() -> None:
 
 
 def write_llms_txt() -> None:
+    U = lambda lg, pg: site_url(CANONICAL[(lg, pg)])
     text_out = f"""# Desire Agency
 
-> An honest, sourced recommendation of n8n, plus a directory of {N_TOOLS} automation and AI-agent tools. English is primary; German is under /de/.
+> Fast, mobile-first websites for small businesses in Lisbon, plus an honest, sourced recommendation of n8n and a directory of {N_TOOLS} automation and AI-agent tools. The whole site is available in English (/), German (/de/) and European Portuguese (/pt/).
 
 Live site: {SITE_URL}/
-Operator: Saveliy Soroka, Lisboa. Contact: desire.studio.agency@gmail.com (see /legal/).
-Prices and programme terms: official public vendor pages, checked on {PRUEF_EN} ({TOOLS["timezone_pruefung"]}).
+Operator: Saveliy Soroka, Lisboa. Contact: desire.studio.agency@gmail.com (see the legal notice in each language).
+Prices and programme terms for the tool directory: official public vendor pages, checked on {PRUEF_EN} ({TOOLS["timezone_pruefung"]}).
 Products: Agent Team Guide ({GUIDE_URL}, $19), free Trading Journal + Risk Sheet ({JOURNAL_URL}).
 Elsewhere: X {X_URL} · dev.to {DEVTO_URL} · Indie Hackers {IH_URL}.
 There are no active affiliate links. Future affiliate links, if any, will be labelled #ad / Anzeige.
 This is a static site with no cookies, tracking or analytics.
 
-## Pages
+## Pages (EN / DE / PT)
 
-- [Home (English)]({SITE_URL}/): Websites for small businesses in Lisbon. Written quote first, payment after completion, no deposit. Packages Vitrine, Atelier and Maison, demo sites labelled as fictional, products (Agent Team Guide, free trading journal, free n8n templates), why we recommend n8n, and sourced cloud-pricing facts as of {PRUEF_EN}.
-- [Home (German)]({SITE_URL}/de/): The same start page in German.
-- [n8n recommendation (English)]({SITE_URL}/n8n/): Sourced article on n8n, self-hosting, and a fair comparison with Make. Buttons go to the official n8n site.
-- [n8n recommendation (German)]({SITE_URL}/de/n8n/): The same article in German.
-- [Tool directory (English)]({SITE_URL}/directory/): {N_TOOLS} sourced entries (n8n listed first). Each entry has a short description, official and pricing URLs, and a price field. Where a figure was not reliably readable, it is marked unknown. schema.org JSON-LD (ItemList of SoftwareApplication) is embedded in the page.
-- [Tool directory (German)]({SITE_URL}/de/directory/): The same directory in German, with the same JSON-LD in German wording.
-- [Free n8n templates (English)]({SITE_URL}/templates/): Three free, importable n8n workflows (RSS digest email, form to Google Sheet, website uptime alert with a 60-second retry before the alert). Each section has setup steps and a download link to workflow.json. Credentials in the files are placeholders only. There is no German version of this page.
-- [Legal notice / Impressum (English)]({SITE_URL}/legal/): Operator, address, contact, advertising note, and privacy (static site, no cookies or tracking).
-- [Legal notice / Impressum (German)]({SITE_URL}/de/legal/): The same legal notice in German.
-- [Websites (English)]({SITE_URL}/websites/): Website service for small businesses in Lisbon: Vitrine (one page) from €390, Atelier (3–5 pages, a good fit if you need more than one page) from €750, Maison (up to 8 pages, two languages) from €1,190, Care €29/month. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing. Enquiries by contact form (delivered via FormSubmit) or email; no online payment. Payment after completion, no deposit. Every website package includes a Google profile check at launch so name, address, hours and phone match the site, and the Website, Call and Directions buttons work. The page answers common questions on payment, ownership, revisions and optional Care, and sets out the steps after an enquiry.
-- [Websites (German)]({SITE_URL}/de/websites/): The same service page in German.
-- [Websites (European Portuguese)]({SITE_URL}/pt/websites/): The same service page in Portuguese (pt-PT). "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA."
-- [Demos]({SITE_URL}/demos/): Six example sites for fictional small businesses (Lisbon barbearia, bilingual tasca, Christmas campaign tasca, sapateiro; Dublin café; Bristol handyman), clearly labelled as demos.
+- Home: [EN]({U("en", "home")}) · [DE]({U("de", "home")}) · [PT]({U("pt", "home")}). Websites for small businesses in Lisbon in Portuguese, English or German. Ready in 5–7 working days after a complete briefing, free written quote within 24 hours, payment only after completion, no deposit. Packages Vitrine, Atelier and Maison, demo sites labelled as fictional, products (Agent Team Guide, free trading journal, free n8n templates), why we recommend n8n, and sourced cloud-pricing facts as of {PRUEF_EN}.
+- Websites: [EN]({U("en", "websites")}) · [DE]({U("de", "websites")}) · [PT]({U("pt", "websites")}). Website service for small businesses in Lisbon: Vitrine (one page) from €390, Atelier (3–5 pages, a good fit if you need more than one page) from €750, Maison (up to 8 pages, two languages) from €1,190, Care €29/month. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing. Enquiries by contact form (delivered via FormSubmit) or email; no online payment. Payment after completion, no deposit. Every website package includes a Google profile check at launch so name, address, hours and phone match the site, and the Website, Call and Directions buttons work. The page answers common questions on payment, ownership, revisions and optional Care, and sets out the steps after an enquiry.
+- n8n recommendation: [EN]({U("en", "n8n")}) · [DE]({U("de", "n8n")}) · [PT]({U("pt", "n8n")}). Sourced article on n8n, self-hosting, and a fair comparison with Make. Buttons go to the official n8n site.
+- Tool directory: [EN]({U("en", "directory")}) · [DE]({U("de", "directory")}) · [PT]({U("pt", "directory")}). {N_TOOLS} sourced entries (n8n listed first). Each entry has a short description, official and pricing URLs, and a price field. Where a figure was not reliably readable, it is marked unknown. schema.org JSON-LD (ItemList of SoftwareApplication) is embedded in each page, in that page's language.
+- Free n8n templates: [EN]({U("en", "templates")}) · [DE]({U("de", "templates")}) · [PT]({U("pt", "templates")}). Three free, importable n8n workflows (RSS digest email, form to Google Sheet, website uptime alert with a 60-second retry before the alert). Each section has setup steps and a download link to workflow.json. Credentials in the files are placeholders only. The workflow.json files are shared by all languages.
+- Legal notice / Impressum: [EN]({U("en", "legal")}) · [DE]({U("de", "legal")}) · [PT]({U("pt", "legal")}). Operator, address, contact, advertising note, and privacy (static site, no cookies or tracking).
+- Demos: [PT]({SITE_URL}/demos/) · [EN]({SITE_URL}/demos/en/) · [DE]({SITE_URL}/demos/de/). Six example sites for fictional small businesses (Lisbon barbearia, bilingual tasca, Christmas campaign tasca, sapateiro; Dublin café; Bristol handyman), clearly labelled as demos.
 - [Desire Agency newsletter]({SUBSCRIBE_URL}): Sign-up page for the free “build log” newsletter.
 
 ## Machine-readable
 
-- [tools.json]({SITE_URL}/tools.json): JSON copy of all {N_TOOLS} directory entries in English and German, including official URLs, pricing URLs, sourced price text, and price-status. No affiliate links.
+- [tools.json]({SITE_URL}/tools.json): JSON copy of all {N_TOOLS} directory entries in English, German and Portuguese, including official URLs, pricing URLs, sourced price text, and price-status. No affiliate links.
 - [sitemap.xml]({SITE_URL}/sitemap.xml): URL list for this site.
 - [robots.txt]({SITE_URL}/robots.txt): Allows indexing and points to the sitemap.
 
@@ -2215,34 +2199,25 @@ This is a static site with no cookies, tracking or analytics.
 
 
 def write_sitemap() -> None:
-    paths = [
-        ("/", "1.0", "weekly"),
-        ("/n8n/", "0.9", "weekly"),
-        ("/templates/", "0.8", "weekly"),
-        ("/directory/", "0.9", "weekly"),
-        ("/legal/", "0.6", "yearly"),
-        ("/de/", "0.8", "weekly"),
-        ("/de/n8n/", "0.7", "weekly"),
-        ("/de/directory/", "0.7", "weekly"),
-        ("/de/legal/", "0.5", "yearly"),
-        ("/websites/", "0.9", "weekly"),
-        ("/de/websites/", "0.8", "weekly"),
-        ("/pt/websites/", "0.9", "weekly"),
-        ("/demos/", "0.6", "weekly"),
-        ("/llms.txt", "0.5", "weekly"),
-        ("/tools.json", "0.6", "weekly"),
-    ]
-    lastmod_default = "2026-11-21"
+    prio = {"home": ("1.0", "weekly"), "websites": ("0.9", "weekly"), "n8n": ("0.8", "weekly"),
+            "templates": ("0.7", "weekly"), "directory": ("0.8", "weekly"), "legal": ("0.5", "yearly")}
+    lang_w = {"en": 0.0, "de": -0.1, "pt": 0.0}
+    paths = []
+    for pg in PAGES:
+        for lg in ("en", "de", "pt"):
+            pr, fr = prio[pg]
+            paths.append((CANONICAL[(lg, pg)], f"{max(0.1, float(pr) + lang_w[lg]):.1f}", fr))
+    paths += [("/demos/", "0.6", "weekly"), ("/demos/en/", "0.5", "weekly"), ("/demos/de/", "0.5", "weekly"),
+              ("/llms.txt", "0.5", "weekly"), ("/tools.json", "0.6", "weekly")]
     lastmod_today = "2026-12-03"
     urls = []
-    for path, prio, freq in paths:
-        lastmod = lastmod_today if path in ("/", "/de/", "/n8n/", "/de/n8n/", "/templates/", "/directory/", "/de/directory/", "/legal/", "/de/legal/", "/websites/", "/de/websites/", "/pt/websites/", "/demos/", "/llms.txt", "/tools.json") else lastmod_default
+    for path, pr, freq in paths:
         urls.append(
             "  <url>\n"
             f"    <loc>{esc(site_url(path))}</loc>\n"
-            f"    <lastmod>{lastmod}</lastmod>\n"
+            f"    <lastmod>{lastmod_today}</lastmod>\n"
             f"    <changefreq>{freq}</changefreq>\n"
-            f"    <priority>{prio}</priority>\n"
+            f"    <priority>{pr}</priority>\n"
             "  </url>"
         )
     xml = (
@@ -2264,59 +2239,45 @@ def write_robots() -> None:
 
 
 def build() -> None:
-    pages = [
-        (ROOT / "index.html", "en", "home", 0, HOME["en"], home_body),
-        (ROOT / "n8n" / "index.html", "en", "n8n", 1, ARTICLE["en"], lambda lang, paths=None: article_body(lang)),
-        (ROOT / "templates" / "index.html", "en", "templates", 1, TEMPLATES_PAGE, lambda lang, paths=None: templates_body()),
-        (ROOT / "directory" / "index.html", "en", "directory", 1, DIR["en"], lambda lang, paths=None: directory_body(lang)),
-        (ROOT / "legal" / "index.html", "en", "legal", 1, LEGAL["en"], lambda lang, paths=None: legal_body(lang)),
-        (ROOT / "de" / "index.html", "de", "home", 1, HOME["de"], home_body),
-        (ROOT / "de" / "n8n" / "index.html", "de", "n8n", 2, ARTICLE["de"], lambda lang, paths=None: article_body(lang)),
-        (ROOT / "de" / "directory" / "index.html", "de", "directory", 2, DIR["de"], lambda lang, paths=None: directory_body(lang)),
-        (ROOT / "de" / "legal" / "index.html", "de", "legal", 2, LEGAL["de"], lambda lang, paths=None: legal_body(lang)),
-        (ROOT / "websites" / "index.html", "en", "websites", 1, WEBSITES["en"], lambda lang, paths=None: websites_body(lang)),
-        (ROOT / "de" / "websites" / "index.html", "de", "websites", 2, WEBSITES["de"], lambda lang, paths=None: websites_body(lang)),
-        (ROOT / "pt" / "websites" / "index.html", "pt", "websites", 2, WEBSITES["pt"], lambda lang, paths=None: websites_body(lang)),
-    ]
-    for path, lang, page, depth, meta, body_fn in pages:
-        paths = page_paths(lang, depth)
-        if page == "home":
-            body = body_fn(lang, paths)
-        else:
-            body = body_fn(lang)
-        if page == "directory":
-            extra_head = directory_jsonld(lang)
-        elif page == "websites":
-            extra_head = websites_faq_jsonld(lang)
-        else:
-            extra_head = ""
-        html_out = split_h1(shell(lang, page, depth, meta["title"], meta["description"], body, extra_head=extra_head))
-        write(path, html_out)
+    meta_of = {"home": HOME, "websites": WEBSITES, "n8n": ARTICLE, "directory": DIR, "legal": LEGAL}
+    body_of = {
+        "home": home_body,
+        "websites": lambda lang, paths=None: websites_body(lang),
+        "n8n": lambda lang, paths=None: article_body(lang),
+        "templates": lambda lang, paths=None: templates_body(lang),
+        "directory": lambda lang, paths=None: directory_body(lang),
+        "legal": lambda lang, paths=None: legal_body(lang),
+    }
+    for lang, _hl in LANGS:
+        for page in PAGES:
+            url = CANONICAL[(lang, page)]
+            path = ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
+            meta = TEMPLATES_PAGES[lang] if page == "templates" else meta_of[page][lang]
+            paths = page_paths(lang, 0, page)
+            body = body_of[page](lang, paths) if page == "home" else body_of[page](lang)
+            if page == "directory":
+                extra_head = directory_jsonld(lang)
+            elif page == "websites":
+                extra_head = websites_faq_jsonld(lang)
+            else:
+                extra_head = ""
+            html_out = split_h1(shell(lang, page, 0, meta["title"], meta["description"], body, extra_head=extra_head))
+            write(path, html_out)
     write(ROOT / "404.html", not_found())
-    # /pt/ has no own home page yet: send visitors to the Portuguese service page instead of a 404.
-    write(ROOT / "pt" / "index.html", """<!doctype html>
-<html lang="pt-PT">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Desire Agency – Sites para pequenos negócios</title>
-  <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://desire-agency.com/pt/websites/">
-  <meta http-equiv="refresh" content="0; url=websites/">
-  <script>location.replace("websites/" + location.search + location.hash);</script>
-</head>
-<body><p><a href="websites/">Sites para pequenos negócios – Desire Agency</a></p></body>
-</html>
-""")
+    import demos_i18n
+    for lang in ("en", "de"):
+        write(ROOT / "demos" / lang / "index.html", demos_i18n.overview(lang, SITE_URL, DEMOS))
     write(ROOT / GSC_FILE, f"google-site-verification: {GSC_FILE}")
     import demos as _demos
-    for rel, html_doc in _demos.pages(SITE_URL).items():
-        write(ROOT / rel, html_doc)
+    for rel_path, html_doc in _demos.pages(SITE_URL).items():
+        if rel_path == "demos/index.html":
+            html_doc = demos_i18n.patch_pt_overview(html_doc, SITE_URL)
+        write(ROOT / rel_path, html_doc)
     write_public_tools_json()
     write_llms_txt()
     write_sitemap()
     write_robots()
-    print(f"done. {N_TOOLS} tools, languages en+de, plus /templates/. Wrote llms.txt, tools.json, sitemap.xml, robots.txt.")
+    print(f"done. {N_TOOLS} tools, languages en+de+pt-PT, 6 pages each. Wrote llms.txt, tools.json, sitemap.xml, robots.txt.")
 
 
 if __name__ == "__main__":
