@@ -1,0 +1,25 @@
+Credits / licences for /demos/conchanata/
+Unlisted preview sketch for Gelados Itália Conchanata (real business, Alvalade, Lisboa).
+Not listed in the public demo index or sitemap. Pages are noindex.
+
+PHOTOS - all CC0 1.0 via StockSnap.io (free for commercial use, no attribution required; credited anyway).
+Downloaded 2026-12-03, resized, compressed to WebP and embedded in SVG wrapper files.
+
+- demos/conchanata/img/hero*.svg (WebP inside SVG): "Icecream Gelato" by JESHOOTS.com - https://stocksnap.io/photo/icecream-gelato-E7125AED61
+- demos/conchanata/img/taca.svg (WebP inside SVG): "Ice cream Dessert" by Andris Romanovskis - https://stocksnap.io/photo/icecream-dessert-DXTCDBLEVO
+- demos/conchanata/img/g1.svg (WebP inside SVG): "Icecream Cone" by Patryk Dziejma - https://stocksnap.io/photo/icecream-cone-UECJM53IR6
+- demos/conchanata/img/g2.svg (WebP inside SVG): "Strawberries Fruits" by Valeria Boltneva - https://stocksnap.io/photo/strawberries-fruits-616L8E71OD
+- demos/conchanata/img/g3.svg (WebP inside SVG): "Ice cream Dessert" by Rachael Gorjestani - https://stocksnap.io/photo/icecream-dessert-DXUY9D1V4O
+- demos/conchanata/img/g4.svg (WebP inside SVG): "Lisbon Portugal" by Skitter Photo - https://stocksnap.io/photo/lisbon-portugal-B9F8B43531
+
+Map: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Fonts: Cormorant Garamond, SIL Open Font License, latin subset, base64-inlined.
+
+Business facts were taken from public sources on 2026-12-03 (Europe/Lisbon):
+- Google Maps / Firecrawl Maps: name, Av. da Igreja 28 A, 1700-237 Lisboa, phone +351 21 849 1741,
+  coordinates 38.7538, -9.1425, status temporarily_closed, no published weekly hours.
+- Wikipedia (pt, Conchanata) and Câmara Municipal de Lisboa: founded 1948, family Tarlattini,
+  owner Michele Tarlattini, signature cup Conchanata.
+- Confirmed email (owner reply, 3.12.2026): geladosconchanata@gmail.com
+- Hours, full flavour list, prices, payment methods and social profile URLs were not confirmed
+  and appear on the page as placeholders.
