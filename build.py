@@ -1098,7 +1098,7 @@ def demo_card_list(lang: str, paths: dict) -> str:
         img = paths["root"] + f"img/demos/{slug}.svg"
         cards.append(f"""
           <a class="product demo-card" href="{href}">
-            <img src="{img}" width="720" height="450" alt="" loading="lazy" decoding="async">
+            <img src="{img}" width="800" height="500" alt="" loading="lazy" decoding="async">
             <div class="demo-card-body">
               <span class="pill pill-demo">{esc(sc["mark"])}</span>
               <p class="demo-kicker">{esc(_d.NICHE[slug][lang])}</p>
