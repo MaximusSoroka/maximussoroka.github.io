@@ -960,18 +960,18 @@ def _mailto(subject: str) -> str:
 
 
 DEMOS = [
-    ("barbearia", {"en": "Barbershop · Lisbon (PT)", "de": "Barbershop · Lissabon (PT)", "pt": "Barbearia · Lisboa (PT)"}, "Barbearia Navalha d'Ouro",
-     {"en": "Dark, classic look: prices, gallery, reviews, opening hours, sticky booking button.", "de": "Dunkler, klassischer Look: Preise, Galerie, Bewertungen, Öffnungszeiten, fixierter Buchungsbutton.", "pt": "Visual clássico e escuro: preços, galeria, avaliações, horário, botão de marcação fixo."}),
-    ("tasca", {"en": "Restaurant / tasca · Lisbon (PT + EN)", "de": "Restaurant / Tasca · Lissabon (PT + EN)", "pt": "Restaurante / tasca · Lisboa (PT + EN)"}, "Tasca do Pátio Azul",
-     {"en": "Bilingual (Maison): dish of the day, menu, gallery, reviews, hours, call to book.", "de": "Zweisprachig (Maison): Tagesgericht, Speisekarte, Galerie, Bewertungen, Öffnungszeiten.", "pt": "Bilingue (Maison): prato do dia, ementa, galeria, avaliações, horário, ligar para reservar."}),
-    ("natal", {"en": "Christmas campaign · Lisbon tasca (PT + EN)", "de": "Weihnachtskampagne · Tasca Lissabon (PT + EN)", "pt": "Campanha de Natal · tasca em Lisboa (PT + EN)"}, "Tasca do Lume Calmo",
-     {"en": "One-page holiday campaign (Vitrine): Christmas Eve menu, gift vouchers, festive hours and a booking button.", "de": "Einseitige Weihnachtskampagne (Vitrine): Festmenü, Geschenkgutscheine, Feiertagszeiten und Reservierungsbutton.", "pt": "Campanha de Natal numa página (Vitrine): menu da Consoada, vales de oferta, horário de festas e botão de reserva."}),
-    ("sapateiro", {"en": "Shoe repair & keys · Lisbon (PT)", "de": "Schuhmacher & Schlüssel · Lissabon (PT)", "pt": "Sapateiro & chaves · Lisboa (PT)"}, "Sapataria Meia-Sola",
-     {"en": "Repair price list, quote by photo in 3 steps, reviews, opening hours.", "de": "Preisliste für Reparaturen, Angebot per Foto in 3 Schritten, Bewertungen, Öffnungszeiten.", "pt": "Tabela de arranjos, orçamento por foto em 3 passos, avaliações, horário."}),
-    ("cafe", {"en": "Café · Dublin (EN)", "de": "Café · Dublin (EN)", "pt": "Café · Dublin (EN)"}, "Linden & Oat",
-     {"en": "Menu board, daily bake the owner edits, gallery, reviews, opening hours.", "de": "Menütafel, Tagesgebäck zum Selbst-Ändern, Galerie, Bewertungen, Öffnungszeiten.", "pt": "Quadro de ementa, bolo do dia editável pelo dono, galeria, avaliações, horário."}),
-    ("handyman", {"en": "Handyman / trades · Bristol (EN)", "de": "Handwerker · Bristol (EN)", "pt": "Faz-tudo / ofícios · Bristol (EN)"}, "Tidy Joist",
-     {"en": "Services with starting prices, quote by photo, service area, reviews, sticky call button.", "de": "Leistungen mit Ab-Preisen, Angebot per Foto, Einsatzgebiet, Bewertungen, fixierter Anruf-Button.", "pt": "Serviços com preços base, orçamento por foto, zona de serviço, avaliações, botão de chamada fixo."}),
+    ("barbearia", {"en": "Barbershop · Lisbon (PT · EN · DE)", "de": "Barbershop · Lissabon (PT · EN · DE)", "pt": "Barbearia · Lisboa (PT · EN · DE)"}, "Barbearia Navalha d'Ouro",
+     {"en": "Dark, classic look: online booking, services, gallery, live opening hours, map.", "de": "Dunkler, klassischer Look: Online-Termin, Leistungen, Galerie, Öffnungszeiten, Karte.", "pt": "Visual clássico e escuro: marcação online, serviços, galeria, horário, mapa."}),
+    ("tasca", {"en": "Restaurant / tasca · Lisbon (PT · EN · DE)", "de": "Restaurant / Tasca · Lissabon (PT · EN · DE)", "pt": "Restaurante / tasca · Lisboa (PT · EN · DE)"}, "Tasca do Pátio Azul",
+     {"en": "Multilingual (Maison): dish of the day, menu, table requests, gallery, hours, map.", "de": "Mehrsprachig (Maison): Tagesgericht, Speisekarte, Tischanfrage, Galerie, Öffnungszeiten, Karte.", "pt": "Multilingue (Maison): prato do dia, ementa, pedido de reserva, galeria, horário, mapa."}),
+    ("natal", {"en": "Christmas campaign · Lisbon tasca (PT · EN · DE)", "de": "Weihnachtskampagne · Tasca Lissabon (PT · EN · DE)", "pt": "Campanha de Natal · tasca em Lisboa (PT · EN · DE)"}, "Tasca do Lume Calmo",
+     {"en": "Holiday campaign page: countdown, festive menus, gift vouchers, festive hours and bookings.", "de": "Weihnachtskampagne: Countdown, Festmenüs, Geschenkgutscheine, Feiertagszeiten und Reservierung.", "pt": "Campanha de Natal: contagem decrescente, menus de festa, vales de oferta, horário de festas e reservas."}),
+    ("sapateiro", {"en": "Shoe repair & keys · Lisbon (PT · EN · DE)", "de": "Schuhmacher & Schlüssel · Lissabon (PT · EN · DE)", "pt": "Sapateiro & chaves · Lisboa (PT · EN · DE)"}, "Sapataria Meia-Sola",
+     {"en": "Repair price list, quote by photo in 3 steps, opening hours, map.", "de": "Preisliste für Reparaturen, Angebot per Foto in 3 Schritten, Öffnungszeiten, Karte.", "pt": "Tabela de arranjos, orçamento por foto em 3 passos, horário, mapa."}),
+    ("cafe", {"en": "Café · Dublin (PT · EN · DE)", "de": "Café · Dublin (PT · EN · DE)", "pt": "Café · Dublin (PT · EN · DE)"}, "Linden & Oat",
+     {"en": "Menu board, today’s bake, cake and catering orders, opening hours.", "de": "Menütafel, Gebäck des Tages, Torten- und Catering-Bestellung, Öffnungszeiten.", "pt": "Quadro de ementa, bolo do dia, encomendas de bolos e catering, horário."}),
+    ("handyman", {"en": "Handyman / trades · Bristol (PT · EN · DE)", "de": "Handwerker · Bristol (PT · EN · DE)", "pt": "Faz-tudo / ofícios · Bristol (PT · EN · DE)"}, "Tidy Joist",
+     {"en": "Services with starting prices, quote by photo, service area, sticky call button.", "de": "Leistungen mit Ab-Preisen, Angebot per Foto, Einsatzgebiet, fixierter Anruf-Button.", "pt": "Serviços com preços base, orçamento por foto, zona de serviço, botão de chamada fixo."}),
 ]
 
 WEB_EXTRA = {
@@ -1056,11 +1056,16 @@ def demos_href(lang: str) -> str:
     return "../demos/" if lang == "en" else "../../demos/"
 
 
+def _demo_rel(slug: str, lang: str) -> str:
+    import demos as _d
+    return _d.rel(slug, lang)
+
+
 def portfolio_section(lang: str) -> str:
     x = WEB_EXTRA[lang]
     base = demos_href(lang)
     cards = "".join(f"""
-          <a class="product demo-card" href="{base}{slug}/">
+          <a class="product demo-card" href="{base}{_demo_rel(slug, lang)}">
             <span class="pill">{esc(x["demo_label"])}</span>
             <h3>{esc(name)}</h3>
             <p><strong>{esc(niche[lang])}</strong> · {esc(desc[lang])}</p>
