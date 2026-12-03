@@ -1,5 +1,5 @@
 Credits / licences for /demos/ (Desire Agency demo sites)
-All businesses shown in the demos are fictional.
+All businesses shown in the demos are fictional. Every demo is available in Portuguese, English and German.
 
 PHOTOS - all CC0 1.0 via StockSnap.io (free for commercial use, no attribution required; credited anyway).
 Downloaded 2026-11-25, resized, compressed to WebP and embedded in SVG wrapper files.
@@ -36,6 +36,13 @@ Downloaded 2026-11-25, resized, compressed to WebP and embedded in SVG wrapper f
 - demos/natal/img/g3*.svg (WebP inside SVG): "Thanksgiving Autumn" by Element5 Digital - https://stocksnap.io/photo/thanksgiving-autumn-AMSC0RDEDB
 - demos/natal/img/g4*.svg (WebP inside SVG): "Street Architecture" by Sergei Gussev - https://stocksnap.io/photo/street-architecture-N6LYB1HWK5
 
+Added 2026-12-03 (same source and licence):
+- demos/tasca/img/dia.svg (WebP inside SVG): "Food Eat" by Brooke Lark - https://stocksnap.io/photo/food-eat-3J13XAT5LM
+- demos/cafe/img/brunch.svg (WebP inside SVG): "Coffee Cafe" by Florencia Potter - https://stocksnap.io/photo/coffee-cafe-8TUVWDR73D
+- demos/barbearia/img/book.svg (WebP inside SVG): "Blackandwhite People" by Adam Sherez - https://stocksnap.io/photo/blackandwhite-people-V3UFWFPRY6
+- demos/natal/img/mesa.svg (WebP inside SVG): "Wine Glass" by Quentin Dr - https://stocksnap.io/photo/wine-glass-QI10VZZPBC
+- demos/sapateiro/img/banca.svg (WebP inside SVG): "Business Work" by Clem Onojeghuo - https://stocksnap.io/photo/business-work-1QH1QRSAF2
+
 FONTS - SIL Open Font License 1.1, latin subset from Google Fonts, embedded as base64 (demos/assets/fonts/*.css):
 - Oswald (Vernon Adams et al.) - barbearia
 - Fraunces (Undercase Type) - tasca
@@ -45,4 +52,12 @@ FONTS - SIL Open Font License 1.1, latin subset from Google Fonts, embedded as b
 - Cormorant Garamond (Christian Thalmann / Catharsis Fonts) - natal
   Licence text: https://openfontlicense.org
 
-Maps are stylised SVG illustrations, not real map data. Icons are inline SVG drawn for this site.
+MAPS - demos/*/img/map.svg are static map images rendered from OpenStreetMap tiles, recoloured and embedded as WebP.
+Map data (c) OpenStreetMap contributors, licensed under the Open Database License (ODbL) - https://www.openstreetmap.org/copyright
+The location pins mark example addresses only.
+
+OVERVIEW SCREENSHOTS - demos/assets/shots/*.svg are screenshots of the demo pages themselves.
+
+REVIEWS - the demos contain no customer reviews or ratings. The review sections are clearly marked placeholders.
+
+Icons are inline SVG drawn for this site.
