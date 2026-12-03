@@ -1,6 +1,6 @@
 # Desire Agency
 
-Static website: an honest, sourced recommendation of n8n, plus a directory of 19 automation and AI-agent tools. English is primary; German lives under `/de/`.
+Static website: an honest, sourced recommendation of n8n, plus a directory of 19 automation and AI-agent tools. English is primary; German lives under `/de/` and European Portuguese (pt-PT) under `/pt/`.
 
 Live URL: [https://desire-agency.com/](https://desire-agency.com/)
 
@@ -8,15 +8,18 @@ Live URL: [https://desire-agency.com/](https://desire-agency.com/)
 
 | Path | Content |
 |---|---|
-| `/` | Home (English) |
-| `/n8n/` | n8n recommendation article |
-| `/templates/` | Three free n8n workflow templates (English), with downloadable `workflow.json` files |
-| `/directory/` | Tool directory |
-| `/legal/` | Legal notice / Impressum |
-| `/de/` | The same pages in German (the templates page is English-only) |
+| `/`, `/de/`, `/pt/` | Home (EN / DE / PT) |
+| `/websites/`, `/de/websites/`, `/pt/websites/` | Website service, packages and enquiry form |
+| `/n8n/`, `/de/n8n/`, `/pt/n8n/` | n8n recommendation article |
+| `/templates/`, `/de/templates/`, `/pt/templates/` | Three free n8n workflow templates; the `workflow.json` files live only under `/templates/` |
+| `/directory/`, `/de/directory/`, `/pt/directory/` | Tool directory |
+| `/legal/`, `/de/legal/`, `/pt/legal/` | Legal notice / Impressum / Aviso legal |
+| `/demos/` (PT), `/demos/en/`, `/demos/de/` | Demo overview in three languages (the demo sites themselves come from `demos.py`) |
 | `/llms.txt` | Short site map for language models |
-| `/tools.json` | Machine-readable directory (EN+DE), no affiliate links, plus template and newsletter URLs |
+| `/tools.json` | Machine-readable directory (EN+DE+PT), no affiliate links, plus template and newsletter URLs |
 | `/sitemap.xml` | URL list |
+
+Every page exists in all three languages, has a self-canonical, hreflang (`en`, `de`, `pt-PT`, `x-default` = English) and a language switcher. Copy lives in `build.py` (EN, DE), `i18n_pt.py` (pt-PT), `i18n_de_extra.py` (German templates page) and `data/tools_*.json` (directory texts). `demos_i18n.py` builds the EN/DE demo overviews.
 
 ## Affiliate links
 
@@ -36,7 +39,7 @@ Local preview:
 python3 -m http.server 8080
 ```
 
-Then open `http://127.0.0.1:8080/` (English) or `http://127.0.0.1:8080/de/` (German).
+Then open `http://127.0.0.1:8080/` (English), `/de/` (German) or `/pt/` (Portuguese).
 
 Prices and programme figures come from official public pages checked on 18 November 2026. No figures were invented. The free Desire Agency newsletter sign-up is https://desireagency.beehiiv.com/subscribe (button label: “Get the build log”). This is a static site with no cookies, tracking or analytics.
 

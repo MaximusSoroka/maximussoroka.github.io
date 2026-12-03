@@ -53,13 +53,17 @@
         el.innerHTML =
           lang === "de"
             ? "Affiliate-Link aktiv, gekennzeichnet als <strong>#ad / Anzeige</strong>."
-            : "Affiliate link active, labelled <strong>#ad / Anzeige</strong>.";
+            : lang.indexOf("pt") === 0
+              ? "Ligação de afiliado ativa, identificada como <strong>#ad / Anzeige</strong>."
+              : "Affiliate link active, labelled <strong>#ad / Anzeige</strong>.";
         el.classList.add("is-live");
       } else {
         el.innerHTML =
           lang === "de"
             ? "Kein Affiliate-Link aktiv — dieser Verweis führt auf die offizielle Anbieterseite. Diese Seite kann in Zukunft Affiliate-Links enthalten."
-            : "No affiliate link is active — this points to the official site. This page may contain affiliate links in the future.";
+            : lang.indexOf("pt") === 0
+              ? "Nenhuma ligação de afiliado ativa — esta ligação leva ao site oficial. No futuro, esta página pode conter ligações de afiliados."
+              : "No affiliate link is active — this points to the official site. This page may contain affiliate links in the future.";
         el.classList.remove("is-live");
       }
     });

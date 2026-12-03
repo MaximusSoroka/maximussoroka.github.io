@@ -1,0 +1,135 @@
+{
+ "n8n": {
+  "kategorie": "Automatização / fluxos de trabalho",
+  "kurz": "Ferramenta de código aberto e na nuvem para fluxos de trabalho e agentes. Na nuvem, a faturação é feita por execuções completas de um fluxo, não por passos individuais. A Community Edition pode ser alojada por si.",
+  "preis": "Starter 20 €/mês, Pro 50 €/mês, Business 667 €/mês — valores da página de preços com faturação anual. Enterprise sob consulta. A Community Edition para alojamento próprio é gratuita no GitHub. 14 dias de teste. Os preços mensais da nuvem não constavam como valor na página pública.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Sim. Programa oficial de afiliados da nuvem: 30 % da receita líquida das recomendações para a nuvem, durante 12 meses, pagamento mensal por PayPal a partir de 100 €."
+ },
+ "make": {
+  "kategorie": "Automatização / fluxos de trabalho",
+  "kurz": "Plataforma visual de automatização alojada na nuvem. Faturação em créditos por ação.",
+  "preis": "Plano gratuito: 1000 créditos por mês. Segundo as perguntas frequentes da página de preços, os créditos são a unidade de faturação (a página indica «as of August 27», sem ano). Os créditos não utilizados caducam no fim do período. Os preços concretos dos planos pagos não eram legíveis de forma fiável no conteúdo estático da página — por isso, desconhecidos.",
+  "preis_status": "parcial / planos pagos desconhecidos",
+  "affiliate_detail": "Sim. 35 % dos pagamentos de subscrição durante 12 meses (uma pergunta frequente na mesma página indica 24 meses; a contradição fica em aberto). Pagamento apenas por Wise, a partir de 3 utilizadores pagantes e 100 USD, 2–3 semanas após o pedido. Cookie de 30 dias. A marca «Make» só pode ser usada em anúncios com autorização escrita da Celonis."
+ },
+ "zapier": {
+  "kategorie": "Automatização / fluxos de trabalho",
+  "kurz": "Plataforma sem código para Zaps, tabelas, formulários e produtos de IA. Faturação por plano, com um limite de tarefas.",
+  "preis": "Free: 0 USD/mês, 100 tarefas/mês. Professional: a partir de 19,99 USD/mês (cartão com a indicação «Starting from»). Team: a partir de 69 USD/mês (cartão com a indicação «Starting from»). Enterprise: preço sob consulta. Valores em USD na página oficial de preços.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Sim, programa oficial de embaixadores e afiliados (portal de parceiros: zapier.partnerstack.com). Os termos legais de 6 nov. 2026 não indicam o valor da recompensa e remetem para o portal. Na página pública do programa na PartnerStack: 100 USD por cada novo cliente que passe a um plano pago. Atribuição durante 90 dias após o clique, pagamento após um período de retenção, segundo os termos."
+ },
+ "activepieces": {
+  "kategorie": "Automatização / fluxos de trabalho",
+  "kurz": "Automatização de código aberto, na nuvem ou em alojamento próprio. Modelo de créditos, com agentes e MCP.",
+  "preis": "Free: 0 USD, 1000 créditos/mês, até 5 utilizadores. Plus: 20 USD/mês (10 000 créditos, depois 0,007 USD/crédito). Team: 200 USD/mês (50 000 créditos, 25 utilizadores). Ultimate: personalizado. Embed: a partir de 36 000 USD por ano. Na nuvem ou nos seus próprios servidores. Nuvem da UE em Frankfurt, segundo a página de preços.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "pipedream": {
+  "kategorie": "Automatização / integrações para programadores",
+  "kurz": "Integrações de API e de agentes (Connect). O desenvolvimento é gratuito; a produção exige um plano pago.",
+  "preis": "Free: 0 USD (desenvolvimento e testes). Startup: 99 USD/mês com faturação anual, 150 USD/mês com faturação mensal; 10 000 créditos de utilização incluídos, depois 0,012 USD/crédito; 100 utilizadores externos incluídos, depois 2 USD por utilizador. Business: personalizado, contrato anual. O cartão de preços tem um cursor de quantidade; os valores indicados são os que constam na página.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "windmill": {
+  "kategorie": "Automatização / fluxos para programadores",
+  "kurz": "Plataforma de código aberto para scripts, fluxos e aplicações internas, com alojamento próprio ou na nuvem.",
+  "preis": "Free/código aberto: gratuito, execuções ilimitadas (Community Edition). Enterprise: a partir de 120 USD/mês, segundo o título da página. A calculadora de preços da mesma página mostrava 170 USD/mês no exemplo predefinido, para 1 builder e 3 unidades de computação. Builder 20 USD/mês, não-builder 10 USD/mês. Convidados: os primeiros 100 em 30 dias são gratuitos.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "pabbly-connect": {
+  "kategorie": "Automatização / fluxos de trabalho",
+  "kurz": "Automatização de fluxos de trabalho com limites de tarefas, incluindo licenças vitalícias.",
+  "preis": "Segundo o texto de checkout da página oficial de preços (USD): Standard 19 USD/mês (10 000 tarefas/mês), Unlimited 79 USD/mês (tarefas ilimitadas). Preço anual Standard 194 USD, Unlimited 828 USD. Licença vitalícia, pagamento único: Standard 349 USD, Ultimate 799 USD, Ultimate Plus 1298 USD. Segundo as perguntas frequentes, os planos anuais são 25 % mais baratos do que os mensais. Por defeito, a página mostra também valores em INR.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Sim. Até 30 % de comissão recorrente, «para sempre» segundo a página, enquanto o cliente se mantiver. Pagamento mensal por PayPal ou conta bancária indiana, cookie de 365 dias, sem montante mínimo de pagamento indicado. Os exemplos da página (como «120 USD por venda Plus») são marketing, não receitas nossas."
+ },
+ "integrately": {
+  "kategorie": "Automatização / fluxos de trabalho",
+  "kurz": "Ferramenta de automatização com um clique. Segundo o fornecedor, os acionadores (triggers) não contam como tarefas.",
+  "preis": "Segundo os dados estruturados (schema.org) da página de preços: Free 0 USD. Mensal: Starter 29,99, Professional 49, Growth 124, Business 299 (USD). Business anual: 2868 USD. Os restantes preços anuais não constavam desses dados.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "power-automate": {
+  "kategorie": "Automatização / iPaaS empresarial",
+  "kurz": "Automatização da Microsoft para fluxos na nuvem e no ambiente de trabalho, parte da Power Platform.",
+  "preis": "Premium: 15,00 USD por utilizador/mês, faturação anual. Process: 150,00 USD por bot/mês, faturação anual. Hosted Process: 215,00 USD por bot/mês, faturação anual. Existe um período de teste gratuito. A página indica expressamente que os preços apresentados têm fins de marketing e podem diferir no checkout.",
+  "preis_status": "verificado, com ressalva do fornecedor",
+  "affiliate_detail": "Não comprovado como oferta simples de afiliados de conteúdo. A Microsoft tem programas de parceiros, que aqui não são tratados como uma oferta fixa de afiliados."
+ },
+ "gumloop": {
+  "kategorie": "Agentes de IA / automatização",
+  "kurz": "Plataforma para agentes de IA e fluxos de trabalho, com faturação em créditos.",
+  "preis": "Pro: 37 USD/mês, 20 000 créditos/mês (7400 ao preço de tabela de 0,005 USD/crédito mais 12 600 créditos de bónus). Enterprise: personalizado, os créditos não utilizados transitam. Teste de 14 dias do Pro, com cartão obrigatório; depois passa a subscrição paga, se não for cancelado. Fonte: documentação oficial; a página de preços de marketing não tinha texto estático fiável na verificação.",
+  "preis_status": "verificado (documentação)",
+  "affiliate_detail": "Sim, na página para criadores está anunciado um programa oficial de criadores/afiliados. As comissões concretas não eram legíveis na página obtida publicamente — por isso, termos desconhecidos."
+ },
+ "lindy": {
+  "kategorie": "Agentes de IA",
+  "kurz": "Colega de IA para e-mail, reuniões, Slack e automatizações, com faturação em créditos por utilizador.",
+  "preis": "Getting started: 50 USD em créditos gratuitos, 7 dias. O plano Team começa em 29,99 USD/mês por 3000 créditos. Cada utilizador ativo é faturado a partir de 29,99 USD/mês por 3000 créditos. Carregamentos: 10 USD por 1000 créditos. Há mais escalões na página de preços (incluindo 4000 créditos por 39,99 USD, até pacotes muito grandes). Enterprise: personalizado (incluindo SSO, SCIM, HIPAA).",
+  "preis_status": "verificado",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "dust": {
+  "kategorie": "Agentes de IA / assistentes internos",
+  "kurz": "Plataforma para agentes de IA internos com dados da empresa, MCP e vários modelos.",
+  "preis": "Lugares Business segundo as perguntas frequentes da página de preços, mais IVA: Free 0 €, 500 créditos únicos. Pro 30 €/mês ou 24 €/mês com faturação anual, 8000 créditos/mês. Max 150 €/mês ou 120 €/mês com faturação anual, 40 000 créditos/mês. Enterprise: personalizado. Utilização programática no plano Business: 0,01 USD por crédito.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "crewai": {
+  "kategorie": "Agentes de IA",
+  "kurz": "Plataforma para fluxos de agentes colaborativos, com um escalão gratuito de entrada e governação empresarial.",
+  "preis": "Free (Basic): gratuito, 50 execuções de fluxo/mês, editor visual. Enterprise: personalizado (SSO, RBAC, nuvem/VPC/infraestrutura própria).",
+  "preis_status": "verificado",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "relevance-ai": {
+  "kategorie": "Agentes de IA / equipa de trabalho",
+  "kurz": "Plataforma para uma «AI Workforce» com agentes, integrações e análises.",
+  "preis": "desconhecido. Na data de verificação, a página pública de preços mostrava apenas Enterprise e uma remissão para a equipa comercial, sem preços de autosserviço.",
+  "preis_status": "desconhecido",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "dify": {
+  "kategorie": "Aplicações de IA / fluxos de agentes",
+  "kurz": "Plataforma para criar e executar aplicações e agentes de IA, na nuvem ou em alojamento próprio.",
+  "preis": "Nuvem, preços sem impostos, vista anual (poupança de 17 % segundo a página): Professional 590 USD por workspace/ano; Team 1590 USD por workspace/ano. Sandbox: funcionalidades essenciais para experimentar (sem preço indicado, descrito como opção de entrada). Community (alojamento próprio, código aberto): gratuita ao abrigo da licença de código aberto. Enterprise: personalizado.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Sim, existe um programa oficial de parceiros (revendedores, serviços, marketplace) em dify.ai/partners. Não havia nessa página uma oferta fixa de afiliados de conteúdo com comissão publicamente indicada. Afirmações de fóruns não são usadas aqui como prova de preço ou comissão."
+ },
+ "langsmith": {
+  "kategorie": "Desenvolvimento de IA / observabilidade",
+  "kurz": "Observabilidade, avaliação e operação de agentes no ecossistema LangChain.",
+  "preis": "Developer: 0 USD/lugar por mês, depois pay-as-you-go (até 5000 base traces/mês incluídos). Plus: 39 USD/lugar por mês, depois pay-as-you-go (até 10 000 base traces). Enterprise: personalizado. Utilização adicional em LangChain Standard Units (1 LSU = 1,00 USD).",
+  "preis_status": "verificado",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "botpress": {
+  "kategorie": "Agentes de IA / conversas com clientes",
+  "kurz": "Plataforma para agentes de IA em conversas com clientes, com faturação por conversas.",
+  "preis": "Free: 0 USD, 100 conversas, sem excedentes, 3 lugares, 3 agentes. Plus: 150 USD/mês com faturação anual, 250 conversas/mês incluídas. Team: 750 USD/mês com faturação anual, 1500 conversas/mês. Custom: sob consulta. Os preços mensais dos planos pagos não apareciam como valores separados na vista anual obtida.",
+  "preis_status": "verificado",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "voiceflow": {
+  "kategorie": "Agentes de IA / experiência do cliente",
+  "kurz": "Plataforma para desenhar e executar agentes de IA por voz e chat.",
+  "preis": "desconhecido. A página de preços referia faturação por utilização para agências e um teste gratuito sem cartão, e «Request pricing» para empresas. Sem preços de planos legíveis de forma fiável na verificação.",
+  "preis_status": "desconhecido",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ },
+ "flowise": {
+  "kategorie": "Fluxos de IA / agentes low-code",
+  "kurz": "Kit de código aberto para fluxos de LLM e de agentes, com opção de nuvem alojada.",
+  "preis": "desconhecido. Na data de verificação, abrir flowiseai.com/pricing levava a uma página de início de sessão, sem preços públicos de planos. A edição comunitária é conhecida como projeto de código aberto; ainda assim, não se indica aqui um valor porque não era legível na página de preços.",
+  "preis_status": "desconhecido",
+  "affiliate_detail": "Não comprovado. Nenhuma página oficial de programa de afiliados foi encontrada na data de verificação."
+ }
+}

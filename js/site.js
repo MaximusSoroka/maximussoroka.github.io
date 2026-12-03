@@ -7,6 +7,8 @@
   var lang = (root.getAttribute("lang") || "en").slice(0, 2);
   var T = lang === "de"
     ? { copied: "Link kopiert", copyFail: "Kopieren nicht möglich", shown: "{n} von {t} Tools", light: "Helles Design", dark: "Dunkles Design" }
+    : lang === "pt"
+    ? { copied: "Ligação copiada", copyFail: "Não foi possível copiar", shown: "{n} de {t} ferramentas", light: "Tema claro", dark: "Tema escuro" }
     : { copied: "Link copied", copyFail: "Could not copy", shown: "{n} of {t} tools", light: "Light theme", dark: "Dark theme" };
   function $all(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
 
