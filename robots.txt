@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /demos/conchanata/
 
 Sitemap: https://desire-agency.com/sitemap.xml
