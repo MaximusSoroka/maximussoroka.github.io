@@ -1,67 +1,117 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-DE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
   <title>Demo-Websites für kleine Betriebe — Desire Agency</title>
-  <meta name="description" content="Sechs Beispiel-Websites für fiktive Betriebe: Barbershop, Tasca, Weihnachtskampagne und Schuhmacher (Lissabon), Café (Dublin) und Handwerker (Bristol). Gebaut in Lissabon, auf Portugiesisch, Englisch oder Deutsch.">
+  <meta name="description" content="Sechs Beispiel-Websites für fiktive Betriebe in Lissabon, Dublin und Bristol – Barbershop, Tasca, Weihnachtskampagne, Schuhmacher, Café und Handwerker. Jede auf Portugiesisch, Englisch und Deutsch.">
   <link rel="canonical" href="https://desire-agency.com/demos/de/">
-  <link rel="alternate" hreflang="en" href="https://desire-agency.com/demos/en/">
-  <link rel="alternate" hreflang="de" href="https://desire-agency.com/demos/de/">
   <link rel="alternate" hreflang="pt-PT" href="https://desire-agency.com/demos/">
+  <link rel="alternate" hreflang="en-GB" href="https://desire-agency.com/demos/en/">
+  <link rel="alternate" hreflang="de-DE" href="https://desire-agency.com/demos/de/">
   <link rel="alternate" hreflang="x-default" href="https://desire-agency.com/demos/en/">
   <meta property="og:title" content="Demo-Websites für kleine Betriebe — Desire Agency">
-  <meta property="og:description" content="Sechs Beispiel-Websites für fiktive Betriebe: Barbershop, Tasca, Weihnachtskampagne und Schuhmacher (Lissabon), Café (Dublin) und Handwerker (Bristol). Gebaut in Lissabon, auf Portugiesisch, Englisch oder Deutsch.">
+  <meta property="og:description" content="Sechs Beispiel-Websites für fiktive Betriebe in Lissabon, Dublin und Bristol – Barbershop, Tasca, Weihnachtskampagne, Schuhmacher, Café und Handwerker. Jede auf Portugiesisch, Englisch und Deutsch.">
   <meta property="og:url" content="https://desire-agency.com/demos/de/">
+  <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
-  <meta name="theme-color" content="#06060c">
+  <meta property="og:image" content="https://desire-agency.com/demos/assets/shots/barbearia.svg">
+  <meta name="theme-color" content="#07070d">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="../assets/shots/barbearia.svg">
   <style>
-  *{box-sizing:border-box}body{margin:0;background:#06060c;color:#f4f4f7;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  img{display:block;max-width:100%;height:auto}h1,h2{text-wrap:balance}
-  .w{max-width:1140px;margin:0 auto;padding:2.5rem clamp(1.1rem,4vw,2rem)}a{color:#ff9cf0}
-  .top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.95rem}
-  .top a{min-height:44px;display:inline-flex;align-items:center}
-  .brand{font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(90deg,#ff5ee6,#b45cff,#3fe6f2);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
-  h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:2rem 0 .6rem}
-  .lede{color:#c4bfdc;max-width:64ch}
-  .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem;margin-top:2rem}
-  .d{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;background:#0e0e1c;transition:transform .2s,border-color .2s}
-  .d:hover,.d:focus-visible{transform:translateY(-3px);border-color:#ff5ee6}
-  .d img{width:100%;aspect-ratio:16/10;object-fit:cover}
-  .t{padding:1rem 1.15rem 1.3rem}.t h2{margin:.55rem 0 .2rem;font-size:1.3rem}.t p{margin:0 0 .6rem;color:#c4bfdc;font-size:.95rem}
-  .pill{font-size:.75rem;font-weight:700;color:#3fe6f2;border:1px solid rgba(63,230,242,.4);border-radius:999px;padding:.15rem .6rem}
-  .go{color:#ff9cf0;font-weight:600}.note{color:#a29cbf;font-size:.88rem;margin-top:2rem}
-  .cta{display:inline-flex;align-items:center;min-height:48px;margin-top:1.8rem;padding:0 1.4rem;border-radius:999px;background:linear-gradient(90deg,#ff5ee6,#b45cff,#3fe6f2);color:#14041a;font-weight:700;text-decoration:none}
-  @media (prefers-reduced-motion:reduce){.d{transition:none}}
-  </style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#07070d;color:#f3f2f8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+img{display:block;max-width:100%;height:auto}h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty}
+a{color:#ffa3f1}:focus-visible{outline:3px solid #3fe6f2;outline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.top{position:sticky;top:0;z-index:5;background:rgba(7,7,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:64px}
+.brand{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.9rem;background:linear-gradient(90deg,#ff5ee6,#b45cff,#3fe6f2);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.lsw{display:inline-flex;border:1px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden;font-weight:700;font-size:.82rem}
+.lsw a,.lsw span{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:#f3f2f8;text-decoration:none}
+.lsw span{background:#f3f2f8;color:#0b0b14}
+.hero{padding:clamp(3rem,8vw,6rem) 0 2.5rem;background:radial-gradient(60rem 30rem at 85% -10%,rgba(180,92,255,.28),transparent 60%),radial-gradient(40rem 24rem at -10% 10%,rgba(63,230,242,.14),transparent 60%)}
+.eb{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#7ff0f7}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.02em;margin:.7rem 0 1rem;max-width:16ch}
+.lede{color:#c9c5dd;font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:60ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.chips li{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.35rem .85rem;font-size:.88rem;color:#e6e3f2;background:rgba(255,255,255,.04)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.4rem;padding:1rem 0 3rem}
+.d{position:relative;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;background:#10101c;transition:transform .25s,border-color .25s,box-shadow .25s}
+.d:hover,.d:focus-within{transform:translateY(-4px);border-color:rgba(255,94,230,.7);box-shadow:0 18px 50px -20px rgba(255,94,230,.45)}
+.d img{width:100%;aspect-ratio:8/5;object-fit:cover;background:#1a1a28}
+.t{padding:1.1rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.k{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7ff0f7}
+.t h2{font-size:1.35rem;line-height:1.2}
+.t h2 a{color:inherit;text-decoration:none}.t h2 a::after{content:"";position:absolute;inset:0}
+.t p{margin:0;color:#c9c5dd;font-size:.95rem}
+.ft{margin-top:auto;padding-top:.6rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.go{color:#ffa3f1;font-weight:700}
+.ll{position:relative;z-index:1;display:inline-flex;gap:.25rem;font-size:.8rem;font-weight:700}
+.ll a{min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#f3f2f8;text-decoration:none}
+.ll a:hover{border-color:#3fe6f2}
+.fict{color:#a9a4c2;font-size:.9rem;margin:0 0 1rem}
+.cta{margin:0 0 3rem;padding:clamp(1.6rem,4vw,2.6rem);border-radius:24px;background:linear-gradient(120deg,rgba(255,94,230,.16),rgba(180,92,255,.14),rgba(63,230,242,.12));border:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem}
+.cta h2{font-size:clamp(1.4rem,3vw,2rem)}.cta p{margin:.4rem 0 0;color:#d6d2e6;max-width:52ch}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 1.5rem;border-radius:999px;background:linear-gradient(90deg,#ff5ee6,#b45cff,#3fe6f2);color:#14041a;font-weight:800;text-decoration:none}
+.pk{color:#c9c5dd;font-size:.92rem;margin:.6rem 0 0}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:1.6rem 0 2.4rem;color:#a9a4c2;font-size:.88rem}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.d{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+@keyframes rise{from{translate:0 28px;scale:.97}to{translate:0 0;scale:1}}}}
+@media (prefers-reduced-motion:reduce){.d{transition:none}}
+</style>
 </head>
-<body><main class="w">
-  <div class="top"><a class="brand" href="../../de/">Desire Agency</a><span aria-label="Sprache"><a href="../" hreflang="pt-PT" lang="pt-PT">PT</a> · <a href="../en/" hreflang="en" lang="en">EN</a> · <a href="#" hreflang="de" lang="de" aria-current="true">DE</a></span></div>
-  <h1>Demos: Websites für kleine Betriebe</h1>
-  <p class="lede">Sechs Beispiele, jedes mit eigenem Stil, darunter eine Weihnachtskampagne. Die Betriebe sind fiktiv: Namen, Adressen, Kontakte, Preise, Öffnungszeiten und Bewertungen sind erfunden. Sie zeigen, wie deine Website auf dem Handy aussehen kann — Paket <strong>Vitrine</strong> ab 390 €, zweisprachig mit <strong>Maison</strong> ab 1.190 €.</p>
-  <div class="g">
-    <a class="d" href="../barbearia/">
-      <img src="../barbearia/img/hero-560.svg" width="560" height="372" alt="" loading="eager" decoding="async">
-      <div class="t"><span class="pill">PT · Vitrine · ab 390 €</span><h2>Barbearia Navalha d&#x27;Ouro</h2><p>Barbershop · Lissabon (PT)<br>Dunkler, klassischer Look: Preise, Galerie, Bewertungen, Öffnungszeiten, fixierter Buchungsbutton.</p><span class="go">Demo öffnen →</span></div></a>
-    <a class="d" href="../tasca/">
-      <img src="../tasca/img/hero-560.svg" width="560" height="372" alt="" loading="eager" decoding="async">
-      <div class="t"><span class="pill">PT + EN · Maison · ab 1.190 €</span><h2>Tasca do Pátio Azul</h2><p>Restaurant / Tasca · Lissabon (PT + EN)<br>Zweisprachig (Maison): Tagesgericht, Speisekarte, Galerie, Bewertungen, Öffnungszeiten.</p><span class="go">Demo öffnen →</span></div></a>
-    <a class="d" href="../natal/">
-      <img src="../natal/img/hero-560.svg" width="560" height="372" alt="" loading="lazy" decoding="async">
-      <div class="t"><span class="pill">PT + EN · Vitrine · ab 390 €</span><h2>Tasca do Lume Calmo</h2><p>Weihnachtskampagne · Tasca Lissabon (PT + EN)<br>Einseitige Weihnachtskampagne (Vitrine): Festmenü, Geschenkgutscheine, Feiertagszeiten und Reservierungsbutton.</p><span class="go">Demo öffnen →</span></div></a>
-    <a class="d" href="../sapateiro/">
-      <img src="../sapateiro/img/hero-560.svg" width="560" height="372" alt="" loading="lazy" decoding="async">
-      <div class="t"><span class="pill">PT · Vitrine · ab 390 €</span><h2>Sapataria Meia-Sola</h2><p>Schuhmacher &amp; Schlüssel · Lissabon (PT)<br>Preisliste für Reparaturen, Angebot per Foto in 3 Schritten, Bewertungen, Öffnungszeiten.</p><span class="go">Demo öffnen →</span></div></a>
-    <a class="d" href="../cafe/">
-      <img src="../cafe/img/hero-560.svg" width="560" height="372" alt="" loading="lazy" decoding="async">
-      <div class="t"><span class="pill">EN · Vitrine · ab 390 €</span><h2>Linden &amp; Oat</h2><p>Café · Dublin (EN)<br>Menütafel, Tagesgebäck zum Selbst-Ändern, Galerie, Bewertungen, Öffnungszeiten.</p><span class="go">Demo öffnen →</span></div></a>
-    <a class="d" href="../handyman/">
-      <img src="../handyman/img/hero-560.svg" width="560" height="372" alt="" loading="lazy" decoding="async">
-      <div class="t"><span class="pill">EN · Vitrine · ab 390 €</span><h2>Tidy Joist</h2><p>Handwerker · Bristol (EN)<br>Leistungen mit Ab-Preisen, Angebot per Foto, Einsatzgebiet, Bewertungen, fixierter Anruf-Button.</p><span class="go">Demo öffnen →</span></div></a>
+<body>
+<header class="top"><div class="w"><a class="brand" href="../../de/">Desire Agency</a><nav class="lsw" aria-label="Sprache"><a href="../" hreflang="pt-PT" lang="pt-PT">PT</a><a href="../en/" hreflang="en-GB" lang="en-GB">EN</a><span aria-current="true">DE</span></nav></div></header>
+<main>
+  <section class="hero"><div class="w">
+    <p class="eb">Demos · Desire Agency</p>
+    <h1>Websites, die Kundschaft in den Laden bringen.</h1>
+    <p class="lede">Sechs Beispiele für Betriebe aus der Nachbarschaft, jedes mit eigener Identität – zuerst fürs Handy gestaltet, mit Terminbuchung, Speisekarte, Öffnungszeiten und Karte. Öffne eine Demo und probiere sie aus wie deine Kundschaft.</p>
+    <ul class="chips"><li>PT · EN · DE in jeder Demo</li><li>Schnell und barrierearm</li><li>Echte Fotos mit freier Lizenz</li></ul>
+  </div></section>
+  <div class="w">
+    <p class="fict">Fiktive Betriebe – Namen, Adressen und Kontakte sind Beispiele.</p>
+    <div class="g">
+    <article class="d">
+      <img src="../assets/shots/barbearia.svg" width="1120" height="700" alt="" loading="eager" decoding="async" fetchpriority="high">
+      <div class="t"><span class="k">Barbershop · Lissabon</span><h2><a href="../barbearia/de/">Barbearia Navalha d&#x27;Ouro</a></h2><p>Online-Termin, Leistungen, Galerie, Öffnungszeiten mit „Jetzt geöffnet“ und Karte.</p>
+        <div class="ft"><span class="go" aria-hidden="true">Demo öffnen →</span><span class="ll" role="group" aria-label="Sprachen"><a href="../barbearia/" hreflang="pt-PT" lang="pt-PT" aria-label="Barbearia Navalha d&#x27;Ouro – PT">PT</a><a href="../barbearia/en/" hreflang="en-GB" lang="en-GB" aria-label="Barbearia Navalha d&#x27;Ouro – EN">EN</a><a href="../barbearia/de/" hreflang="de-DE" lang="de-DE" aria-label="Barbearia Navalha d&#x27;Ouro – DE">DE</a></span></div></div>
+    </article>
+    <article class="d">
+      <img src="../assets/shots/tasca.svg" width="1120" height="700" alt="" loading="eager" decoding="async">
+      <div class="t"><span class="k">Tasca / Restaurant · Lissabon</span><h2><a href="../tasca/de/">Tasca do Pátio Azul</a></h2><p>Tagesgericht, Speisekarte, Tischanfrage, Öffnungszeiten und Karte.</p>
+        <div class="ft"><span class="go" aria-hidden="true">Demo öffnen →</span><span class="ll" role="group" aria-label="Sprachen"><a href="../tasca/" hreflang="pt-PT" lang="pt-PT" aria-label="Tasca do Pátio Azul – PT">PT</a><a href="../tasca/en/" hreflang="en-GB" lang="en-GB" aria-label="Tasca do Pátio Azul – EN">EN</a><a href="../tasca/de/" hreflang="de-DE" lang="de-DE" aria-label="Tasca do Pátio Azul – DE">DE</a></span></div></div>
+    </article>
+    <article class="d">
+      <img src="../assets/shots/natal.svg" width="1120" height="700" alt="" loading="lazy" decoding="async">
+      <div class="t"><span class="k">Weihnachtskampagne · Lissabon</span><h2><a href="../natal/de/">Tasca do Lume Calmo</a></h2><p>Kampagnenseite mit Countdown, Festmenüs, Gutscheinen und Reservierung.</p>
+        <div class="ft"><span class="go" aria-hidden="true">Demo öffnen →</span><span class="ll" role="group" aria-label="Sprachen"><a href="../natal/" hreflang="pt-PT" lang="pt-PT" aria-label="Tasca do Lume Calmo – PT">PT</a><a href="../natal/en/" hreflang="en-GB" lang="en-GB" aria-label="Tasca do Lume Calmo – EN">EN</a><a href="../natal/de/" hreflang="de-DE" lang="de-DE" aria-label="Tasca do Lume Calmo – DE">DE</a></span></div></div>
+    </article>
+    <article class="d">
+      <img src="../assets/shots/sapateiro.svg" width="1120" height="700" alt="" loading="lazy" decoding="async">
+      <div class="t"><span class="k">Schuhmacher & Schlüssel · Lissabon</span><h2><a href="../sapateiro/de/">Sapataria Meia-Sola</a></h2><p>Reparatur-Preisliste, Angebot per Foto in 3 Schritten, Öffnungszeiten und Karte.</p>
+        <div class="ft"><span class="go" aria-hidden="true">Demo öffnen →</span><span class="ll" role="group" aria-label="Sprachen"><a href="../sapateiro/" hreflang="pt-PT" lang="pt-PT" aria-label="Sapataria Meia-Sola – PT">PT</a><a href="../sapateiro/en/" hreflang="en-GB" lang="en-GB" aria-label="Sapataria Meia-Sola – EN">EN</a><a href="../sapateiro/de/" hreflang="de-DE" lang="de-DE" aria-label="Sapataria Meia-Sola – DE">DE</a></span></div></div>
+    </article>
+    <article class="d">
+      <img src="../assets/shots/cafe.svg" width="1120" height="700" alt="" loading="lazy" decoding="async">
+      <div class="t"><span class="k">Café · Dublin</span><h2><a href="../cafe/de/">Linden &amp; Oat</a></h2><p>Menütafel, Gebäck des Tages, Torten- und Catering-Bestellung, Öffnungszeiten.</p>
+        <div class="ft"><span class="go" aria-hidden="true">Demo öffnen →</span><span class="ll" role="group" aria-label="Sprachen"><a href="../cafe/pt/" hreflang="pt-PT" lang="pt-PT" aria-label="Linden &amp; Oat – PT">PT</a><a href="../cafe/" hreflang="en-GB" lang="en-GB" aria-label="Linden &amp; Oat – EN">EN</a><a href="../cafe/de/" hreflang="de-DE" lang="de-DE" aria-label="Linden &amp; Oat – DE">DE</a></span></div></div>
+    </article>
+    <article class="d">
+      <img src="../assets/shots/handyman.svg" width="1120" height="700" alt="" loading="lazy" decoding="async">
+      <div class="t"><span class="k">Handwerker · Bristol</span><h2><a href="../handyman/de/">Tidy Joist</a></h2><p>Leistungen mit Ab-Preisen, Angebot per Foto, Einsatzgebiet und Anruf-Button.</p>
+        <div class="ft"><span class="go" aria-hidden="true">Demo öffnen →</span><span class="ll" role="group" aria-label="Sprachen"><a href="../handyman/pt/" hreflang="pt-PT" lang="pt-PT" aria-label="Tidy Joist – PT">PT</a><a href="../handyman/" hreflang="en-GB" lang="en-GB" aria-label="Tidy Joist – EN">EN</a><a href="../handyman/de/" hreflang="de-DE" lang="de-DE" aria-label="Tidy Joist – DE">DE</a></span></div></div>
+    </article>
+    </div>
+    <section class="cta" aria-labelledby="cta-h"><div><h2 id="cta-h">Du willst so eine Website für deinen Betrieb?</h2><p>Du bekommst ein schriftliches Angebot, unverbindlich. Bezahlt wird erst, wenn die Website fertig ist.</p>
+      <p class="pk">Pakete: Vitrine ab 390 € · Atelier ab 750 € · Maison ab 1.190 €. Endpreise. Keine MwSt. – Steuerbefreiung nach Art. 53 CIVA (Portugal).</p></div>
+      <a class="btn" href="../../de/websites/#contacto">Kostenloses Angebot anfragen →</a></section>
   </div>
-  <a class="cta" href="../../de/websites/#contacto">Kostenloses schriftliches Angebot anfragen →</a>
-  <p class="note">Endpreise. Keine MwSt. – Steuerbefreiung nach Art. 53 CIVA (Portugal). Zahlung erst nach Fertigstellung. Fotos CC0 (StockSnap.io), Schriften unter der SIL OFL – <a href="../credits.txt">Nachweise</a>.</p>
-</main></body>
+</main>
+<footer><div class="w">Fotos CC0 (StockSnap.io), Karten © OpenStreetMap, Schriften unter der SIL OFL – <a href="../credits.txt">Nachweise</a>.</div></footer>
+</body>
 </html>
