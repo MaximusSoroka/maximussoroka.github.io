@@ -938,7 +938,7 @@ nav a.nav-hot:hover { box-shadow: inset 0 0 0 1px rgba(63,230,242,.6), 0 0 16px 
 
 /* 2026-12-03: homepage + /websites/ example showcase with screenshot cards */
 .demo-card { padding: 0; overflow: hidden; gap: 0; }
-.demo-card img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: left top; background: var(--bg-2); }
+.demo-card img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: left top; background: var(--bg-2); flex: none; }
 .demo-card-body { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.15rem 1.2rem; flex: 1; }
 .demo-card .demo-kicker { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
 .demo-card h3 { margin: .1rem 0 0; font-size: 1.15rem; line-height: 1.25; }
