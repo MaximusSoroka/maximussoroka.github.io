@@ -135,6 +135,29 @@ for _l, _pre in (("en", ""), ("de", "/de"), ("pt", "/pt")):
         CANONICAL[(_l, _p)] = _pre + "/" if _p == "home" else f"{_pre}/{_p}/"
 
 
+DEMOS_OV = {"en": "/demos/en/", "de": "/demos/de/", "pt": "/demos/"}
+SHOWCASE = {
+    "en": {
+        "nav": "Examples", "kicker": "Examples", "h2": "See real examples",
+        "lede_home": "Six clickable demo sites for fictional neighbourhood businesses. Open one and try it the way a customer would.",
+        "lede_web": "Six clickable demo sites, each with its own look. The businesses are fictional — this is how your site can look on a phone.",
+        "all": "See all examples", "cta": "See examples", "open": "Open demo", "mark": "Demo",
+    },
+    "de": {
+        "nav": "Beispiele", "kicker": "Beispiele", "h2": "Echte Beispiele ansehen",
+        "lede_home": "Sechs klickbare Demo-Websites für fiktive Betriebe aus der Nachbarschaft. Öffne eine und probiere sie aus wie deine Kundschaft.",
+        "lede_web": "Sechs klickbare Demo-Websites, jede mit eigenem Stil. Die Betriebe sind fiktiv — so kann deine Seite auf dem Handy aussehen.",
+        "all": "Alle Beispiele ansehen", "cta": "Beispiele ansehen", "open": "Demo öffnen", "mark": "Demo",
+    },
+    "pt": {
+        "nav": "Exemplos", "kicker": "Exemplos", "h2": "Veja exemplos reais",
+        "lede_home": "Seis sites de demonstração para negócios de bairro fictícios. Abra um e experimente como se fosse cliente.",
+        "lede_web": "Seis sites de demonstração, cada um com o seu estilo. Os negócios são fictícios — assim pode ficar o seu site no telemóvel.",
+        "all": "Ver todos os exemplos", "cta": "Ver exemplos", "open": "Ver demo", "mark": "Demo",
+    },
+}
+
+
 def rel(frm: str, to: str) -> str:
     """Relative URL between two site paths (both directory-style, e.g. /de/n8n/ -> /n8n/ = ../../n8n/)."""
     f = [x for x in frm.split("/") if x]
@@ -155,6 +178,7 @@ def page_paths(lang: str, depth: int = 0, page: str = "home") -> dict:
         "config": root + "config.js", "css": root + "css/site.css",
         "js_aff": root + "js/affiliate.js", "js_dir": root + "js/directory.js",
         "root": root,
+        "demos": rel(cur, DEMOS_OV[lang]),
     })
     return d
 
@@ -268,6 +292,7 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
             else:
                 frm = T3(lang, "from €390", "ab 390 €", "desde 390 €")
                 nav.append(f'<a class="nav-hot" href="{href}"{cur}>{esc(label)} <small>{frm}</small></a>')
+            nav.append(f'<a href="{paths["demos"]}">{esc(SHOWCASE[lang]["nav"])}</a>')
             continue
         nav.append(f'<a href="{href}"{cur}>{esc(label)}</a>')
     wrap = "wrap-narrow" if page in ("n8n", "legal", "templates") else "wrap"
@@ -371,6 +396,7 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
           <ul>
             <li><a href="{paths['home']}">{esc(NAV[lang][0][1])}</a></li>
             <li><a href="{paths['websites']}">{esc(NAV[lang][1][1])}</a></li>
+            <li><a href="{paths['demos']}">{esc(SHOWCASE[lang]['nav'])}</a></li>
             <li><a href="{paths['n8n']}">{esc(NAV[lang][2][1])}</a></li>
             <li><a href="{paths['templates']}">{esc(NAV[lang][3][1])}</a></li>
             <li><a href="{paths['directory']}">{esc(NAV[lang][4][1])}</a></li>
@@ -976,8 +1002,8 @@ DEMOS = [
 
 WEB_EXTRA = {
     "en": {
-        "demos_h": "Demos", "demos_p": "Six example sites for typical small businesses in Lisbon, Dublin and Bristol, each with its own look, including a Christmas campaign page. The businesses are fictional; the pages show what your site can look like on your phone.",
-        "demo_label": "Demo – fictional business", "demo_open": "Open demo",
+        "demos_h": "See real examples", "demos_p": "Six clickable demo sites, each with its own look. The businesses are fictional — this is how your site can look on a phone.",
+        "demo_label": "Demo", "demo_open": "Open demo",
         "form_h": "Send an enquiry", "form_p": "Tell us a little about your business. We reply by email with questions or a written quote. No obligation.",
         "f_name": "Name", "f_email": "Email", "f_biz": "Business name or current website (optional)", "f_pkg": "Package",
         "f_pkg_opts": ["Not sure yet", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Message", "f_send": "Send enquiry",
@@ -1000,8 +1026,8 @@ WEB_EXTRA = {
         ],
     },
     "de": {
-        "demos_h": "Demos", "demos_p": "Sechs Beispielseiten für typische kleine Betriebe in Lissabon, Dublin und Bristol, jede mit eigenem Look, darunter eine Weihnachtskampagne. Die Betriebe sind erfunden; die Seiten zeigen, wie deine Seite auf dem Handy aussehen kann.",
-        "demo_label": "Demo – fiktiver Betrieb", "demo_open": "Demo öffnen",
+        "demos_h": "Echte Beispiele ansehen", "demos_p": "Sechs klickbare Demo-Websites, jede mit eigenem Stil. Die Betriebe sind fiktiv — so kann deine Seite auf dem Handy aussehen.",
+        "demo_label": "Demo", "demo_open": "Demo öffnen",
         "form_h": "Anfrage senden", "form_p": "Erzähl uns kurz von deinem Betrieb. Wir antworten per E-Mail mit Rückfragen oder einem schriftlichen Angebot. Unverbindlich.",
         "f_name": "Name", "f_email": "E-Mail", "f_biz": "Name des Betriebs oder aktuelle Website (optional)", "f_pkg": "Paket",
         "f_pkg_opts": ["Noch unsicher", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Nachricht", "f_send": "Anfrage senden",
@@ -1024,8 +1050,8 @@ WEB_EXTRA = {
         ],
     },
     "pt": {
-        "demos_h": "Demos", "demos_p": "Seis exemplos para pequenos negócios típicos em Lisboa, Dublin e Bristol, cada um com o seu estilo, incluindo uma campanha de Natal. Os negócios são fictícios; as páginas mostram como o seu site pode ficar no telemóvel.",
-        "demo_label": "Exemplo / demo – negócio fictício", "demo_open": "Ver demo",
+        "demos_h": "Veja exemplos reais", "demos_p": "Seis sites de demonstração, cada um com o seu estilo. Os negócios são fictícios — assim pode ficar o seu site no telemóvel.",
+        "demo_label": "Demo", "demo_open": "Ver demo",
         "form_h": "Pedir orçamento", "form_p": "Conte-nos um pouco sobre o seu negócio. Respondemos por e-mail com perguntas ou um orçamento por escrito. Sem compromisso.",
         "f_name": "Nome", "f_email": "E-mail", "f_biz": "Nome do negócio ou site atual (opcional)", "f_pkg": "Pacote",
         "f_pkg_opts": ["Ainda não sei", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Mensagem", "f_send": "Enviar pedido",
@@ -1053,7 +1079,8 @@ FORM_ACTION = "https://formsubmit.co/" + "desire.studio.agency@gmail.com"
 
 
 def demos_href(lang: str) -> str:
-    return "../demos/" if lang == "en" else "../../demos/"
+    """Relative path to the language-matched /demos/ overview from a /websites/ page."""
+    return page_paths(lang, 0, "websites")["demos"]
 
 
 def _demo_rel(slug: str, lang: str) -> str:
@@ -1061,22 +1088,51 @@ def _demo_rel(slug: str, lang: str) -> str:
     return _d.rel(slug, lang)
 
 
-def portfolio_section(lang: str) -> str:
-    x = WEB_EXTRA[lang]
-    base = demos_href(lang)
-    cards = "".join(f"""
-          <a class="product demo-card" href="{base}{_demo_rel(slug, lang)}">
-            <span class="pill">{esc(x["demo_label"])}</span>
-            <h3>{esc(name)}</h3>
-            <p><strong>{esc(niche[lang])}</strong> · {esc(desc[lang])}</p>
-            <span class="text-link">{esc(x["demo_open"])} →</span>
-          </a>""" for slug, niche, name, desc in DEMOS)
+def demo_card_list(lang: str, paths: dict) -> str:
+    """Screenshot cards linking to each demo in the page language."""
+    import demos as _d
+    sc = SHOWCASE[lang]
+    cards = []
+    for slug, name, _pkg in _d.DEMO_LIST:
+        href = paths["root"] + "demos/" + _d.rel(slug, lang)
+        img = paths["root"] + f"img/demos/{slug}.svg"
+        cards.append(f"""
+          <a class="product demo-card" href="{href}">
+            <img src="{img}" width="720" height="450" alt="" loading="lazy" decoding="async">
+            <div class="demo-card-body">
+              <span class="pill pill-demo">{esc(sc["mark"])}</span>
+              <p class="demo-kicker">{esc(_d.NICHE[slug][lang])}</p>
+              <h3>{esc(name)}</h3>
+              <p>{esc(_d.FEAT[slug][lang])}</p>
+              <span class="text-link">{esc(sc["open"])} →</span>
+            </div>
+          </a>""")
+    return "".join(cards)
+
+
+def examples_section(lang: str, paths: dict, where: str = "home") -> str:
+    sc = SHOWCASE[lang]
+    sid = "examples" if where == "home" else "demos"
+    lede = sc["lede_home"] if where == "home" else sc["lede_web"]
     return f"""
-      <section class="section" id="demos">
-        <div class="section-head"><h2>{esc(x["demos_h"])}</h2><p>{esc(x["demos_p"])}</p></div>
-        <div class="products demo-grid">{cards}
+      <section class="section examples-section" id="{sid}">
+        <div class="section-head">
+          <div>
+            <p class="kicker">{esc(sc["kicker"])}</p>
+            <h2>{esc(sc["h2"])}</h2>
+            <p>{esc(lede)}</p>
+          </div>
+          <div class="actions" style="margin:0">
+            <a class="btn btn-ghost" href="{paths["demos"]}">{esc(sc["all"])} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="products demo-grid">{demo_card_list(lang, paths)}
         </div>
       </section>"""
+
+
+def portfolio_section(lang: str) -> str:
+    return examples_section(lang, page_paths(lang, 0, "websites"), "web")
 
 
 def pre_enquiry_section(lang: str) -> str:
@@ -1229,7 +1285,7 @@ def home_body(lang: str, paths: dict) -> str:
           <div class="actions">
             <a class="btn btn-light" href="{paths["websites"]}#contacto">{esc(t["cta_web"])} <span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <p class="hero-links"><a href="{paths["websites"]}#demos">{esc(t["cta_secondary"])}</a></p>
+          <p class="hero-links"><a href="#examples">{esc(SHOWCASE[lang]["cta"])}</a></p>
           <p class="hero-note">{esc(t["hero_note"])}</p>
         </div>
         <aside class="ledger" aria-label="{esc(t["offer_title"])}">
@@ -1243,6 +1299,7 @@ def home_body(lang: str, paths: dict) -> str:
         </aside>
       </section>
 
+{examples_section(lang, paths, "home")}
       <section class="section" id="build-in-public">
         <div class="section-head">
           <div>

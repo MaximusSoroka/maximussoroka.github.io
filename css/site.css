@@ -935,3 +935,16 @@ nav a.nav-hot:hover { box-shadow: inset 0 0 0 1px rgba(63,230,242,.6), 0 0 16px 
 }
 @media (max-width: 600px) { .compare-tag { display: none; } }
 @media (max-width: 600px) { .web-hero .page-title { min-height: 3.24em; } } /* fallback font and Inter can differ by one line here: reserve it */
+
+/* 2026-12-03: homepage + /websites/ example showcase with screenshot cards */
+.demo-card { padding: 0; overflow: hidden; gap: 0; }
+.demo-card img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: var(--bg-2); }
+.demo-card-body { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.15rem 1.2rem; flex: 1; }
+.demo-card .demo-kicker { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
+.demo-card h3 { margin: .1rem 0 0; font-size: 1.15rem; line-height: 1.25; }
+.demo-card-body p { margin: 0; color: var(--ink-2); font-size: .92rem; }
+.demo-card .pill-demo { align-self: flex-start; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .15rem .5rem; }
+.demo-grid { align-items: stretch; }
+@media (max-width: 980px) { .demo-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .demo-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .demo-card:hover { transform: none; } }
