@@ -373,7 +373,7 @@
     }, 2400);
   });
 
-  /* ---------- Round 3: aurora, word reveal, magnetic, tilt, marquee, parallax ---------- */
+  /* ---------- Round 3: aurora, word reveal, magnetic, tilt, parallax ---------- */
   (function () {
     var hero = doc.querySelector(".home-hero");
     if (hero) {
@@ -402,15 +402,6 @@
         }
       });
       h.classList.add("wsplit");
-    });
-    // marquee for the stack
-    $all(".stack").forEach(function (ul) {
-      var wrap = doc.createElement("div"); wrap.className = "marquee-wrap";
-      ul.parentNode.insertBefore(wrap, ul); wrap.appendChild(ul);
-      $all(".stack-item", ul).forEach(function (li) {
-        var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); ul.appendChild(c);
-      });
-      ul.classList.add("marquee");
     });
     if (fine) {
       // magnetic buttons
