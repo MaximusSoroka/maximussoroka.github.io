@@ -42,12 +42,15 @@ def overview(lang: str, site: str, demos: list) -> str:
 def patch_pt_overview(doc: str, site: str) -> str:
     """Add the hreflang cluster and a language switch that points to the demo overviews (not to /websites/).
     Only touches the generated /demos/ overview; if its markup changes, the patch silently does nothing."""
+    # demos.py already writes a complete hreflang cluster (pt-PT / en-GB / de-DE).
+    # Only add one if none exists; do not match on hreflang="en", because the
+    # generator uses hreflang="en-GB" and a second cluster would be a duplicate.
     canon = f'<link rel="canonical" href="{site}/demos/">'
-    if canon in doc and 'hreflang="en"' not in doc:
+    if canon in doc and 'rel="alternate" hreflang=' not in doc:
         doc = doc.replace(canon, canon + (
-            f'\n  <link rel="alternate" hreflang="en" href="{site}/demos/en/">'
-            f'\n  <link rel="alternate" hreflang="de" href="{site}/demos/de/">'
             f'\n  <link rel="alternate" hreflang="pt-PT" href="{site}/demos/">'
+            f'\n  <link rel="alternate" hreflang="en-GB" href="{site}/demos/en/">'
+            f'\n  <link rel="alternate" hreflang="de-DE" href="{site}/demos/de/">'
             f'\n  <link rel="alternate" hreflang="x-default" href="{site}/demos/en/">'), 1)
     old = '<span><a href="../pt/websites/">PT</a> · <a href="../websites/">EN</a> · <a href="../de/websites/">DE</a></span>'
     new = ('<span aria-label="Idioma"><a href="#" hreflang="pt-PT" lang="pt-PT" aria-current="true">PT</a> · '
