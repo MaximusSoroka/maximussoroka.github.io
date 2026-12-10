@@ -3,8 +3,10 @@
 Each page is a one-page homepage CONCEPT proposed by Desire Agency for a local business that has no
 website of its own. Quality bar (owner, 10.12.2026; checklist: website_service/previews_qc/qualitaetscheck.md):
 - Content = only what is public and verifiable (directory listing, Google profile, the business's own
-  social posts): name, address, hours, phones, e-mail, services/menu. Nothing invented. Conflicting data is
-  left out or explicitly marked "a confirmar" (and the live open/closed chip is switched off).
+  social posts): name, address, hours, phones, e-mail, services/menu. Nothing invented.
+- Rule (Jojo, 10.12.2026): if public sources conflict on a field, leave that field out. Optional lead
+  fields ("hours", "email") are simply omitted -> no empty section, no "a confirmar" wording; the
+  contact/CTA layout adapts (hours facts item -> direct call action, hours table -> contact panel).
 - No reviews, ratings, prices, testimonials or numbers. No photos of the business (no rights).
 - Imagery: at most one free-licence photo (Pexels/Unsplash, hotlinked, sized, WebP) marked as
   illustrative and credited, or none (typographic hero on the theme gradient).
@@ -117,6 +119,16 @@ table.hours{width:100%;border-collapse:collapse}
 .hours th,.hours td{text-align:left;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:1rem}
 .hours th{font-weight:600}.hours td{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .hours tr.today th,.hours tr.today td{color:var(--accent-d);font-weight:700}
+.facts.n2 .wrap{grid-template-columns:repeat(2,1fr)}
+.facts.n1 .wrap{grid-template-columns:1fr}
+.fact .btn{min-height:44px;padding:.5rem 1.1rem;font-size:.95rem;justify-self:start}
+.fact .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.15rem}
+.visit.nohours{grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.vcta .lead2{font-size:1.12rem;color:var(--ink2);max-width:32rem;margin:-.2rem 0 1.6rem}
+.visit.nohours .panel{padding:2rem}
+.visit.nohours .panel .btn{width:100%}
+.main-end{padding-bottom:5rem}
+@media(max-width:640px){.main-end{padding-bottom:3.6rem}}
 .note{font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
 .panel dl{margin:0 0 1.4rem;display:grid;gap:1rem}.panel dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}.panel dd{margin:.15rem 0 0;font-size:1.05rem}
@@ -130,7 +142,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:
 footer img{width:56px;height:56px;border-radius:12px;display:block}
 footer p{margin:.25rem 0}
 .bar{display:none}
-@media(max-width:860px){.top nav{display:none}.about,.visit{grid-template-columns:1fr;gap:1.6rem}.facts .wrap{grid-template-columns:1fr}.fact,.fact+.fact{border-left:0;padding:1rem 0}.fact+.fact{border-top:1px solid var(--line)}}
+@media(max-width:860px){.top nav{display:none}.about,.visit,.visit.nohours{grid-template-columns:1fr;gap:1.6rem}.facts .wrap,.facts.n2 .wrap{grid-template-columns:1fr}.fact,.fact+.fact{border-left:0;padding:1rem 0}.fact+.fact{border-top:1px solid var(--line)}}
 @media(max-width:640px){body{font-size:16px;padding-bottom:76px}.banner .wrap{gap:.45rem;align-items:flex-start}.top{top:52px}.top .btn{display:none}
 .hero{min-height:560px}.hero .wrap{padding:5rem 0 2.6rem}section{padding-top:3.6rem}.cta{margin-top:3.6rem;padding:3.2rem 0}
 .bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
@@ -165,8 +177,8 @@ TEXTS = {
         "closed": "Fechado", "today": "Hoje", "open_now": "Aberto agora", "closed_now": "Fechado agora",
         "hours": "Horário", "hours_h": "Horário e morada", "address": "Morada", "phone": "Telefone", "email": "E-mail",
         "call": "Ligar", "map": "Como chegar", "map_open": "Abrir no Google Maps", "whatsapp": "WhatsApp",
-        "nav_about": "Sobre", "nav_visit": "Horário", "nav_contact": "Contacto",
-        "hours_note": "Horário publicado pelo próprio negócio. A confirmar antes da publicação.",
+        "nav_about": "Sobre", "nav_visit": "Horário", "nav_place": "Morada", "nav_contact": "Contacto",
+        "hours_note": "Horário publicado pelo próprio negócio.",
         "photo": "Foto ilustrativa", "photo_credit": "Fotografia ilustrativa (não é do local): {author} / {site}, licença livre.",
         "no_form": "Esta página não tem formulário nem recolhe dados.", "logo_alt": "Logótipo Desire Agency",
     },
@@ -184,8 +196,8 @@ TEXTS = {
         "closed": "Closed", "today": "Today", "open_now": "Open now", "closed_now": "Closed now",
         "hours": "Opening hours", "hours_h": "Hours and address", "address": "Address", "phone": "Phone", "email": "Email",
         "call": "Call", "map": "Directions", "map_open": "Open in Google Maps", "whatsapp": "WhatsApp",
-        "nav_about": "About", "nav_visit": "Hours", "nav_contact": "Contact",
-        "hours_note": "Hours as published by the business. To be confirmed before going live.",
+        "nav_about": "About", "nav_visit": "Hours", "nav_place": "Location", "nav_contact": "Contact",
+        "hours_note": "Hours as published by the business.",
         "photo": "Illustrative photo", "photo_credit": "Illustrative photo (not of the venue): {author} / {site}, free licence.",
         "no_form": "This page has no form and collects no data.", "logo_alt": "Desire Agency logo",
     },
@@ -234,7 +246,9 @@ def render(b: dict, site: str) -> str:
     phones = b["phones"]
     wa = b.get("whatsapp")  # only a publicly listed mobile number
     photo = b.get("photo")
-    live = b.get("hours_live", True)
+    hours = b.get("hours")            # None/absent = hours omitted (sources conflict or not verified)
+    has_hours = bool(hours)
+    live = has_hours and b.get("hours_live", True)
     hours_note = b.get("hours_note") or t["hours_note"]
     theme = b["theme"]
     style_vars = ";".join(f"--{k}:{v}" for k, v in theme.items())
@@ -245,8 +259,10 @@ def render(b: dict, site: str) -> str:
                f'{_e(b.get("cta_label") or t["call"])}</a>')
     if wa:
         secondary = f'<a class="btn btn-g" href="{_wa(wa)}" rel="noopener">{ico("chat", 18)} {t["whatsapp"]}</a>'
+        secondary_light = f'<a class="btn btn-o" href="{_wa(wa)}" rel="noopener">{ico("chat", 18)} {t["whatsapp"]}</a>'
     else:
         secondary = f'<a class="btn btn-g" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map"]}</a>'
+        secondary_light = f'<a class="btn btn-o" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map"]}</a>'
 
     items = "".join(f'<div class="item">{ico(i)}<h3>{_e(h)}</h3><p>{_e(p)}</p></div>' for i, h, p in b["menu"])
     tags = "".join(f'<li>{ico(i, 18)}<span>{_e(x)}</span></li>' for i, x in b.get("features", []))
@@ -254,7 +270,42 @@ def render(b: dict, site: str) -> str:
     quote = f'<p class="quote">{_e(b["quote"])}</p>' if b.get("quote") else ""
     phone_links = "<br>".join(f'<a href="tel:{_tel(p)}">{_e(p)}</a>' for p in phones)
     email = f'<div><dt>{t["email"]}</dt><dd><a href="mailto:{_e(b["email"])}">{_e(b["email"])}</a></dd></div>' if b.get("email") else ""
-    chip = (f'<span id="openchip">{_e(t["hours"])}</span>' if live else f'<span>{_e(b.get("hours_short", t["hours"]))}</span>')
+    chip = f'<span id="openchip">{_e(t["hours"])}</span>'
+    if has_hours:
+        facts_first = f'<div class="fact">{ico("clock")}<div><small>{t["hours"]}</small>{chip}</div></div>'
+    facts = []
+    if has_hours:
+        facts.append(f'<div class="fact">{ico("clock")}<div><small>{t["hours"]}</small>{chip}</div></div>')
+    facts.append(f'<div class="fact">{ico("pin")}<div><small>{t["address"]}</small><a href="{maps}" rel="noopener">{_e(b["address_short"])}</a></div></div>')
+    facts.append(f'<div class="fact">{ico("phone")}<div><small>{t["phone"]}</small><a href="tel:{_tel(phones[0])}">{_e(phones[0])}</a></div></div>')
+    if not has_hours:  # hours omitted -> e-mail (or WhatsApp) takes the strip position; call = sticky bar/header
+        if b.get("email"):
+            facts.append(f'<div class="fact">{ico("mail")}<div><small>{t["email"]}</small><a href="mailto:{_e(b["email"])}">{_e(b["email"])}</a></div></div>')
+        elif wa:
+            facts.append(f'<div class="fact">{ico("chat")}<div><small>{t["whatsapp"]}</small><a href="{_wa(wa)}" rel="noopener">{_e(wa)}</a></div></div>')
+    facts_html = "\n".join(facts)
+    facts_cls = f"facts n{len(facts)}"
+    nav_visit = (f'<a href="#visita">{t["nav_visit"]}</a>' if has_hours else f'<a href="#contacto">{t["nav_place"]}</a>')
+    final_cta = f"""<div class="cta"><div class="wrap">
+<h2>{_e(b['cta_h'])}</h2><p>{_e(b['cta_p'])}</p>
+<div class="btns">{primary}{secondary}</div>
+</div></div>"""
+    if has_hours:
+        visit_left = (f'<div><p class="eyebrow">{t["hours"]}</p><h2>{t["hours_h"]}</h2>\n<table class="hours"><tbody>\n'
+                      f'{_hours_rows(hours, t)}\n</tbody></table>\n<p class="note">{_e(hours_note)}</p></div>')
+        contact_btns = f'<div class="btns"><a class="btn btn-o" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map_open"]}</a></div>'
+        visit_cls = "visit"
+    else:
+        visit_left = (f'<div class="vcta"><p class="eyebrow">{_e(b.get("contact_eyebrow") or t["nav_contact"])}</p>'
+                      f'<h2>{_e(b.get("contact_h") or b["cta_h"])}</h2><p class="lead2">{_e(b.get("contact_p") or b["cta_p"])}</p>'
+                      f'<div class="btns">{primary}{secondary_light}</div></div>')
+        contact_btns = f'<div class="btns"><a class="btn btn-o" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map_open"]}</a></div>'
+        visit_cls = "visit nohours"
+        final_cta = ""  # the contact section already carries the CTA; no duplicate band
+    main_cls = "" if final_cta else ' class="main-end"'
+    live_js = f"window.__L__={json.dumps([t['open_now'], t['closed_now']], ensure_ascii=False)};" if live else "window.__L__=null;"
+    hours_script = f"<script>window.__HOURS__={_hours_js(hours)};{live_js}{JS}</script>" if has_hours else ""
+
     hero_img = _img(photo, photo["alt"]) if photo else ""
     hero_cls = "hero" if photo else "hero nophoto"
     credit_tag = f'<span class="credit">{t["photo"]}</span>' if photo else ""
@@ -269,7 +320,6 @@ def render(b: dict, site: str) -> str:
     if photo:
         host = "https://images.pexels.com" if "pexels.com" in photo["src"] else "https://images.unsplash.com"
         preconnect = f'<link rel="preconnect" href="{host}" crossorigin>\n'
-    live_js = f"window.__L__={json.dumps([t['open_now'], t['closed_now']], ensure_ascii=False)};" if live else "window.__L__=null;"
     return f"""<!DOCTYPE html>
 <html lang="{t["html_lang"]}">
 <head>
@@ -287,10 +337,10 @@ def render(b: dict, site: str) -> str:
 <div class="banner" role="note"><div class="wrap"><b>{t["badge"]}</b><span>{_e(banner)}</span></div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio">{_e(name)}</a>
-<nav aria-label="{_e(name)}"><a href="#sobre">{t["nav_about"]}</a><a href="#{_e(b['menu_id'])}">{_e(b['menu_nav'])}</a><a href="#visita">{t["nav_visit"]}</a><a href="#contacto">{t["nav_contact"]}</a></nav>
+<nav aria-label="{_e(name)}"><a href="#sobre">{t["nav_about"]}</a><a href="#{_e(b['menu_id'])}">{_e(b['menu_nav'])}</a>{nav_visit}<a href="#contacto">{t["nav_contact"]}</a></nav>
 <a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 16)} {_e(phones[0])}</a>
 </div></header>
-<main>
+<main{main_cls}>
 <div class="{hero_cls}" id="inicio">{hero_img}
 <div class="wrap">
 <span class="kicker">{_e(b['industry'])} · {_e(b['area'])}</span>
@@ -298,10 +348,8 @@ def render(b: dict, site: str) -> str:
 <p class="lead">{_e(b['lead'])}</p>
 <div class="btns">{primary}{secondary}</div>
 </div>{credit_tag}</div>
-<div class="facts"><div class="wrap">
-<div class="fact">{ico("clock")}<div><small>{t["hours"]}</small>{chip}</div></div>
-<div class="fact">{ico("pin")}<div><small>{t["address"]}</small><a href="{maps}" rel="noopener">{_e(b['address_short'])}</a></div></div>
-<div class="fact">{ico("phone")}<div><small>{t["phone"]}</small><a href="tel:{_tel(phones[0])}">{_e(phones[0])}</a></div></div>
+<div class="{facts_cls}"><div class="wrap">
+{facts_html}
 </div></div>
 <section id="sobre" class="wrap about">
 <div><p class="eyebrow">{_e(b['about_eyebrow'])}</p><h2>{_e(b['about_h'])}</h2>{quote}</div>
@@ -313,23 +361,16 @@ def render(b: dict, site: str) -> str:
 {f'<p class="note">{_e(b["menu_note"])}</p>' if b.get("menu_note") else ""}
 {f'<ul class="tags">{tags}</ul>' if tags else ""}
 </section>
-<section id="visita" class="wrap visit">
-<div><p class="eyebrow">{t["hours"]}</p><h2>{t["hours_h"]}</h2>
-<table class="hours"><tbody>
-{_hours_rows(b['hours'], t)}
-</tbody></table>
-<p class="note">{_e(hours_note)}</p></div>
+<section id="visita" class="wrap {visit_cls}">
+{visit_left}
 <div class="panel" id="contacto"><dl>
 <div><dt>{t["address"]}</dt><dd>{_e(b['address'])}</dd></div>
 <div><dt>{t["phone"]}</dt><dd>{phone_links}</dd></div>
 {email}
 </dl>
-<div class="btns"><a class="btn btn-o" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map_open"]}</a></div></div>
+{contact_btns}</div>
 </section>
-<div class="cta"><div class="wrap">
-<h2>{_e(b['cta_h'])}</h2><p>{_e(b['cta_p'])}</p>
-<div class="btns">{primary}{secondary}</div>
-</div></div>
+{final_cta}
 </main>
 <footer><div class="wrap">
 <img src="{LOGO}" alt="{t["logo_alt"]}" width="56" height="56" loading="lazy" decoding="async">
@@ -340,7 +381,7 @@ def render(b: dict, site: str) -> str:
 <p>{t["unlisted"]}</p>
 </div></div></footer>
 <nav class="bar" aria-label="{t['nav_contact']}"><a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 18)} {t["call"]}</a>{bar_second}</nav>
-<script>window.__HOURS__={_hours_js(b['hours'])};{live_js}{JS}</script>
+{hours_script}
 </body>
 </html>
 """
@@ -365,17 +406,15 @@ LEADS = [
                  ("spark", "Styling", "Styling para um look total."),
                  ("bag", "Produtos profissionais", "Produtos profissionais para o cuidado do cabelo, disponíveis no salão.")],
         "menu_note": "Lista detalhada de serviços e preços a acrescentar com o salão.",
-        "features": [("card", "Cartão de crédito, Visa, Multibanco e dinheiro"), ("clock", "Aberto ao sábado de manhã")],
-        "hours": [[("08:00", "20:00")]] * 5 + [[("08:00", "13:00")], None],
-        "hours_live": False,
-        "hours_short": "Segunda a sábado",
-        "hours_note": "Horário da ficha Páginas Amarelas. O perfil Google indica fecho às 19h00 nos dias úteis – a confirmar com o salão antes da publicação.",
+        "features": [("card", "Cartão de crédito, Visa, Multibanco e dinheiro")],
         "address": "Rua 4 de Infantaria 5B, Campo de Ourique, Lisboa",
         "address_short": "Rua 4 de Infantaria 5B",
         "maps_q": "Rua 4 de Infantaria 5B, Lisboa",
         "phones": ["213 976 305"],
         "email": "ma.cab@sapo.pt",
         "cta_label": "Ligar para marcar",
+        "contact_h": "Marque a sua visita",
+        "contact_p": "Ligue para o salão e combine o dia e a hora que lhe dão mais jeito.",
         "cta_h": "Marque a sua próxima visita",
         "cta_p": "Ligue para o salão e combine o dia e a hora que lhe dão mais jeito.",
         "photo": {"src": "https://images.pexels.com/photos/3993309/pexels-photo-3993309.jpeg", "focus": "50% 38%",
@@ -383,7 +422,7 @@ LEADS = [
                   "author": "cottonbro studio", "site": "Pexels",
                   "page": "https://www.pexels.com/photo/black-leather-padded-stainless-steel-chairs-3993309/"},
         "sources": [("ficha Páginas Amarelas", PAI + "45909-mario-cabeleireiros"),
-                    ("perfil Google (horário)", "https://www.google.com/maps/search/?api=1&query=M%C3%A1rio+Cabeleireiros+Rua+4+de+Infantaria+5B+Lisboa")],
+                    ("perfil Google", "https://www.google.com/maps/search/?api=1&query=M%C3%A1rio+Cabeleireiros+Rua+4+de+Infantaria+5B+Lisboa")],
         "theme": {"hero": "#1c1a1f", "hero-art": "linear-gradient(135deg,#231f26 0%,#3b2c27 100%)", "kicker": "#f0b892",
                   "accent": "#e8ad85", "accent-d": "#8a4520", "accent-ink": "#1c1208"},
     },
@@ -408,10 +447,6 @@ LEADS = [
         "menu_note": "Categorias da ementa publicadas na ficha do restaurante. Pratos e preços a acrescentar com o restaurante.",
         "features": [("wifi", "Wi-Fi"), ("snow", "Ar condicionado"), ("access", "Acesso para pessoas com mobilidade reduzida"),
                      ("parking", "Estacionamento pago"), ("card", "Multibanco, MB WAY, Visa, cartão de crédito, PayPal e dinheiro")],
-        "hours": [[("10:00", "22:00")]] * 7,
-        "hours_live": False,
-        "hours_short": "Almoço e jantar",
-        "hours_note": "Horário da ficha Páginas Amarelas. O perfil Google indica pausa das 15h30 às 19h00 e sábado fechado – a confirmar com o restaurante antes da publicação.",
         "address": "Avenida Infante Santo 32C, 1350-179 Lisboa",
         "address_short": "Av. Infante Santo 32C",
         "maps_q": "Avenida Infante Santo 32C, 1350-179 Lisboa",
@@ -425,7 +460,7 @@ LEADS = [
                   "author": "Kampus Production", "site": "Pexels",
                   "page": "https://www.pexels.com/photo/a-glass-of-wine-near-the-ceramic-plate-with-food-8507672/"},
         "sources": [("ficha Páginas Amarelas", PAI + "293338-tempero-e-paladar"),
-                    ("perfil Google (horário)", "https://www.google.com/maps/search/?api=1&query=Tempero+e+Paladar+Avenida+Infante+Santo+32C+Lisboa")],
+                    ("perfil Google", "https://www.google.com/maps/search/?api=1&query=Tempero+e+Paladar+Avenida+Infante+Santo+32C+Lisboa")],
         "theme": {"hero": "#5a1b0e", "hero-art": "linear-gradient(140deg,#7a2614 0%,#3f130a 100%)", "kicker": "#ffd29a",
                   "accent": "#f4ad62", "accent-d": "#983a15", "accent-ink": "#1b0d04"},
     },
@@ -451,7 +486,7 @@ LEADS = [
         "features": [("bag", "Aceita encomendas"), ("card", "Multibanco e dinheiro")],
         "hours": [[("08:00", "18:00")]] * 5 + [[("09:00", "13:30")], None],
         "hours_live": True,
-        "hours_note": "Horário publicado pelo café (a ficha Páginas Amarelas e o perfil Google coincidem). A confirmar antes da publicação.",
+        "hours_note": "Horário publicado pelo café (a ficha Páginas Amarelas e o perfil Google coincidem).",
         "address": "Rua Coelho da Rocha 130, 1350-081 Lisboa",
         "address_short": "Rua Coelho da Rocha 130",
         "maps_q": "Rua Coelho da Rocha 130, 1350-081 Lisboa",

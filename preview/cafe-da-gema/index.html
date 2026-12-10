@@ -68,6 +68,16 @@ table.hours{width:100%;border-collapse:collapse}
 .hours th,.hours td{text-align:left;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:1rem}
 .hours th{font-weight:600}.hours td{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .hours tr.today th,.hours tr.today td{color:var(--accent-d);font-weight:700}
+.facts.n2 .wrap{grid-template-columns:repeat(2,1fr)}
+.facts.n1 .wrap{grid-template-columns:1fr}
+.fact .btn{min-height:44px;padding:.5rem 1.1rem;font-size:.95rem;justify-self:start}
+.fact .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.15rem}
+.visit.nohours{grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.vcta .lead2{font-size:1.12rem;color:var(--ink2);max-width:32rem;margin:-.2rem 0 1.6rem}
+.visit.nohours .panel{padding:2rem}
+.visit.nohours .panel .btn{width:100%}
+.main-end{padding-bottom:5rem}
+@media(max-width:640px){.main-end{padding-bottom:3.6rem}}
 .note{font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
 .panel dl{margin:0 0 1.4rem;display:grid;gap:1rem}.panel dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}.panel dd{margin:.15rem 0 0;font-size:1.05rem}
@@ -81,7 +91,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:
 footer img{width:56px;height:56px;border-radius:12px;display:block}
 footer p{margin:.25rem 0}
 .bar{display:none}
-@media(max-width:860px){.top nav{display:none}.about,.visit{grid-template-columns:1fr;gap:1.6rem}.facts .wrap{grid-template-columns:1fr}.fact,.fact+.fact{border-left:0;padding:1rem 0}.fact+.fact{border-top:1px solid var(--line)}}
+@media(max-width:860px){.top nav{display:none}.about,.visit,.visit.nohours{grid-template-columns:1fr;gap:1.6rem}.facts .wrap,.facts.n2 .wrap{grid-template-columns:1fr}.fact,.fact+.fact{border-left:0;padding:1rem 0}.fact+.fact{border-top:1px solid var(--line)}}
 @media(max-width:640px){body{font-size:16px;padding-bottom:76px}.banner .wrap{gap:.45rem;align-items:flex-start}.top{top:52px}.top .btn{display:none}
 .hero{min-height:560px}.hero .wrap{padding:5rem 0 2.6rem}section{padding-top:3.6rem}.cta{margin-top:3.6rem;padding:3.2rem 0}
 .bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
@@ -103,7 +113,7 @@ footer p{margin:.25rem 0}
 <p class="lead">Lanches e bebidas que fazem lembrar casa – um pedaço do Brasil em Lisboa, na Rua Coelho da Rocha.</p>
 <div class="btns"><a class="btn btn-p" href="tel:+351214046272"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Ligar</a><a class="btn btn-g" href="https://wa.me/351962468613" rel="noopener"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.4-4A8 8 0 1 1 8.5 19z"/><path d="M9 10.5h6M9 13.5h4"/></svg> WhatsApp</a></div>
 </div><span class="credit">Foto ilustrativa</span></div>
-<div class="facts"><div class="wrap">
+<div class="facts n3"><div class="wrap">
 <div class="fact"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Horário</small><span id="openchip">Horário</span></div></div>
 <div class="fact"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Morada</small><a href="https://www.google.com/maps/search/?api=1&query=Café+da+Gema,+Rua+Coelho+da+Rocha+130,+1350-081+Lisboa" rel="noopener">Rua Coelho da Rocha 130</a></div></div>
 <div class="fact"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><small>Telefone</small><a href="tel:+351214046272">214 046 272</a></div></div>
@@ -129,7 +139,7 @@ footer p{margin:.25rem 0}
 <tr><th scope="row">Sábado</th><td>09:00–13:30</td></tr>
 <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
 </tbody></table>
-<p class="note">Horário publicado pelo café (a ficha Páginas Amarelas e o perfil Google coincidem). A confirmar antes da publicação.</p></div>
+<p class="note">Horário publicado pelo café (a ficha Páginas Amarelas e o perfil Google coincidem).</p></div>
 <div class="panel" id="contacto"><dl>
 <div><dt>Morada</dt><dd>Rua Coelho da Rocha 130, 1350-081 Lisboa</dd></div>
 <div><dt>Telefone</dt><dd><a href="tel:+351214046272">214 046 272</a><br><a href="tel:+351962468613">962 468 613</a></dd></div>

@@ -68,6 +68,16 @@ table.hours{width:100%;border-collapse:collapse}
 .hours th,.hours td{text-align:left;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:1rem}
 .hours th{font-weight:600}.hours td{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .hours tr.today th,.hours tr.today td{color:var(--accent-d);font-weight:700}
+.facts.n2 .wrap{grid-template-columns:repeat(2,1fr)}
+.facts.n1 .wrap{grid-template-columns:1fr}
+.fact .btn{min-height:44px;padding:.5rem 1.1rem;font-size:.95rem;justify-self:start}
+.fact .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.15rem}
+.visit.nohours{grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.vcta .lead2{font-size:1.12rem;color:var(--ink2);max-width:32rem;margin:-.2rem 0 1.6rem}
+.visit.nohours .panel{padding:2rem}
+.visit.nohours .panel .btn{width:100%}
+.main-end{padding-bottom:5rem}
+@media(max-width:640px){.main-end{padding-bottom:3.6rem}}
 .note{font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
 .panel dl{margin:0 0 1.4rem;display:grid;gap:1rem}.panel dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}.panel dd{margin:.15rem 0 0;font-size:1.05rem}
@@ -81,7 +91,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:
 footer img{width:56px;height:56px;border-radius:12px;display:block}
 footer p{margin:.25rem 0}
 .bar{display:none}
-@media(max-width:860px){.top nav{display:none}.about,.visit{grid-template-columns:1fr;gap:1.6rem}.facts .wrap{grid-template-columns:1fr}.fact,.fact+.fact{border-left:0;padding:1rem 0}.fact+.fact{border-top:1px solid var(--line)}}
+@media(max-width:860px){.top nav{display:none}.about,.visit,.visit.nohours{grid-template-columns:1fr;gap:1.6rem}.facts .wrap,.facts.n2 .wrap{grid-template-columns:1fr}.fact,.fact+.fact{border-left:0;padding:1rem 0}.fact+.fact{border-top:1px solid var(--line)}}
 @media(max-width:640px){body{font-size:16px;padding-bottom:76px}.banner .wrap{gap:.45rem;align-items:flex-start}.top{top:52px}.top .btn{display:none}
 .hero{min-height:560px}.hero .wrap{padding:5rem 0 2.6rem}section{padding-top:3.6rem}.cta{margin-top:3.6rem;padding:3.2rem 0}
 .bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
@@ -92,10 +102,10 @@ footer p{margin:.25rem 0}
 <div class="banner" role="note"><div class="wrap"><b>Conceito</b><span>Conceito – esboço para Mário Cabeleireiros, não é um site oficial</span></div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio">Mário Cabeleireiros</a>
-<nav aria-label="Mário Cabeleireiros"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#visita">Horário</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Mário Cabeleireiros"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#contacto">Morada</a><a href="#contacto">Contacto</a></nav>
 <a class="btn btn-p" href="tel:+351213976305"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 213 976 305</a>
 </div></header>
-<main>
+<main class="main-end">
 <div class="hero" id="inicio"><img src="https://images.pexels.com/photos/3993309/pexels-photo-3993309.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=960" srcset="https://images.pexels.com/photos/3993309/pexels-photo-3993309.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=640 640w, https://images.pexels.com/photos/3993309/pexels-photo-3993309.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=960 960w, https://images.pexels.com/photos/3993309/pexels-photo-3993309.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1440 1440w, https://images.pexels.com/photos/3993309/pexels-photo-3993309.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1920 1920w" sizes="100vw" alt="Cadeiras de cabeleireiro em pele preta num salão (fotografia ilustrativa)" width="1920" height="1280" fetchpriority="high" decoding="async" crossorigin="anonymous">
 <div class="wrap">
 <span class="kicker">Cabeleireiro · Campo de Ourique, Lisboa</span>
@@ -103,10 +113,10 @@ footer p{margin:.25rem 0}
 <p class="lead">Cortes, colorações e styling para um look completo, na Rua 4 de Infantaria.</p>
 <div class="btns"><a class="btn btn-p" href="tel:+351213976305"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Ligar para marcar</a><a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&query=Mário+Cabeleireiros,+Rua+4+de+Infantaria+5B,+Lisboa" rel="noopener"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Como chegar</a></div>
 </div><span class="credit">Foto ilustrativa</span></div>
-<div class="facts"><div class="wrap">
-<div class="fact"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Horário</small><span>Segunda a sábado</span></div></div>
+<div class="facts n3"><div class="wrap">
 <div class="fact"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Morada</small><a href="https://www.google.com/maps/search/?api=1&query=Mário+Cabeleireiros,+Rua+4+de+Infantaria+5B,+Lisboa" rel="noopener">Rua 4 de Infantaria 5B</a></div></div>
 <div class="fact"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><small>Telefone</small><a href="tel:+351213976305">213 976 305</a></div></div>
+<div class="fact"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><small>E-mail</small><a href="mailto:ma.cab@sapo.pt">ma.cab@sapo.pt</a></div></div>
 </div></div>
 <section id="sobre" class="wrap about">
 <div><p class="eyebrow">O salão</p><h2>O seu cabeleireiro em Campo de Ourique</h2><p class="quote">Soluções personalizadas e as últimas tendências em cortes, colorações e styling.</p></div>
@@ -116,20 +126,10 @@ footer p{margin:.25rem 0}
 <p class="eyebrow">Serviços</p><h2>O que fazemos</h2>
 <div class="menu"><div class="item"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg><h3>Cortes de cabelo</h3><p>Cortes à medida, com aconselhamento profissional.</p></div><div class="item"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg><h3>Colorações</h3><p>Cor de acordo com as últimas tendências.</p></div><div class="item"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg><h3>Styling</h3><p>Styling para um look total.</p></div><div class="item"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><h3>Produtos profissionais</h3><p>Produtos profissionais para o cuidado do cabelo, disponíveis no salão.</p></div></div>
 <p class="note">Lista detalhada de serviços e preços a acrescentar com o salão.</p>
-<ul class="tags"><li><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span>Cartão de crédito, Visa, Multibanco e dinheiro</span></li><li><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Aberto ao sábado de manhã</span></li></ul>
+<ul class="tags"><li><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span>Cartão de crédito, Visa, Multibanco e dinheiro</span></li></ul>
 </section>
-<section id="visita" class="wrap visit">
-<div><p class="eyebrow">Horário</p><h2>Horário e morada</h2>
-<table class="hours"><tbody>
-<tr><th scope="row">Segunda-feira</th><td>08:00–20:00</td></tr>
-<tr><th scope="row">Terça-feira</th><td>08:00–20:00</td></tr>
-<tr><th scope="row">Quarta-feira</th><td>08:00–20:00</td></tr>
-<tr><th scope="row">Quinta-feira</th><td>08:00–20:00</td></tr>
-<tr><th scope="row">Sexta-feira</th><td>08:00–20:00</td></tr>
-<tr><th scope="row">Sábado</th><td>08:00–13:00</td></tr>
-<tr><th scope="row">Domingo</th><td>Fechado</td></tr>
-</tbody></table>
-<p class="note">Horário da ficha Páginas Amarelas. O perfil Google indica fecho às 19h00 nos dias úteis – a confirmar com o salão antes da publicação.</p></div>
+<section id="visita" class="wrap visit nohours">
+<div class="vcta"><p class="eyebrow">Contacto</p><h2>Marque a sua visita</h2><p class="lead2">Ligue para o salão e combine o dia e a hora que lhe dão mais jeito.</p><div class="btns"><a class="btn btn-p" href="tel:+351213976305"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Ligar para marcar</a><a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=Mário+Cabeleireiros,+Rua+4+de+Infantaria+5B,+Lisboa" rel="noopener"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Como chegar</a></div></div>
 <div class="panel" id="contacto"><dl>
 <div><dt>Morada</dt><dd>Rua 4 de Infantaria 5B, Campo de Ourique, Lisboa</dd></div>
 <div><dt>Telefone</dt><dd><a href="tel:+351213976305">213 976 305</a></dd></div>
@@ -137,30 +137,17 @@ footer p{margin:.25rem 0}
 </dl>
 <div class="btns"><a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=Mário+Cabeleireiros,+Rua+4+de+Infantaria+5B,+Lisboa" rel="noopener"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Abrir no Google Maps</a></div></div>
 </section>
-<div class="cta"><div class="wrap">
-<h2>Marque a sua próxima visita</h2><p>Ligue para o salão e combine o dia e a hora que lhe dão mais jeito.</p>
-<div class="btns"><a class="btn btn-p" href="tel:+351213976305"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Ligar para marcar</a><a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&query=Mário+Cabeleireiros,+Rua+4+de+Infantaria+5B,+Lisboa" rel="noopener"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Como chegar</a></div>
-</div></div>
+
 </main>
 <footer><div class="wrap">
 <img src="../assets/desire-neon-512.svg" alt="Logótipo Desire Agency" width="56" height="56" loading="lazy" decoding="async">
 <div>
 <p><strong>Conceito</strong> – esboço de <a href="https://desire-agency.com/pt/websites/">Desire Agency</a>, Lisboa, para Mário Cabeleireiros. Não é um site oficial.</p>
-<p>Informação recolhida de fontes públicas: <a href="https://www.pai.pt/paginas/45909-mario-cabeleireiros" rel="noopener">ficha Páginas Amarelas</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A1rio+Cabeleireiros+Rua+4+de+Infantaria+5B+Lisboa" rel="noopener">perfil Google (horário)</a>, consultadas a 10 de dezembro de 2026. Sem avaliações, preços ou números inventados. Esta página não tem formulário nem recolhe dados.</p>
+<p>Informação recolhida de fontes públicas: <a href="https://www.pai.pt/paginas/45909-mario-cabeleireiros" rel="noopener">ficha Páginas Amarelas</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A1rio+Cabeleireiros+Rua+4+de+Infantaria+5B+Lisboa" rel="noopener">perfil Google</a>, consultadas a 10 de dezembro de 2026. Sem avaliações, preços ou números inventados. Esta página não tem formulário nem recolhe dados.</p>
 <p>Fotografia ilustrativa (não é do local): cottonbro studio / Pexels, licença livre. <a href="https://www.pexels.com/photo/black-leather-padded-stainless-steel-chairs-3993309/" rel="noopener">https://www.pexels.com/photo/black-leather-padded-stainless-steel-chairs-3993309/</a></p>
 <p>Esta página não está listada em nenhum índice e não deve ser partilhada publicamente.</p>
 </div></div></footer>
 <nav class="bar" aria-label="Contacto"><a class="btn btn-p" href="tel:+351213976305"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Ligar</a><a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=Mário+Cabeleireiros,+Rua+4+de+Infantaria+5B,+Lisboa" rel="noopener"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Como chegar</a></nav>
-<script>window.__HOURS__=[[["08:00","20:00"]],[["08:00","20:00"]],[["08:00","20:00"]],[["08:00","20:00"]],[["08:00","20:00"]],[["08:00","13:00"]],[]];window.__L__=null;
-(function(){
-var H=window.__HOURS__,L=window.__L__;if(!H)return;
-var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g={};
-p.forEach(function(x){g[x.type]=x.value});
-var d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g.weekday),m=(+g.hour%24)*60+(+g.minute),o=false;
-(H[d]||[]).forEach(function(r){var a=r[0].split(':'),b=r[1].split(':'),s=a[0]*60+ +a[1],e=b[0]*60+ +b[1];if(e<=s)e+=1440;if(m>=s&&m<e)o=true});
-var rows=document.querySelectorAll('table.hours tr');if(rows[d])rows[d].className='today';
-var c=document.getElementById('openchip');if(c&&L){c.className=o?'open':'closed';c.innerHTML='<i class="dot"></i>'+(o?L[0]:L[1]);}
-})();
-</script>
+
 </body>
 </html>
