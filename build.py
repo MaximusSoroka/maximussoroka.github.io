@@ -1008,6 +1008,7 @@ WEB_EXTRA = {
         "f_name": "Name", "f_email": "Email", "f_biz": "Business name or current website (optional)", "f_pkg": "Package",
         "f_pkg_opts": ["Not sure yet", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Message", "f_send": "Send enquiry",
         "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by FormSubmit (formsubmit.co); this site stores nothing. No newsletter, no sharing.",
+        "legal_link": "Privacy",
         "fallback": "Prefer email? Write to", "thanks": "Thank you – your message was sent. We will reply by email.",
         "subject": "New enquiry (EN) – Websites",
         "faq_h": "Questions owners ask first",
@@ -1032,6 +1033,7 @@ WEB_EXTRA = {
         "f_name": "Name", "f_email": "E-Mail", "f_biz": "Name des Betriebs oder aktuelle Website (optional)", "f_pkg": "Paket",
         "f_pkg_opts": ["Noch unsicher", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Nachricht", "f_send": "Anfrage senden",
         "privacy": "Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über FormSubmit (formsubmit.co) an unser Postfach zugestellt; diese Seite speichert nichts. Kein Newsletter, keine Weitergabe.",
+        "legal_link": "Datenschutz",
         "fallback": "Lieber per E-Mail? Schreib an", "thanks": "Danke – deine Nachricht wurde gesendet. Wir antworten per E-Mail.",
         "subject": "Neue Anfrage (DE) – Websites",
         "faq_h": "Fragen, die Inhaber zuerst stellen",
@@ -1056,6 +1058,7 @@ WEB_EXTRA = {
         "f_name": "Nome", "f_email": "E-mail", "f_biz": "Nome do negócio ou site atual (opcional)", "f_pkg": "Pacote",
         "f_pkg_opts": ["Ainda não sei", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Mensagem", "f_send": "Enviar pedido",
         "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através do FormSubmit (formsubmit.co); este site não guarda nada. Sem newsletter, sem partilha com terceiros.",
+        "legal_link": "Privacidade e dados",
         "fallback": "Prefere e-mail? Escreva para", "thanks": "Obrigado – a sua mensagem foi enviada. Respondemos por e-mail.",
         "subject": "Novo pedido (PT) – Sites",
         "faq_h": "Perguntas que os donos fazem primeiro",
@@ -1157,6 +1160,13 @@ def pre_enquiry_section(lang: str) -> str:
 """
 
 
+_LEGAL_HREF = {"en": "/legal/", "pt": "/pt/legal/", "de": "/de/legal/"}
+
+
+def _legal_href(lang: str) -> str:
+    return _LEGAL_HREF.get(lang, "/legal/")
+
+
 def contact_form(lang: str) -> str:
     x = WEB_EXTRA[lang]
     nxt = site_url(CANONICAL[(lang, "websites")]) + "?enviado=1#obrigado"
@@ -1171,6 +1181,11 @@ def contact_form(lang: str) -> str:
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" value="{esc(nxt)}">
           <input type="hidden" name="origem" value="{lang}" id="origem">
+          <input type="hidden" name="utm_source" value="">
+          <input type="hidden" name="utm_medium" value="">
+          <input type="hidden" name="utm_campaign" value="">
+          <input type="hidden" name="utm_content" value="">
+          <input type="hidden" name="utm_term" value="">
           <div class="hp" aria-hidden="true"><label><span class="visually-hidden">Leave empty</span><input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
           <div class="form-row">
             <label>{esc(x["f_name"])}<input type="text" name="name" required autocomplete="name" maxlength="120"></label>
@@ -1181,9 +1196,11 @@ def contact_form(lang: str) -> str:
           <label>{esc(x["f_msg"])}<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
           <p class="note form-privacy">{esc(x["privacy"])}</p>
           <div class="actions"><button class="btn btn-primary" type="submit">{esc(x["f_send"])} <span class="arrow" aria-hidden="true">→</span></button></div>
+          <p class="note form-legal-link"><a href="{esc(_legal_href(lang))}">{esc(x["legal_link"])}</a></p>
           <p class="note">{esc(x["fallback"])} <a href="{esc(_mailto(WEBSITES[lang]["subject"].format(name="Website")))}">{CONTACT_EMAIL}</a>.</p>
         </form>
         <script>(function(){{try{{var q=new URLSearchParams(location.search),o=document.getElementById("origem"),s=document.querySelector("select[name=pacote]"),u=["utm_source","utm_medium","utm_campaign","utm_content"].map(function(k){{return q.get(k)?k+"="+q.get(k):""}}).filter(Boolean).join("&");if(o&&u)o.value=o.value+" | "+u.slice(0,200);if(s&&q.get("pacote")){{for(var i=0;i<s.options.length;i++){{if(s.options[i].value===q.get("pacote"))s.selectedIndex=i}}}};}}catch(e){{}}}})();</script>
+        <script>(function(){{try{{var f=document.querySelector("form.contact-form");if(!f)return;var q=new URLSearchParams(location.search),clean=function(v){{return String(v||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,100);}};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){{var el=f.querySelector('input[type=hidden][name="'+k+'"]');if(!el)return;var v=q.has(k)?clean(q.get(k)):"";if(v){{try{{sessionStorage.setItem(k,v);}}catch(e){{}}}}else{{try{{v=clean(sessionStorage.getItem(k));}}catch(e){{v="";}}}}el.value=v;}});}}catch(e){{}}}})();</script>
       </section>"""
 
 
