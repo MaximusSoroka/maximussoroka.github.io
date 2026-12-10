@@ -7,7 +7,7 @@
   },
   "ui": {
     "pt": {
-      "demo_notice": "Assistente de demonstração, respostas a partir das nossas FAQ",
+      "demo_notice": "Respostas geradas por IA (Cloudflare) com base nas nossas FAQ; demonstração com dados fictícios.",
       "fictional_notice": "Negócio de exemplo fictício: Padaria Fictícia da Graça, Lisboa. Nomes, moradas, preços, horários e número de telefone são inventados.",
       "chat_title": "Padaria Fictícia da Graça",
       "chat_sub": "Assistente FAQ · PT",
@@ -26,7 +26,7 @@
       "page_title": "Demo do chatbot"
     },
     "en": {
-      "demo_notice": "Demo assistant, answers from our FAQ",
+      "demo_notice": "AI-generated answers (Cloudflare) based on our FAQ; demo with fictional data.",
       "fictional_notice": "Fictional example business: Padaria Fictícia da Graça, Lisbon. Names, addresses, prices, opening hours and phone number are made up.",
       "chat_title": "Padaria Fictícia da Graça",
       "chat_sub": "FAQ assistant · EN",
