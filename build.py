@@ -1855,6 +1855,33 @@ LEGAL = {
 }
 
 
+CHATBOT_PRIVACY = {
+    "en": (
+        "Chatbot demo",
+        "For the chatbot demo at /demo/chatbot/, the question text you enter is sent to Cloudflare, Inc. (Workers AI) to generate the answer. "
+        "Cloudflare, Inc. acts as a processor for this question text. "
+        "The chat is not stored; only an anonymised daily counter is kept.",
+    ),
+    "de": (
+        "Chatbot-Demo",
+        "Bei der Chatbot-Demo unter /demo/chatbot/ wird der eingegebene Fragetext an Cloudflare, Inc. (Workers AI) gesendet, um die Antwort zu erzeugen. "
+        "Cloudflare, Inc. ist dabei Auftragsverarbeiter für diesen Fragetext. "
+        "Der Chat wird nicht gespeichert, nur ein anonymisierter Tageszähler.",
+    ),
+    "pt": (
+        "Demo do chatbot",
+        "Na demo do chatbot em /demo/chatbot/, o texto da pergunta que introduz é enviado à Cloudflare, Inc. (Workers AI) para gerar a resposta. "
+        "A Cloudflare, Inc. é subcontratante para esse texto da pergunta. "
+        "A conversa não é guardada, apenas um contador diário anónimo.",
+    ),
+}
+
+
+def _legal_chatbot(lang: str) -> str:
+    h, p = CHATBOT_PRIVACY.get(lang, CHATBOT_PRIVACY["en"])
+    return f"\n      <h3>{esc(h)}</h3>\n      <p>{esc(p)}</p>"
+
+
 def _legal_field(k: str, v: str) -> str:
     if v.endswith("@gmail.com") or (v.count("@") == 1 and " " not in v):
         return f'<dt>{esc(k)}</dt><dd><a href="mailto:{esc(v)}">{esc(v)}</a></dd>'
@@ -1872,7 +1899,7 @@ def legal_body(lang: str) -> str:
       <p>{esc(t["status"])}</p>
       <p>{esc(t["ad"])}</p>
       <h2>{T3(lang, "Privacy", "Datenschutz", "Privacidade")}</h2>
-      <p>{esc(t["privacy"])}</p>
+      <p>{esc(t["privacy"])}</p>{_legal_chatbot(lang)}
       </div>
 """
 
