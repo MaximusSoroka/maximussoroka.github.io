@@ -1,20 +1,37 @@
-"""Personalised concept pages for individual leads (noindex), 2026-12-10. Imported by build.py.
+"""Personalised concept pages for individual leads (noindex). Imported by build.py.
 
-Each page is a small one-page homepage CONCEPT proposed by Desire Agency for a local business that
-has no website of its own. Content = only what the business itself has made public (Páginas Amarelas
-listing, checked 2026-12-10): name, address, hours, phone, e-mail, services/description.
-Nothing is invented: no reviews, ratings, prices, testimonials, numbers or photos.
-Visuals are CSS gradients and inline icons. No external requests, no frameworks.
-Pages live at /preview/<slug>/index.html, carry noindex,nofollow and are NOT listed in the sitemap,
-llms.txt, robots.txt or any navigation/overview.
+Each page is a one-page homepage CONCEPT proposed by Desire Agency for a local business that has no
+website of its own. Quality bar (owner, 10.12.2026; checklist: website_service/previews_qc/qualitaetscheck.md):
+- Content = only what is public and verifiable (directory listing, Google profile, the business's own
+  social posts): name, address, hours, phones, e-mail, services/menu. Nothing invented. Conflicting data is
+  left out or explicitly marked "a confirmar" (and the live open/closed chip is switched off).
+- No reviews, ratings, prices, testimonials or numbers. No photos of the business (no rights).
+- Imagery: at most one free-licence photo (Pexels/Unsplash, hotlinked, sized, WebP) marked as
+  illustrative and credited, or none (typographic hero on the theme gradient).
+- Display font: Fraunces 600 (SIL OFL 1.1, preview/assets/LICENSE-Fraunces.txt), Latin subset,
+  inlined as woff2 from preview/assets/fraunces-600.woff2.b64. Body: system sans. No other requests.
+- Pages live at /preview/<slug>/index.html, carry noindex,nofollow and are NOT listed in the sitemap,
+  llms.txt, robots.txt or any navigation/overview.
+Languages: lead field "lang" = "pt" (pt-PT, default) | "en".
 """
 from __future__ import annotations
 from html import escape as _e
+from pathlib import Path
+import json
 
 LOGO = "../assets/desire-neon-512.svg"  # /workspace/website/logo/neon-original/desire-neon-512.png (unchanged copy)
-CREDIT_URL = "https://desire-agency.com/pt/websites/"
-CHECKED = "10 de dezembro de 2026"
-DAYS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"]
+CREDIT_URL = {"pt": "https://desire-agency.com/pt/websites/", "en": "https://desire-agency.com/websites/"}
+_FONT_B64 = Path(__file__).with_name("preview") / "assets" / "fraunces-600.woff2.b64"
+
+
+def _font_face() -> str:
+    try:
+        b64 = _FONT_B64.read_text().strip()
+    except OSError:
+        return ""
+    return ('@font-face{font-family:"Fraunces";font-style:normal;font-weight:600;font-display:swap;'
+            f'src:url(data:font/woff2;base64,{b64}) format("woff2")}}')
+
 
 ICONS = {
     "scissors": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/>',
@@ -30,9 +47,10 @@ ICONS = {
     "wifi": '<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r=".8"/>',
     "snow": '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
     "access": '<circle cx="12" cy="4.5" r="1.8"/><path d="M12 8v6h5l2 6M12 11H8M9 14a5 5 0 1 0 6 6"/>',
-    "people": '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2A5 5 0 0 1 21 19"/>',
     "parking": '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 17V8h3.2a2.7 2.7 0 0 1 0 5.4H9.5"/>',
     "spark": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>',
+    "chat": '<path d="M4 20l1.4-4A8 8 0 1 1 8.5 19z"/><path d="M9 10.5h6M9 13.5h4"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
 }
 
 
@@ -42,80 +60,96 @@ def ico(name: str, size: int = 22) -> str:
 
 
 CSS = """
-:root{--bg:#fbfaff;--surface:#fff;--ink:#120f1c;--ink2:#2a2e37;--muted:#5e5873;--line:#e7e3f0;--radius:16px;--radius-l:24px;
---shadow:0 1px 2px rgba(14,16,20,.04),0 8px 24px -8px rgba(14,16,20,.10);
---sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
---serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+:root{--bg:#fbf8f3;--surface:#fff;--ink:#17130f;--ink2:#2c2721;--muted:#62584d;--line:#e8e0d4;--radius:14px;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--display:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
 a{color:var(--accent-d);text-underline-offset:3px}
-.wrap{width:min(1040px,calc(100% - 2.5rem));margin:0 auto}
-.banner{position:sticky;top:0;z-index:20;background:#fff3c4;color:#4a3a00;border-bottom:2px solid #e0b100;font-size:.92rem;font-weight:600;line-height:1.4}
-.banner .wrap{padding:.6rem 0;display:flex;gap:.6rem;align-items:flex-start}
-.banner b{background:#4a3a00;color:#fff3c4;border-radius:6px;padding:.05rem .45rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:var(--hero-art);opacity:.95}
-.hero .wrap{position:relative;padding:4.2rem 0 3.6rem;display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:center}
-.kicker{display:inline-flex;gap:.5rem;align-items:center;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--kicker)}
-h1{font-family:var(--display);font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:1.05;margin:.7rem 0 .9rem;letter-spacing:-.02em;font-weight:700}
-.lead{font-size:1.15rem;max-width:34rem;color:var(--hero-muted);margin:0 0 1.6rem}
+.wrap{width:min(1120px,calc(100% - 2.5rem));margin:0 auto}
+.banner{position:sticky;top:0;z-index:30;background:#fff3c4;color:#4a3a00;border-bottom:2px solid #e0b100;font-size:.88rem;font-weight:600;line-height:1.35}
+.banner .wrap{display:flex;gap:.6rem;align-items:center;padding:.45rem 0}
+.banner b{background:#4a3a00;color:#fff3c4;border-radius:6px;padding:.05rem .45rem;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.top{position:sticky;top:34px;z-index:25;background:rgba(251,248,243,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1.4rem;min-height:60px}
+.brand{font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none;margin-right:auto;line-height:1.1}
+.top nav{display:flex;gap:1.3rem}.top nav a{color:var(--ink2);text-decoration:none;font-size:.95rem;font-weight:550}.top nav a:hover{color:var(--accent-d)}
+.btn{display:inline-flex;gap:.55rem;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.25rem;border-radius:999px;font-weight:650;font-size:1rem;text-decoration:none;border:1.5px solid transparent;line-height:1.2}
+.btn-p{background:var(--accent);color:var(--accent-ink)}.btn-p:hover{filter:brightness(1.07)}
+.btn-g{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.55)}.btn-g:hover{background:rgba(255,255,255,.2)}
+.btn-o{background:transparent;color:var(--ink);border-color:var(--ink)}.btn-o:hover{background:var(--ink);color:#fff}
+.top .btn{min-height:42px;padding:.5rem 1rem;font-size:.92rem}
+.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--hero-art);overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,6,.25) 0%,rgba(10,8,6,.35) 40%,rgba(10,8,6,.82) 100%)}
+.hero.nophoto::after{background:none}
+.hero .wrap{padding:6rem 0 3.4rem}
+.kicker{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--kicker)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.015em}
+h1{font-size:clamp(2.7rem,8vw,5.6rem);line-height:.98;margin:.6rem 0 1rem;max-width:14ch}
+.lead{font-size:clamp(1.08rem,2vw,1.3rem);max-width:36rem;margin:0 0 1.8rem;color:rgba(255,255,255,.92)}
 .btns{display:flex;flex-wrap:wrap;gap:.7rem}
-.btn{display:inline-flex;gap:.5rem;align-items:center;min-height:46px;padding:.65rem 1.15rem;border-radius:999px;font-weight:650;font-size:.97rem;text-decoration:none;border:1.5px solid transparent}
-.btn-p{background:var(--accent);color:var(--accent-ink)}.btn-p:hover{filter:brightness(1.08)}
-.btn-g{background:rgba(255,255,255,.07);color:var(--hero-ink);border-color:rgba(255,255,255,.3)}.btn-g:hover{border-color:#fff}
-.chip{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;padding:.4rem .85rem;border-radius:999px;background:rgba(255,255,255,.1);font-size:.9rem;font-weight:600}
-.chip i{width:9px;height:9px;border-radius:50%;background:#9aa0a6;display:inline-block}.chip.open i{background:#3ccf91;box-shadow:0 0 0 4px rgba(60,207,145,.25)}.chip.closed i{background:#ff9a7a}
-.emblem{justify-self:center;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--emblem);box-shadow:0 30px 60px -20px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.18);color:var(--emblem-ink)}
-.emblem .ico{width:44%;height:44%;stroke-width:1.2}
-section{padding:3.4rem 0 0}
-h2{font-family:var(--display);font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.15;margin:0 0 1rem;letter-spacing:-.015em}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.3rem;box-shadow:var(--shadow)}
-.card h3{margin:.55rem 0 .3rem;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.97rem}
-.card .ico{color:var(--accent-d)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
-table.hours{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.hours th,.hours td{text-align:left;padding:.62rem 1rem;border-bottom:1px solid var(--line);font-size:.98rem}.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.credit{position:absolute;right:.8rem;bottom:.6rem;font-size:.72rem;color:rgba(255,255,255,.85);background:rgba(0,0,0,.35);padding:.15rem .5rem;border-radius:6px}
+.facts{background:var(--surface);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{display:flex;gap:.8rem;align-items:flex-start;padding:1.3rem 1.2rem 1.3rem 0}
+.fact+.fact{border-left:1px solid var(--line);padding-left:1.4rem}
+.fact .ico{color:var(--accent-d);flex:none;margin-top:.15rem}
+.fact small{display:block;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fact span,.fact a{font-weight:600;color:var(--ink)}.fact a{text-decoration:none}.fact a:hover{text-decoration:underline}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.4rem;background:#9aa0a6;vertical-align:middle}.open .dot{background:#1f9d63;box-shadow:0 0 0 4px rgba(31,157,99,.18)}.closed .dot{background:#c2410c}
+section{padding:5rem 0 0}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-d);margin:0 0 .6rem}
+h2{font-size:clamp(2rem,4.2vw,3rem);line-height:1.05;margin:0 0 1.2rem}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.about p{margin:0 0 1rem;font-size:1.1rem;color:var(--ink2)}
+.quote{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.3;color:var(--ink);border-left:3px solid var(--accent);padding-left:1.2rem;margin:0}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 3rem;border-top:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.item .ico{grid-row:span 2;color:var(--accent-d);margin-top:.3rem}
+.item h3{font-size:1.35rem;margin:0;line-height:1.2}
+.item p{margin:0;color:var(--muted);font-size:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.tags li{display:inline-flex;gap:.45rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.4rem .85rem;font-size:.93rem;color:var(--ink2)}
+.tags .ico{color:var(--accent-d)}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+table.hours{width:100%;border-collapse:collapse}
+.hours th,.hours td{text-align:left;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:1rem}
 .hours th{font-weight:600}.hours td{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
-.hours tr.today{background:var(--accent-soft)}.hours tr.today th::after{content:" · hoje";color:var(--accent-d);font-weight:700}
-.ph{border:2px dashed var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(0,0,0,.025) 12px 24px);font-size:.97rem}
-.ph b{color:var(--ink2)}
-.list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}.list li{display:flex;gap:.6rem;align-items:flex-start}.list .ico{margin-top:.2rem;color:var(--accent-d);flex:none}
-.contact dl{margin:0;display:grid;gap:.9rem}.contact dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}.contact dd{margin:.1rem 0 0;font-size:1.05rem}
-.note{font-size:.88rem;color:var(--muted)}
-footer{margin-top:4rem;background:#0b0b16;color:#c9c5de;padding:2.2rem 0 2.6rem;font-size:.92rem}
-footer a{color:#ff9cf0}
-footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
+.hours tr.today th,.hours tr.today td{color:var(--accent-d);font-weight:700}
+.note{font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+.panel dl{margin:0 0 1.4rem;display:grid;gap:1rem}.panel dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}.panel dd{margin:.15rem 0 0;font-size:1.05rem}
+.panel .btns .btn-o{min-height:46px}
+.cta{margin-top:5rem;background:var(--hero-art);color:#fff;text-align:center;padding:4.2rem 0}
+.cta h2{margin:0 auto .7rem;max-width:22ch}.cta p{margin:0 auto 1.6rem;max-width:36rem;color:rgba(255,255,255,.88)}
+.cta .btns{justify-content:center}
+footer{background:#0b0b10;color:#c9c5d6;padding:2.4rem 0 2.8rem;font-size:.9rem}
+footer a{color:#ffb4f2}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start}
 footer img{width:56px;height:56px;border-radius:12px;display:block}
 footer p{margin:.25rem 0}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding:2.6rem 0 2.4rem}.emblem{width:150px;order:-1;justify-self:start}.two{grid-template-columns:1fr}body{font-size:16px}.banner .wrap{flex-direction:column;gap:.3rem}}
+.bar{display:none}
+@media(max-width:860px){.top nav{display:none}.about,.visit{grid-template-columns:1fr;gap:1.6rem}.facts .wrap{grid-template-columns:1fr}.fact,.fact+.fact{border-left:0;padding:1rem 0}.fact+.fact{border-top:1px solid var(--line)}}
+@media(max-width:640px){body{font-size:16px;padding-bottom:76px}.banner .wrap{gap:.45rem;align-items:flex-start}.top{top:52px}.top .btn{display:none}
+.hero{min-height:560px}.hero .wrap{padding:5rem 0 2.6rem}section{padding-top:3.6rem}.cta{margin-top:3.6rem;padding:3.2rem 0}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.bar .btn{min-height:50px;padding:.6rem .5rem;font-size:.95rem}.bar .btn-o{border-color:var(--line)}}
 """
 
 JS = """
 (function(){
-var H=window.__HOURS__,chip=document.getElementById('openchip');if(!H||!chip)return;
+var H=window.__HOURS__,L=window.__L__;if(!H)return;
 var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g={};
 p.forEach(function(x){g[x.type]=x.value});
 var d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g.weekday),m=(+g.hour%24)*60+(+g.minute),o=false;
 (H[d]||[]).forEach(function(r){var a=r[0].split(':'),b=r[1].split(':'),s=a[0]*60+ +a[1],e=b[0]*60+ +b[1];if(e<=s)e+=1440;if(m>=s&&m<e)o=true});
-chip.className='chip '+(o?'open':'closed');chip.querySelector('span').textContent=o?'Aberto agora (segundo o horário da ficha pública)':'Fechado agora (segundo o horário da ficha pública)';
 var rows=document.querySelectorAll('table.hours tr');if(rows[d])rows[d].className='today';
+var c=document.getElementById('openchip');if(c&&L){c.className=o?'open':'closed';c.innerHTML='<i class="dot"></i>'+(o?L[0]:L[1]);}
 })();
 """
 
-
-def _hours_rows(hours: list) -> str:
-    out = []
-    for i, h in enumerate(hours):
-        txt = "Fechado" if not h else " / ".join(f"{a}–{b}" for a, b in h)
-        out.append(f"<tr><th scope=\"row\">{DAYS[i]}</th><td>{_e(txt)}</td></tr>")
-    return "\n".join(out)
-
-
-def _hours_js(hours: list) -> str:
-    return "[" + ",".join("[" + ",".join(f'["{a}","{b}"]' for a, b in (h or [])) + "]" for h in hours) + "]"
-
-# Banner / title / footer wording per lead language (b["lang"] = "pt" | "en", default "pt").
+# All visible UI strings per lead language. Banner/badge/footer wording is fixed (Jojo/Marketing 10.12.).
 TEXTS = {
     "pt": {
         "html_lang": "pt-PT",
@@ -124,9 +158,17 @@ TEXTS = {
         "title": "Conceito – {name} (esboço de Desire Agency)",
         "description": "Conceito de homepage para {name}, esboço de Desire Agency. Não é um site oficial.",
         "footer": '<strong>Conceito</strong> – esboço de <a href="{credit}">Desire Agency</a>, Lisboa, para {name}. Não é um site oficial.',
-        "source": "Fonte da informação: ficha pública em {label} ({url}), consultada a {checked}. Sem fotografias, avaliações, preços ou números inventados – tudo o que está aqui é só um ponto de partida.",
+        "source": "Informação recolhida de fontes públicas: {sources}, consultadas a {checked}. Sem avaliações, preços ou números inventados.",
         "unlisted": "Esta página não está listada em nenhum índice e não deve ser partilhada publicamente.",
         "checked": "10 de dezembro de 2026",
+        "days": ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"],
+        "closed": "Fechado", "today": "Hoje", "open_now": "Aberto agora", "closed_now": "Fechado agora",
+        "hours": "Horário", "hours_h": "Horário e morada", "address": "Morada", "phone": "Telefone", "email": "E-mail",
+        "call": "Ligar", "map": "Como chegar", "map_open": "Abrir no Google Maps", "whatsapp": "WhatsApp",
+        "nav_about": "Sobre", "nav_visit": "Horário", "nav_contact": "Contacto",
+        "hours_note": "Horário publicado pelo próprio negócio. A confirmar antes da publicação.",
+        "photo": "Foto ilustrativa", "photo_credit": "Fotografia ilustrativa (não é do local): {author} / {site}, licença livre.",
+        "no_form": "Esta página não tem formulário nem recolhe dados.", "logo_alt": "Logótipo Desire Agency",
     },
     "en": {
         "html_lang": "en",
@@ -135,9 +177,17 @@ TEXTS = {
         "title": "Concept sketch – {name} (by Desire Agency)",
         "description": "Concept sketch of a homepage for {name}, by Desire Agency. Not an official site.",
         "footer": '<strong>Concept sketch</strong> by <a href="{credit}">Desire Agency</a>, Lisbon, for {name}. Not an official site.',
-        "source": "Source of the information: public listing on {label} ({url}), checked on {checked}. No invented photos, reviews, prices or numbers – everything here is only a starting point.",
+        "source": "Information taken from public sources: {sources}, checked on {checked}. No invented reviews, prices or numbers.",
         "unlisted": "This page is not listed in any index and should not be shared publicly.",
         "checked": "10 December 2026",
+        "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "closed": "Closed", "today": "Today", "open_now": "Open now", "closed_now": "Closed now",
+        "hours": "Opening hours", "hours_h": "Hours and address", "address": "Address", "phone": "Phone", "email": "Email",
+        "call": "Call", "map": "Directions", "map_open": "Open in Google Maps", "whatsapp": "WhatsApp",
+        "nav_about": "About", "nav_visit": "Hours", "nav_contact": "Contact",
+        "hours_note": "Hours as published by the business. To be confirmed before going live.",
+        "photo": "Illustrative photo", "photo_credit": "Illustrative photo (not of the venue): {author} / {site}, free licence.",
+        "no_form": "This page has no form and collects no data.", "logo_alt": "Desire Agency logo",
     },
 }
 
@@ -146,21 +196,80 @@ def _tel(n: str) -> str:
     return "+351" + "".join(c for c in n if c.isdigit())
 
 
+def _wa(n: str) -> str:
+    return "https://wa.me/351" + "".join(c for c in n if c.isdigit())
+
+
+def _hours_rows(hours: list, t: dict) -> str:
+    out = []
+    for i, h in enumerate(hours):
+        txt = t["closed"] if not h else " · ".join(f"{a}–{b}" for a, b in h)
+        out.append(f'<tr><th scope="row">{t["days"][i]}</th><td>{_e(txt)}</td></tr>')
+    return "\n".join(out)
+
+
+def _hours_js(hours: list) -> str:
+    return "[" + ",".join("[" + ",".join(f'["{a}","{b}"]' for a, b in (h or [])) + "]" for h in hours) + "]"
+
+
+def _img(photo: dict, alt: str) -> str:
+    """Hotlinked, sized WebP from images.pexels.com or images.unsplash.com (base URL without query)."""
+    base = photo["src"]
+    if "pexels.com" in base:
+        q = lambda w: f"{base}?auto=compress&cs=tinysrgb&fm=webp&w={w}"
+    else:  # Unsplash
+        q = lambda w: f"{base}?auto=format&fit=crop&q=70&w={w}"
+    srcset = ", ".join(f"{q(w)} {w}w" for w in (640, 960, 1440, 1920))
+    return (f'<img src="{q(960)}" srcset="{srcset}" sizes="100vw" alt="{_e(alt, quote=True)}" '
+            f'width="1920" height="1280" fetchpriority="high" decoding="async" crossorigin="anonymous">')
+
+
 def render(b: dict, site: str) -> str:
     name = b["name"]
     url = f"{site}/preview/{b['slug']}/"
     lang = "en" if b.get("lang") == "en" else "pt"  # lead language; default PT
     t = TEXTS[lang]
     banner = t["banner"].format(name=name)
-    maps = "https://www.google.com/maps/search/?api=1&query=" + _e(b["maps_q"].replace(" ", "+"), quote=True)
+    maps = "https://www.google.com/maps/search/?api=1&query=" + _e((name + ", " + b["maps_q"]).replace(" ", "+"), quote=True)
     phones = b["phones"]
-    cards = "".join(
-        f'<div class="card">{ico(i)}<h3>{_e(t)}</h3><p>{_e(p)}</p></div>' for i, t, p in b["cards"])
-    feats = "".join(f'<li>{ico(i, 20)}<span>{_e(t)}</span></li>' for i, t in b["features"])
-    phone_links = " · ".join(f'<a href="tel:{_tel(p)}">{_e(p)}</a>' for p in phones)
-    extra_ph = b.get("placeholder")
-    ph_html = f'<div class="ph"><b>{_e(extra_ph[0])}</b> {_e(extra_ph[1])}</div>' if extra_ph else ""
-    style_vars = ";".join(f"--{k}:{v}" for k, v in b["theme"].items())
+    wa = b.get("whatsapp")  # only a publicly listed mobile number
+    photo = b.get("photo")
+    live = b.get("hours_live", True)
+    hours_note = b.get("hours_note") or t["hours_note"]
+    theme = b["theme"]
+    style_vars = ";".join(f"--{k}:{v}" for k, v in theme.items())
+    if photo and photo.get("focus"):
+        style_vars += f";--focus:{photo['focus']}"
+
+    primary = (f'<a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 18)} '
+               f'{_e(b.get("cta_label") or t["call"])}</a>')
+    if wa:
+        secondary = f'<a class="btn btn-g" href="{_wa(wa)}" rel="noopener">{ico("chat", 18)} {t["whatsapp"]}</a>'
+    else:
+        secondary = f'<a class="btn btn-g" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map"]}</a>'
+
+    items = "".join(f'<div class="item">{ico(i)}<h3>{_e(h)}</h3><p>{_e(p)}</p></div>' for i, h, p in b["menu"])
+    tags = "".join(f'<li>{ico(i, 18)}<span>{_e(x)}</span></li>' for i, x in b.get("features", []))
+    paras = "".join(f"<p>{_e(p)}</p>" for p in b["about"])
+    quote = f'<p class="quote">{_e(b["quote"])}</p>' if b.get("quote") else ""
+    phone_links = "<br>".join(f'<a href="tel:{_tel(p)}">{_e(p)}</a>' for p in phones)
+    email = f'<div><dt>{t["email"]}</dt><dd><a href="mailto:{_e(b["email"])}">{_e(b["email"])}</a></dd></div>' if b.get("email") else ""
+    chip = (f'<span id="openchip">{_e(t["hours"])}</span>' if live else f'<span>{_e(b.get("hours_short", t["hours"]))}</span>')
+    hero_img = _img(photo, photo["alt"]) if photo else ""
+    hero_cls = "hero" if photo else "hero nophoto"
+    credit_tag = f'<span class="credit">{t["photo"]}</span>' if photo else ""
+    photo_credit = ""
+    if photo:
+        photo_credit = (f'<p>{_e(t["photo_credit"].format(author=photo["author"], site=photo["site"]))} '
+                        f'<a href="{_e(photo["page"], quote=True)}" rel="noopener">{_e(photo["page"])}</a></p>')
+    sources = ", ".join(f'<a href="{_e(u, quote=True)}" rel="noopener">{_e(l)}</a>' for l, u in b["sources"])
+    bar_second = (f'<a class="btn btn-o" href="{_wa(wa)}" rel="noopener">{ico("chat", 18)} {t["whatsapp"]}</a>' if wa
+                  else f'<a class="btn btn-o" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map"]}</a>')
+    preconnect = ""
+    if photo:
+        host = "https://images.pexels.com" if "pexels.com" in photo["src"] else "https://images.unsplash.com"
+        preconnect = f'<link rel="preconnect" href="{host}" crossorigin>\n'
+    live_js = f"window.__L__={json.dumps([t['open_now'], t['closed_now']], ensure_ascii=False)};" if live else "window.__L__=null;"
     return f"""<!DOCTYPE html>
 <html lang="{t["html_lang"]}">
 <head>
@@ -171,147 +280,194 @@ def render(b: dict, site: str) -> str:
 <meta name="description" content="{_e(t["description"].format(name=name))}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="{b['theme']['hero']}">
-<style>{CSS}</style>
+<meta name="theme-color" content="{theme['hero']}">
+{preconnect}<style>{_font_face()}{CSS}</style>
 </head>
 <body style="{style_vars}">
 <div class="banner" role="note"><div class="wrap"><b>{t["badge"]}</b><span>{_e(banner)}</span></div></div>
-<header class="hero"><div class="wrap">
-<div>
-<span class="kicker">{ico(b['icon'], 18)} {_e(b['industry'])} · {_e(b['area'])}</span>
+<header class="top"><div class="wrap">
+<a class="brand" href="#inicio">{_e(name)}</a>
+<nav aria-label="{_e(name)}"><a href="#sobre">{t["nav_about"]}</a><a href="#{_e(b['menu_id'])}">{_e(b['menu_nav'])}</a><a href="#visita">{t["nav_visit"]}</a><a href="#contacto">{t["nav_contact"]}</a></nav>
+<a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 16)} {_e(phones[0])}</a>
+</div></header>
+<main>
+<div class="{hero_cls}" id="inicio">{hero_img}
+<div class="wrap">
+<span class="kicker">{_e(b['industry'])} · {_e(b['area'])}</span>
 <h1>{_e(name)}</h1>
 <p class="lead">{_e(b['lead'])}</p>
-<div class="btns"><a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico('phone', 18)} Ligar {_e(phones[0])}</a><a class="btn btn-g" href="{maps}" rel="noopener">{ico('pin', 18)} Como chegar</a></div>
-<div class="chip" id="openchip"><i></i><span>Horário na secção abaixo</span></div>
-</div>
-<div class="emblem" aria-hidden="true">{ico(b['icon'], 120)}</div>
-</div></header>
-<main class="wrap">
-<section><h2>{_e(b['about_h'])}</h2>
-<p style="max-width:44rem;margin:0 0 1.4rem">{_e(b['about'])}</p>
-<div class="cards">{cards}</div></section>
-<section class="two">
-<div><h2>Horário</h2>
+<div class="btns">{primary}{secondary}</div>
+</div>{credit_tag}</div>
+<div class="facts"><div class="wrap">
+<div class="fact">{ico("clock")}<div><small>{t["hours"]}</small>{chip}</div></div>
+<div class="fact">{ico("pin")}<div><small>{t["address"]}</small><a href="{maps}" rel="noopener">{_e(b['address_short'])}</a></div></div>
+<div class="fact">{ico("phone")}<div><small>{t["phone"]}</small><a href="tel:{_tel(phones[0])}">{_e(phones[0])}</a></div></div>
+</div></div>
+<section id="sobre" class="wrap about">
+<div><p class="eyebrow">{_e(b['about_eyebrow'])}</p><h2>{_e(b['about_h'])}</h2>{quote}</div>
+<div>{paras}</div>
+</section>
+<section id="{_e(b['menu_id'])}" class="wrap">
+<p class="eyebrow">{_e(b['menu_eyebrow'])}</p><h2>{_e(b['menu_h'])}</h2>
+<div class="menu">{items}</div>
+{f'<p class="note">{_e(b["menu_note"])}</p>' if b.get("menu_note") else ""}
+{f'<ul class="tags">{tags}</ul>' if tags else ""}
+</section>
+<section id="visita" class="wrap visit">
+<div><p class="eyebrow">{t["hours"]}</p><h2>{t["hours_h"]}</h2>
 <table class="hours"><tbody>
-{_hours_rows(b['hours'])}
+{_hours_rows(b['hours'], t)}
 </tbody></table>
-<p class="note">Horário tal como publicado na ficha pública do negócio ({CHECKED}). A confirmar com o negócio.</p></div>
-<div><h2>{_e(b['feat_h'])}</h2>
-<ul class="list">{feats}</ul>
-<div style="height:1rem"></div>{ph_html}</div>
+<p class="note">{_e(hours_note)}</p></div>
+<div class="panel" id="contacto"><dl>
+<div><dt>{t["address"]}</dt><dd>{_e(b['address'])}</dd></div>
+<div><dt>{t["phone"]}</dt><dd>{phone_links}</dd></div>
+{email}
+</dl>
+<div class="btns"><a class="btn btn-o" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map_open"]}</a></div></div>
 </section>
-<section class="contact"><h2>Contacto e morada</h2>
-<div class="card"><dl>
-<div><dt>Morada</dt><dd>{_e(b['address'])}<br><a href="{maps}" rel="noopener">Abrir no mapa</a></dd></div>
-<div><dt>Telefone</dt><dd>{phone_links}</dd></div>
-<div><dt>E-mail</dt><dd><a href="mailto:{_e(b['email'])}">{_e(b['email'])}</a></dd></div>
-</dl></div>
-<p class="note">Dados de contacto publicados pelo próprio negócio na ficha {_e(b['source_label'])}. Esta página não tem formulário nem recolhe dados.</p>
-</section>
+<div class="cta"><div class="wrap">
+<h2>{_e(b['cta_h'])}</h2><p>{_e(b['cta_p'])}</p>
+<div class="btns">{primary}{secondary}</div>
+</div></div>
 </main>
 <footer><div class="wrap">
-<img src="{LOGO}" alt="Logótipo Desire Agency" width="56" height="56">
+<img src="{LOGO}" alt="{t["logo_alt"]}" width="56" height="56" loading="lazy" decoding="async">
 <div>
-<p>{t["footer"].format(name=_e(name), credit=CREDIT_URL)}</p>
-<p>{t['source'].format(label=_e(b['source_label']), url=_e(b['source_url']), checked=t['checked'])}</p>
+<p>{t["footer"].format(name=_e(name), credit=CREDIT_URL[lang])}</p>
+<p>{t['source'].format(sources=sources, checked=t['checked'])} {t["no_form"]}</p>
+{photo_credit}
 <p>{t["unlisted"]}</p>
 </div></div></footer>
-<script>window.__HOURS__={_hours_js(b['hours'])};{JS}</script>
+<nav class="bar" aria-label="{t['nav_contact']}"><a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 18)} {t["call"]}</a>{bar_second}</nav>
+<script>window.__HOURS__={_hours_js(b['hours'])};{live_js}{JS}</script>
 </body>
 </html>
 """
 
 
-WEEK_9_20 = [[("08:00", "20:00")]] * 5 + [[("08:00", "13:00")], None]
+PAI = "https://www.pai.pt/paginas/"
 LEADS = [
     {
         "slug": "mario-cabeleireiros",
         "name": "Mário Cabeleireiros",
-        "industry": "Salão de cabeleireiro",
+        "industry": "Cabeleireiro",
         "area": "Campo de Ourique, Lisboa",
-        "icon": "scissors",
-        "lead": "Cortes de cabelo, colorações e styling em Campo de Ourique.",
-        "about_h": "O salão",
-        "about": "Salão de cabeleireiro na Rua 4 de Infantaria, em Campo de Ourique, Lisboa. Na ficha pública, o salão apresenta cortes de cabelo, colorações e styling e refere que tem produtos profissionais.",
-        "cards": [
-            ("scissors", "Cortes de cabelo", "Serviço indicado na ficha pública do salão."),
-            ("spark", "Colorações e styling", "Serviços indicados na ficha pública do salão."),
-            ("bag", "Produtos profissionais", "O salão refere que tem produtos profissionais para o cuidado do cabelo."),
-        ],
-        "feat_h": "Pagamento e dias de abertura",
-        "features": [("card", "Cartão de crédito, Visa, Multibanco e dinheiro"), ("clock", "Aberto aos sábados (até às 13h00)")],
-        "placeholder": ("Lista de serviços e preços:", "a fornecer pelo salão – só será publicada com a confirmação do próprio negócio."),
-        "hours": WEEK_9_20,
-        "address": "Rua 4 de Infantaria 5B, 1350-271 Lisboa (Campo de Ourique)",
-        "maps_q": "Rua 4 de Infantaria 5B, 1350-271 Lisboa",
+        "lead": "Cortes, colorações e styling para um look completo, na Rua 4 de Infantaria.",
+        "about_eyebrow": "O salão",
+        "about_h": "O seu cabeleireiro em Campo de Ourique",
+        "quote": "Soluções personalizadas e as últimas tendências em cortes, colorações e styling.",
+        "about": ["Bem-vindo ao Mário Cabeleireiros, salão de cabeleireiro na Rua 4 de Infantaria, em Campo de Ourique. Cortes de cabelo, colorações e styling, com a experiência de profissionais.",
+                  "No salão encontra também produtos profissionais para o cuidado do cabelo, para alcançar o look certo também em casa."],
+        "menu_id": "servicos", "menu_nav": "Serviços", "menu_eyebrow": "Serviços", "menu_h": "O que fazemos",
+        "menu": [("scissors", "Cortes de cabelo", "Cortes à medida, com aconselhamento profissional."),
+                 ("spark", "Colorações", "Cor de acordo com as últimas tendências."),
+                 ("spark", "Styling", "Styling para um look total."),
+                 ("bag", "Produtos profissionais", "Produtos profissionais para o cuidado do cabelo, disponíveis no salão.")],
+        "menu_note": "Lista detalhada de serviços e preços a acrescentar com o salão.",
+        "features": [("card", "Cartão de crédito, Visa, Multibanco e dinheiro"), ("clock", "Aberto ao sábado de manhã")],
+        "hours": [[("08:00", "20:00")]] * 5 + [[("08:00", "13:00")], None],
+        "hours_live": False,
+        "hours_short": "Segunda a sábado",
+        "hours_note": "Horário da ficha Páginas Amarelas. O perfil Google indica fecho às 19h00 nos dias úteis – a confirmar com o salão antes da publicação.",
+        "address": "Rua 4 de Infantaria 5B, Campo de Ourique, Lisboa",
+        "address_short": "Rua 4 de Infantaria 5B",
+        "maps_q": "Rua 4 de Infantaria 5B, Lisboa",
         "phones": ["213 976 305"],
         "email": "ma.cab@sapo.pt",
-        "source_label": "Páginas Amarelas",
-        "source_url": "https://www.pai.pt/paginas/45909-mario-cabeleireiros",
-        "theme": {"hero": "#1d2330", "hero-ink": "#f6f1ec", "hero-muted": "#cfc6bf", "kicker": "#e9a77c", "accent": "#c8794a",
-                  "accent-d": "#9c4f27", "accent-ink": "#fff", "accent-soft": "#fbeadf",
-                  "hero-art": "radial-gradient(circle at 85% 20%,rgba(200,121,74,.35),transparent 45%),linear-gradient(135deg,#1d2330 0%,#2b3345 100%)",
-                  "emblem": "linear-gradient(145deg,#c8794a,#7d3d1c)", "emblem-ink": "#fff6ee", "display": "var(--serif)"},
+        "cta_label": "Ligar para marcar",
+        "cta_h": "Marque a sua próxima visita",
+        "cta_p": "Ligue para o salão e combine o dia e a hora que lhe dão mais jeito.",
+        "photo": {"src": "https://images.pexels.com/photos/3993309/pexels-photo-3993309.jpeg", "focus": "50% 38%",
+                  "alt": "Cadeiras de cabeleireiro em pele preta num salão (fotografia ilustrativa)",
+                  "author": "cottonbro studio", "site": "Pexels",
+                  "page": "https://www.pexels.com/photo/black-leather-padded-stainless-steel-chairs-3993309/"},
+        "sources": [("ficha Páginas Amarelas", PAI + "45909-mario-cabeleireiros"),
+                    ("perfil Google (horário)", "https://www.google.com/maps/search/?api=1&query=M%C3%A1rio+Cabeleireiros+Rua+4+de+Infantaria+5B+Lisboa")],
+        "theme": {"hero": "#1c1a1f", "hero-art": "linear-gradient(135deg,#231f26 0%,#3b2c27 100%)", "kicker": "#f0b892",
+                  "accent": "#e8ad85", "accent-d": "#8a4520", "accent-ink": "#1c1208"},
     },
     {
         "slug": "tempero-e-paladar",
         "name": "Tempero e Paladar",
         "industry": "Restaurante",
         "area": "Avenida Infante Santo, Lisboa",
-        "icon": "fork",
-        "lead": "Comida típica portuguesa, hambúrgueres e tapas – ao almoço e ao jantar.",
-        "about_h": "O restaurante",
-        "about": "Comida típica portuguesa, também com hambúrgueres e tapas, na Avenida Infante Santo, em Lisboa. Serve almoço e jantar, todos os dias.",
-        "cards": [
-            ("fork", "Comida portuguesa", "Comida típica portuguesa, como o restaurante a descreve."),
-            ("spark", "Hambúrgueres e tapas", "Também disponíveis, segundo a ficha pública."),
-            ("clock", "Almoço e jantar", "Aberto todos os dias, das 10h00 às 22h00."),
-        ],
-        "feat_h": "Comodidades indicadas na ficha",
+        "lead": "Comida típica portuguesa – e também hambúrgueres e tapas – ao almoço e ao jantar.",
+        "about_eyebrow": "O restaurante",
+        "about_h": "Cozinha portuguesa na Infante Santo",
+        "quote": "Comida típica portuguesa, também com hambúrgueres e tapas.",
+        "about": ["O Tempero e Paladar serve comida típica portuguesa na Avenida Infante Santo, em Lisboa – e também hambúrgueres e tapas, para quem prefere algo diferente.",
+                  "Almoço e jantar numa sala com ar condicionado e Wi-Fi, com acesso para pessoas com mobilidade reduzida."],
+        "menu_id": "ementa", "menu_nav": "Ementa", "menu_eyebrow": "Ementa", "menu_h": "Da entrada à sobremesa",
+        "menu": [("fork", "Entradas e saladas", "Para começar a refeição."),
+                 ("fork", "Pratos de carne", "Da cozinha típica portuguesa."),
+                 ("fork", "Pratos de peixe", "Da cozinha típica portuguesa."),
+                 ("spark", "Hambúrgueres e tapas", "Também disponíveis, ao almoço e ao jantar."),
+                 ("spark", "Sobremesas", "Para terminar a refeição."),
+                 ("cup", "Vinhos e bebidas", "Vinhos, sangria, digestivos e refrigerantes.")],
+        "menu_note": "Categorias da ementa publicadas na ficha do restaurante. Pratos e preços a acrescentar com o restaurante.",
         "features": [("wifi", "Wi-Fi"), ("snow", "Ar condicionado"), ("access", "Acesso para pessoas com mobilidade reduzida"),
-                     ("parking", "Estacionamento pago"), ("people", "Ideal para famílias, amigos e refeições de negócios"),
-                     ("card", "Multibanco, MB WAY, Visa, PayPal, cartão de crédito e dinheiro")],
-        "placeholder": ("Ementa:", "a ficha pública organiza a ementa em Entradas, Saladas, Pratos de Carne, Pratos de Peixe, Sobremesas, Sangria e Digestivos, Vinhos e Refrigerantes. Pratos e preços a fornecer pelo restaurante."),
+                     ("parking", "Estacionamento pago"), ("card", "Multibanco, MB WAY, Visa, cartão de crédito, PayPal e dinheiro")],
         "hours": [[("10:00", "22:00")]] * 7,
+        "hours_live": False,
+        "hours_short": "Almoço e jantar",
+        "hours_note": "Horário da ficha Páginas Amarelas. O perfil Google indica pausa das 15h30 às 19h00 e sábado fechado – a confirmar com o restaurante antes da publicação.",
         "address": "Avenida Infante Santo 32C, 1350-179 Lisboa",
+        "address_short": "Av. Infante Santo 32C",
         "maps_q": "Avenida Infante Santo 32C, 1350-179 Lisboa",
         "phones": ["213 900 947", "920 357 190"],
         "email": "temperoepalador@gmail.com",
-        "source_label": "Páginas Amarelas",
-        "source_url": "https://www.pai.pt/paginas/293338-tempero-e-paladar",
-        "theme": {"hero": "#7a2a17", "hero-ink": "#fff6ec", "hero-muted": "#f2d9c4", "kicker": "#ffd29a", "accent": "#d9822b",
-                  "accent-d": "#a4471c", "accent-ink": "#1b0d04", "accent-soft": "#fbe9d8",
-                  "hero-art": "radial-gradient(circle at 12% 110%,rgba(255,196,120,.35),transparent 50%),linear-gradient(140deg,#8f3319 0%,#5a1b0e 100%)",
-                  "emblem": "radial-gradient(circle at 30% 25%,#f5c27a,#c0612a)", "emblem-ink": "#4a1d0b", "display": "var(--serif)"},
+        "cta_label": "Ligar para reservar",
+        "cta_h": "Reserve a sua mesa",
+        "cta_p": "Ligue para o restaurante para reservar ou saber mais sobre a ementa.",
+        "photo": {"src": "https://images.pexels.com/photos/8507672/pexels-photo-8507672.jpeg", "focus": "50% 55%",
+                  "alt": "Copo de vinho e prato servido numa mesa de restaurante (fotografia ilustrativa)",
+                  "author": "Kampus Production", "site": "Pexels",
+                  "page": "https://www.pexels.com/photo/a-glass-of-wine-near-the-ceramic-plate-with-food-8507672/"},
+        "sources": [("ficha Páginas Amarelas", PAI + "293338-tempero-e-paladar"),
+                    ("perfil Google (horário)", "https://www.google.com/maps/search/?api=1&query=Tempero+e+Paladar+Avenida+Infante+Santo+32C+Lisboa")],
+        "theme": {"hero": "#5a1b0e", "hero-art": "linear-gradient(140deg,#7a2614 0%,#3f130a 100%)", "kicker": "#ffd29a",
+                  "accent": "#f4ad62", "accent-d": "#983a15", "accent-ink": "#1b0d04"},
     },
     {
         "slug": "cafe-da-gema",
         "name": "Café da Gema",
-        "industry": "Café e pastelaria",
-        "area": "Rua Coelho da Rocha, Lisboa",
-        "icon": "cup",
-        "lead": "Lanches e bebidas que fazem lembrar os tempos em casa – um pedaço do Brasil em Lisboa.",
-        "about_h": "O café",
-        "about": "“Temos lanches e bebidas que te farão relembrar os tempos em casa. Levamos a você um pedaço do Brasil em Lisboa.” (texto do próprio café na ficha pública).",
-        "cards": [
-            ("cup", "Lanches e bebidas", "Como o café se apresenta na ficha pública."),
-            ("bag", "Aceita encomendas", "Indicado na ficha pública; combinar diretamente com o café."),
-            ("clock", "Segunda a sábado", "Das 08h00 às 18h00 durante a semana e das 09h00 às 13h30 ao sábado."),
-        ],
-        "feat_h": "Pagamento e encomendas",
-        "features": [("card", "Multibanco e dinheiro"), ("bag", "Aceita encomendas")],
-        "placeholder": ("Lista de produtos e preços:", "a fornecer pelo café – só será publicada com a confirmação do próprio negócio."),
+        "industry": "Café e pastelaria brasileira",
+        "area": "Campo de Ourique, Lisboa",
+        "lead": "Lanches e bebidas que fazem lembrar casa – um pedaço do Brasil em Lisboa, na Rua Coelho da Rocha.",
+        "about_eyebrow": "O café",
+        "about_h": "Um pedaço do Brasil em Campo de Ourique",
+        "quote": "“Temos lanches e bebidas que te farão relembrar os tempos em casa.”",
+        "about": ["O Café da Gema é uma pastelaria brasileira na Rua Coelho da Rocha, em Campo de Ourique. Na montra há salgados, bolos e pão de queijo; ao balcão, café e açaí.",
+                  "O café também aceita encomendas – basta ligar ou combinar diretamente ao balcão."],
+        "menu_id": "ementa", "menu_nav": "Na montra", "menu_eyebrow": "Na montra", "menu_h": "Sabores do Brasil",
+        "menu": [("spark", "Coxinha", "O clássico salgado brasileiro, de frango, servido quentinho."),
+                 ("spark", "Kibe", "Trigo para kibe, carne picada e especiarias."),
+                 ("spark", "Pão de queijo", "O pão de queijo brasileiro, para acompanhar o café."),
+                 ("cup", "Açaí", "Cremoso e fresco, com toppings à escolha: fruta, granola, leite condensado e mais."),
+                 ("bag", "Bolos e doces", "Bolos e doces brasileiros na montra."),
+                 ("cup", "Café", "Para tomar ao balcão, com um salgado ou um doce.")],
+        "menu_note": "Produtos referidos pelo próprio café nas suas publicações públicas. Lista completa e preços a acrescentar com o café.",
+        "features": [("bag", "Aceita encomendas"), ("card", "Multibanco e dinheiro")],
         "hours": [[("08:00", "18:00")]] * 5 + [[("09:00", "13:30")], None],
+        "hours_live": True,
+        "hours_note": "Horário publicado pelo café (a ficha Páginas Amarelas e o perfil Google coincidem). A confirmar antes da publicação.",
         "address": "Rua Coelho da Rocha 130, 1350-081 Lisboa",
+        "address_short": "Rua Coelho da Rocha 130",
         "maps_q": "Rua Coelho da Rocha 130, 1350-081 Lisboa",
         "phones": ["214 046 272", "962 468 613"],
+        "whatsapp": "962 468 613",
         "email": "petrone.gabriel@gmail.com",
-        "source_label": "Páginas Amarelas",
-        "source_url": "https://www.pai.pt/paginas/431207-cafe-da-gema",
-        "theme": {"hero": "#0d4f4a", "hero-ink": "#fffbea", "hero-muted": "#cfe6df", "kicker": "#ffd94d", "accent": "#f2b705",
-                  "accent-d": "#0d6b63", "accent-ink": "#1b1500", "accent-soft": "#e4f4f0",
-                  "hero-art": "radial-gradient(circle at 82% 25%,rgba(255,217,77,.45),transparent 40%),linear-gradient(135deg,#0d4f4a 0%,#093735 100%)",
-                  "emblem": "radial-gradient(circle at 35% 30%,#ffe27a,#f2b705)", "emblem-ink": "#5a4300", "display": "var(--sans)"},
+        "cta_h": "Faça a sua encomenda",
+        "cta_p": "Ligue ou envie mensagem para o café e combine a sua encomenda.",
+        "photo": {"src": "https://images.pexels.com/photos/34472660/pexels-photo-34472660.jpeg", "focus": "65% 50%",
+                  "alt": "Pão de queijo num prato, com café (fotografia ilustrativa)",
+                  "author": "Cibele Bergamim", "site": "Pexels",
+                  "page": "https://www.pexels.com/photo/afternoon-coffee-and-brazilian-snacks-on-a-table-34472660/"},
+        "sources": [("ficha Páginas Amarelas", PAI + "431207-cafe-da-gema"),
+                    ("publicações do café no Facebook", "https://www.bakerias.com/PT/Lisbon/112583703794688/Caf%C3%A9-da-Gema")],
+        "theme": {"hero": "#0d4f4a", "hero-art": "linear-gradient(135deg,#0d4f4a 0%,#082f2c 100%)", "kicker": "#ffd94d",
+                  "accent": "#f7c531", "accent-d": "#0b6158", "accent-ink": "#1b1500"},
     },
 ]
 
