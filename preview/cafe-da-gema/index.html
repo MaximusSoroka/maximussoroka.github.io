@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Rascunho – Café da Gema (proposta de Desire Agency)</title>
+<meta name="description" content="Rascunho de homepage para Café da Gema, proposto pela Desire Agency. Não é o site oficial.">
+<link rel="canonical" href="https://desire-agency.com/preview/cafe-da-gema/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d4f4a">
+<style>
+:root{--bg:#fbfaff;--surface:#fff;--ink:#120f1c;--ink2:#2a2e37;--muted:#5e5873;--line:#e7e3f0;--radius:16px;--radius-l:24px;
+--shadow:0 1px 2px rgba(14,16,20,.04),0 8px 24px -8px rgba(14,16,20,.10);
+--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:var(--accent-d);text-underline-offset:3px}
+.wrap{width:min(1040px,calc(100% - 2.5rem));margin:0 auto}
+.banner{position:sticky;top:0;z-index:20;background:#fff3c4;color:#4a3a00;border-bottom:2px solid #e0b100;font-size:.92rem;font-weight:600;line-height:1.4}
+.banner .wrap{padding:.6rem 0;display:flex;gap:.6rem;align-items:flex-start}
+.banner b{background:#4a3a00;color:#fff3c4;border-radius:6px;padding:.05rem .45rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:var(--hero-art);opacity:.95}
+.hero .wrap{position:relative;padding:4.2rem 0 3.6rem;display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:center}
+.kicker{display:inline-flex;gap:.5rem;align-items:center;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--kicker)}
+h1{font-family:var(--display);font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:1.05;margin:.7rem 0 .9rem;letter-spacing:-.02em;font-weight:700}
+.lead{font-size:1.15rem;max-width:34rem;color:var(--hero-muted);margin:0 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;gap:.5rem;align-items:center;min-height:46px;padding:.65rem 1.15rem;border-radius:999px;font-weight:650;font-size:.97rem;text-decoration:none;border:1.5px solid transparent}
+.btn-p{background:var(--accent);color:var(--accent-ink)}.btn-p:hover{filter:brightness(1.08)}
+.btn-g{background:rgba(255,255,255,.07);color:var(--hero-ink);border-color:rgba(255,255,255,.3)}.btn-g:hover{border-color:#fff}
+.chip{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;padding:.4rem .85rem;border-radius:999px;background:rgba(255,255,255,.1);font-size:.9rem;font-weight:600}
+.chip i{width:9px;height:9px;border-radius:50%;background:#9aa0a6;display:inline-block}.chip.open i{background:#3ccf91;box-shadow:0 0 0 4px rgba(60,207,145,.25)}.chip.closed i{background:#ff9a7a}
+.emblem{justify-self:center;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--emblem);box-shadow:0 30px 60px -20px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.18);color:var(--emblem-ink)}
+.emblem .ico{width:44%;height:44%;stroke-width:1.2}
+section{padding:3.4rem 0 0}
+h2{font-family:var(--display);font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.15;margin:0 0 1rem;letter-spacing:-.015em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.3rem;box-shadow:var(--shadow)}
+.card h3{margin:.55rem 0 .3rem;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.97rem}
+.card .ico{color:var(--accent-d)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+table.hours{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.hours th,.hours td{text-align:left;padding:.62rem 1rem;border-bottom:1px solid var(--line);font-size:.98rem}.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.hours th{font-weight:600}.hours td{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.hours tr.today{background:var(--accent-soft)}.hours tr.today th::after{content:" · hoje";color:var(--accent-d);font-weight:700}
+.ph{border:2px dashed var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(0,0,0,.025) 12px 24px);font-size:.97rem}
+.ph b{color:var(--ink2)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}.list li{display:flex;gap:.6rem;align-items:flex-start}.list .ico{margin-top:.2rem;color:var(--accent-d);flex:none}
+.contact dl{margin:0;display:grid;gap:.9rem}.contact dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}.contact dd{margin:.1rem 0 0;font-size:1.05rem}
+.note{font-size:.88rem;color:var(--muted)}
+footer{margin-top:4rem;background:#0b0b16;color:#c9c5de;padding:2.2rem 0 2.6rem;font-size:.92rem}
+footer a{color:#ff9cf0}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
+footer img{width:56px;height:56px;border-radius:12px;display:block}
+footer p{margin:.25rem 0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding:2.6rem 0 2.4rem}.emblem{width:150px;order:-1;justify-self:start}.two{grid-template-columns:1fr}body{font-size:16px}.banner .wrap{flex-direction:column;gap:.3rem}}
+</style>
+</head>
+<body style="--hero:#0d4f4a;--hero-ink:#fffbea;--hero-muted:#cfe6df;--kicker:#ffd94d;--accent:#f2b705;--accent-d:#0d6b63;--accent-ink:#1b1500;--accent-soft:#e4f4f0;--hero-art:radial-gradient(circle at 82% 25%,rgba(255,217,77,.45),transparent 40%),linear-gradient(135deg,#0d4f4a 0%,#093735 100%);--emblem:radial-gradient(circle at 35% 30%,#ffe27a,#f2b705);--emblem-ink:#5a4300;--display:var(--sans)">
+<div class="banner" role="note"><div class="wrap"><b>Rascunho</b><span>Rascunho / Entwurf / Draft – proposta de Desire Agency, não é o site oficial de Café da Gema</span></div></div>
+<header class="hero"><div class="wrap">
+<div>
+<span class="kicker"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/></svg> Café e pastelaria · Rua Coelho da Rocha, Lisboa</span>
+<h1>Café da Gema</h1>
+<p class="lead">Lanches e bebidas que fazem lembrar os tempos em casa – um pedaço do Brasil em Lisboa.</p>
+<div class="btns"><a class="btn btn-p" href="tel:+351214046272"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Ligar 214 046 272</a><a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&query=Rua+Coelho+da+Rocha+130,+1350-081+Lisboa" rel="noopener"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Como chegar</a></div>
+<div class="chip" id="openchip"><i></i><span>Horário na secção abaixo</span></div>
+</div>
+<div class="emblem" aria-hidden="true"><svg class="ico" aria-hidden="true" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/></svg></div>
+</div></header>
+<main class="wrap">
+<section><h2>O café</h2>
+<p style="max-width:44rem;margin:0 0 1.4rem">“Temos lanches e bebidas que te farão relembrar os tempos em casa. Levamos a você um pedaço do Brasil em Lisboa.” (texto do próprio café na ficha pública).</p>
+<div class="cards"><div class="card"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/></svg><h3>Lanches e bebidas</h3><p>Como o café se apresenta na ficha pública.</p></div><div class="card"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><h3>Aceita encomendas</h3><p>Indicado na ficha pública; combinar diretamente com o café.</p></div><div class="card"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Segunda a sábado</h3><p>Das 08h00 às 18h00 durante a semana e das 09h00 às 13h30 ao sábado.</p></div></div></section>
+<section class="two">
+<div><h2>Horário</h2>
+<table class="hours"><tbody>
+<tr><th scope="row">Segunda-feira</th><td>08:00–18:00</td></tr>
+<tr><th scope="row">Terça-feira</th><td>08:00–18:00</td></tr>
+<tr><th scope="row">Quarta-feira</th><td>08:00–18:00</td></tr>
+<tr><th scope="row">Quinta-feira</th><td>08:00–18:00</td></tr>
+<tr><th scope="row">Sexta-feira</th><td>08:00–18:00</td></tr>
+<tr><th scope="row">Sábado</th><td>09:00–13:30</td></tr>
+<tr><th scope="row">Domingo</th><td>Fechado</td></tr>
+</tbody></table>
+<p class="note">Horário tal como publicado na ficha pública do negócio (10 de dezembro de 2026). A confirmar com o negócio.</p></div>
+<div><h2>Pagamento e encomendas</h2>
+<ul class="list"><li><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span>Multibanco e dinheiro</span></li><li><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Aceita encomendas</span></li></ul>
+<div style="height:1rem"></div><div class="ph"><b>Lista de produtos e preços:</b> a fornecer pelo café – só será publicada com a confirmação do próprio negócio.</div></div>
+</section>
+<section class="contact"><h2>Contacto e morada</h2>
+<div class="card"><dl>
+<div><dt>Morada</dt><dd>Rua Coelho da Rocha 130, 1350-081 Lisboa<br><a href="https://www.google.com/maps/search/?api=1&query=Rua+Coelho+da+Rocha+130,+1350-081+Lisboa" rel="noopener">Abrir no mapa</a></dd></div>
+<div><dt>Telefone</dt><dd><a href="tel:+351214046272">214 046 272</a> · <a href="tel:+351962468613">962 468 613</a></dd></div>
+<div><dt>E-mail</dt><dd><a href="mailto:petrone.gabriel@gmail.com">petrone.gabriel@gmail.com</a></dd></div>
+</dl></div>
+<p class="note">Dados de contacto publicados pelo próprio negócio na ficha Páginas Amarelas. Esta página não tem formulário nem recolhe dados.</p>
+</section>
+</main>
+<footer><div class="wrap">
+<img src="../assets/desire-neon-512.svg" alt="Logótipo Desire Agency" width="56" height="56">
+<div>
+<p><strong>Rascunho / Entwurf / Draft</strong> – proposta de <a href="https://desire-agency.com/pt/websites/">Desire Agency</a>, Lisboa, para Café da Gema. Não é o site oficial de Café da Gema.</p>
+<p>Fonte da informação: ficha pública em Páginas Amarelas (https://www.pai.pt/paginas/431207-cafe-da-gema), consultada a 10 de dezembro de 2026. Sem fotografias, avaliações, preços ou números inventados – tudo o que está aqui é só um ponto de partida.</p>
+<p>Esta página não está listada em nenhum índice e não deve ser partilhada publicamente.</p>
+</div></div></footer>
+<script>window.__HOURS__=[[["08:00","18:00"]],[["08:00","18:00"]],[["08:00","18:00"]],[["08:00","18:00"]],[["08:00","18:00"]],[["09:00","13:30"]],[]];
+(function(){
+var H=window.__HOURS__,chip=document.getElementById('openchip');if(!H||!chip)return;
+var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g={};
+p.forEach(function(x){g[x.type]=x.value});
+var d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g.weekday),m=(+g.hour%24)*60+(+g.minute),o=false;
+(H[d]||[]).forEach(function(r){var a=r[0].split(':'),b=r[1].split(':'),s=a[0]*60+ +a[1],e=b[0]*60+ +b[1];if(e<=s)e+=1440;if(m>=s&&m<e)o=true});
+chip.className='chip '+(o?'open':'closed');chip.querySelector('span').textContent=o?'Aberto agora (segundo o horário da ficha pública)':'Fechado agora (segundo o horário da ficha pública)';
+var rows=document.querySelectorAll('table.hours tr');if(rows[d])rows[d].className='today';
+})();
+</script>
+</body>
+</html>
