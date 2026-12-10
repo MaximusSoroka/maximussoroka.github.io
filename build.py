@@ -2313,6 +2313,7 @@ def write_robots() -> None:
         ROOT / "robots.txt",
         "User-agent: *\n"
         "Allow: /\n"
+        "Disallow: /demos/conchanata/\n"
         f"\nSitemap: {site_url('/sitemap.xml')}\n",
     )
 
