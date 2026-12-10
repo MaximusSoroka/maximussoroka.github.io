@@ -2335,6 +2335,9 @@ def build() -> None:
         if rel_path == "demos/index.html":
             html_doc = demos_i18n.patch_pt_overview(html_doc, SITE_URL)
         write(ROOT / rel_path, html_doc)
+    import preview as _preview  # noindex lead drafts; deliberately not in sitemap/llms/nav
+    for rel_path, html_doc in _preview.pages(SITE_URL).items():
+        write(ROOT / rel_path, html_doc)
     write_public_tools_json()
     write_llms_txt()
     write_sitemap()
