@@ -1007,7 +1007,7 @@ WEB_EXTRA = {
         "form_h": "Send an enquiry", "form_p": "Tell us a little about your business. We reply by email with questions or a written quote. No obligation.",
         "f_name": "Name", "f_email": "Email", "f_biz": "Business name or current website (optional)", "f_pkg": "Package",
         "f_pkg_opts": ["Not sure yet", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Message", "f_send": "Send enquiry",
-        "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by FormSubmit (formsubmit.co); this site stores nothing. No newsletter, no sharing.",
+        "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by FormSubmit (formsubmit.co). This site stores none of your details. Only the visit source (utm parameters) stays in your browser tab until you close it and is sent with the form. No newsletter, no sharing.",
         "legal_link": "Privacy",
         "fallback": "Prefer email? Write to", "thanks": "Thank you – your message was sent. We will reply by email.",
         "subject": "New enquiry (EN) – Websites",
@@ -1032,7 +1032,7 @@ WEB_EXTRA = {
         "form_h": "Anfrage senden", "form_p": "Erzähl uns kurz von deinem Betrieb. Wir antworten per E-Mail mit Rückfragen oder einem schriftlichen Angebot. Unverbindlich.",
         "f_name": "Name", "f_email": "E-Mail", "f_biz": "Name des Betriebs oder aktuelle Website (optional)", "f_pkg": "Paket",
         "f_pkg_opts": ["Noch unsicher", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Nachricht", "f_send": "Anfrage senden",
-        "privacy": "Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über FormSubmit (formsubmit.co) an unser Postfach zugestellt; diese Seite speichert nichts. Kein Newsletter, keine Weitergabe.",
+        "privacy": "Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über FormSubmit (formsubmit.co) an unser Postfach zugestellt. Diese Seite speichert keine Daten von dir. Nur die Herkunft des Besuchs (utm-Parameter) bleibt im Browser-Tab, bis du ihn schließt, und wird mit dem Formular gesendet. Kein Newsletter, keine Weitergabe.",
         "legal_link": "Datenschutz",
         "fallback": "Lieber per E-Mail? Schreib an", "thanks": "Danke – deine Nachricht wurde gesendet. Wir antworten per E-Mail.",
         "subject": "Neue Anfrage (DE) – Websites",
@@ -1057,7 +1057,7 @@ WEB_EXTRA = {
         "form_h": "Pedir orçamento", "form_p": "Conte-nos um pouco sobre o seu negócio. Respondemos por e-mail com perguntas ou um orçamento por escrito. Sem compromisso.",
         "f_name": "Nome", "f_email": "E-mail", "f_biz": "Nome do negócio ou site atual (opcional)", "f_pkg": "Pacote",
         "f_pkg_opts": ["Ainda não sei", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Mensagem", "f_send": "Enviar pedido",
-        "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através do FormSubmit (formsubmit.co); este site não guarda nada. Sem newsletter, sem partilha com terceiros.",
+        "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através do FormSubmit (formsubmit.co). Este site não guarda os seus dados. Só a origem da visita (parâmetros utm) fica no separador do navegador até o fechar e segue com o formulário. Sem newsletter, sem partilha com terceiros.",
         "legal_link": "Privacidade e dados",
         "fallback": "Prefere e-mail? Escreva para", "thanks": "Obrigado – a sua mensagem foi enviada. Respondemos por e-mail.",
         "subject": "Novo pedido (PT) – Sites",
@@ -1199,8 +1199,7 @@ def contact_form(lang: str) -> str:
           <p class="note form-legal-link"><a href="{esc(_legal_href(lang))}">{esc(x["legal_link"])}</a></p>
           <p class="note">{esc(x["fallback"])} <a href="{esc(_mailto(WEBSITES[lang]["subject"].format(name="Website")))}">{CONTACT_EMAIL}</a>.</p>
         </form>
-        <script>(function(){{try{{var q=new URLSearchParams(location.search),o=document.getElementById("origem"),s=document.querySelector("select[name=pacote]"),u=["utm_source","utm_medium","utm_campaign","utm_content"].map(function(k){{return q.get(k)?k+"="+q.get(k):""}}).filter(Boolean).join("&");if(o&&u)o.value=o.value+" | "+u.slice(0,200);if(s&&q.get("pacote")){{for(var i=0;i<s.options.length;i++){{if(s.options[i].value===q.get("pacote"))s.selectedIndex=i}}}};}}catch(e){{}}}})();</script>
-        <script>(function(){{try{{var f=document.querySelector("form.contact-form");if(!f)return;var q=new URLSearchParams(location.search),clean=function(v){{return String(v||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,100);}};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){{var el=f.querySelector('input[type=hidden][name="'+k+'"]');if(!el)return;var v=q.has(k)?clean(q.get(k)):"";if(v){{try{{sessionStorage.setItem(k,v);}}catch(e){{}}}}else{{try{{v=clean(sessionStorage.getItem(k));}}catch(e){{v="";}}}}el.value=v;}});}}catch(e){{}}}})();</script>
+        <script>(function(){{try{{var f=document.querySelector("form.contact-form");if(!f)return;var q=new URLSearchParams(location.search),clean=function(v){{return String(v||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,100);}},vals={{}};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){{var v=q.has(k)?clean(q.get(k)):"";if(v){{try{{sessionStorage.setItem(k,v);}}catch(e){{}}}}else{{try{{v=clean(sessionStorage.getItem(k));}}catch(e){{v="";}}}}vals[k]=v;var el=f.querySelector('input[type=hidden][name="'+k+'"]');if(el)el.value=v;}});var o=document.getElementById("origem"),u=["utm_source","utm_medium","utm_campaign","utm_content"].map(function(k){{return vals[k]?k+"="+vals[k]:"";}}).filter(Boolean).join("&");if(o&&u)o.value=o.value+" | "+u;var s=f.querySelector("select[name=pacote]");if(s&&q.get("pacote")){{for(var i=0;i<s.options.length;i++){{if(s.options[i].value===q.get("pacote"))s.selectedIndex=i;}}}}}}catch(e){{}}}})();</script>
       </section>"""
 
 
