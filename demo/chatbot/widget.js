@@ -141,10 +141,17 @@
     if (ctrl) opts.signal = ctrl.signal;
     return fetch(endpoint, opts)
       .then(function (r) {
-        if (r.status !== 200) return null;
+        // Body auch bei Nicht-200 lesen: ein Limit-Hinweis darf trotzdem angezeigt werden.
         return r.json().then(function (d) {
-          if (!d || typeof d.reply !== "string" || !d.reply.trim()) return null;
-          return { reply: d.reply, source: typeof d.source === "string" ? d.source : "" };
+          if (!d || typeof d !== "object") return null;
+          var notice = "";
+          if (d.limit && typeof d.limit === "object" && d.limit.reached === true &&
+              typeof d.limit.notice === "string" && d.limit.notice.trim()) {
+            notice = d.limit.notice;
+          }
+          var ok = r.status === 200 && typeof d.reply === "string" && d.reply.trim();
+          if (!ok && !notice) return null;
+          return { reply: ok ? d.reply : null, source: typeof d.source === "string" ? d.source : "", notice: notice };
         }, function () { return null; });
       }, function () { return null; })
       .then(function (res) { clearTimeout(timer); return res; },
@@ -217,6 +224,11 @@
         var bubble = el("p", "faqw-bubble");
         bubble.textContent = localized(m.text); // nur textContent
         row.appendChild(who); row.appendChild(bubble);
+        if (m.role === "bot" && !m.pending && typeof m.notice === "string" && m.notice.trim()) {
+          var note = el("p", "faqw-limit-note");
+          note.textContent = m.notice; // nur textContent
+          row.appendChild(note);
+        }
         log.appendChild(row);
       });
       log.scrollTop = log.scrollHeight;
@@ -279,8 +291,9 @@
       renderLog();
       askAi(endpoint, lang, payload).then(function (res) {
         var i = history.indexOf(pending);
-        var msg = res ? { role: "bot", text: res.reply, source: res.source || "ai" }
+        var msg = res && typeof res.reply === "string" ? { role: "bot", text: res.reply, source: res.source || "ai" }
                       : localBotMessage(text, knownItem);
+        if (res && res.notice) msg.notice = res.notice;
         if (i >= 0) history[i] = msg; else history.push(msg);
         renderLog();
       });

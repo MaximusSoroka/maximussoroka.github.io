@@ -59,6 +59,8 @@ a { color: var(--accent); }
 .faqw-msg-bot .faqw-bubble { background: var(--bg-2); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
 .faqw-msg-user .faqw-bubble { background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 6px; }
 .faqw-msg-fallback .faqw-bubble { border-style: dashed; border-color: var(--accent); }
+.faqw-msg-bot { flex-direction: column; align-items: flex-start; }
+.faqw-limit-note { margin: 4px 0 0 4px; max-width: 85%; font-size: .75rem; line-height: 1.3; color: var(--muted); }
 
 .faqw-chips { padding: 8px 16px 4px; border-top: 1px solid var(--line); }
 .faqw-chips-label { margin: 0 0 6px; font-size: .78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
