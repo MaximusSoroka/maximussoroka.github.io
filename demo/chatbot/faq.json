@@ -22,7 +22,7 @@
       "fallback": "Desculpe, não encontrei essa informação nas nossas FAQ. Contacte-nos diretamente pelo telefone +351 000 000 000 (número fictício) e teremos todo o gosto em ajudar.",
       "load_error": "Não foi possível carregar as FAQ. Tente recarregar a página.",
       "lang_label": "Idioma",
-      "privacy": "As suas perguntas são processadas apenas no seu navegador. Nada é enviado para servidores nem guardado.",
+      "privacy": "A sua pergunta é enviada à Cloudflare (Workers AI) para gerar a resposta. A conversa não é guardada, apenas um contador diário anónimo.",
       "page_title": "Demo do chatbot"
     },
     "en": {
@@ -41,7 +41,7 @@
       "fallback": "Sorry, I couldn't find that in our FAQ. Please contact us directly by phone at +351 000 000 000 (fictional number) and we'll be happy to help.",
       "load_error": "The FAQ could not be loaded. Please reload the page.",
       "lang_label": "Language",
-      "privacy": "Your questions are processed only in your browser. Nothing is sent to a server or stored.",
+      "privacy": "Your question is sent to Cloudflare (Workers AI) to generate the answer. The chat is not stored, only an anonymised daily counter.",
       "page_title": "Chatbot demo"
     }
   },

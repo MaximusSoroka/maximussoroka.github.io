@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, follow">
   <title>Chatbot-Demo (FAQ) – Desire Agency</title>
-  <meta name="description" content="Demo eines FAQ-Chat-Assistenten für einen fiktiven Beispielbetrieb (Padaria Fictícia da Graça, Lissabon). Läuft nur im Browser, ohne Server und ohne Tracking.">
+  <meta name="description" content="Demo eines FAQ-Chat-Assistenten für einen fiktiven Beispielbetrieb (Padaria Fictícia da Graça, Lissabon). Die Frage wird an Cloudflare (Workers AI) gesendet, um die Antwort zu erzeugen; der Chat wird nicht gespeichert.">
   <link rel="canonical" href="https://desire-agency.com/demo/chatbot/">
   <meta name="theme-color" content="#b0169e">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -34,13 +34,13 @@
         <span data-faqw-text="fictional_notice">Negócio de exemplo fictício: Padaria Fictícia da Graça, Lisboa. Nomes, moradas, preços, horários e número de telefone são inventados.</span>
       </div>
 
-      <div data-faq-widget data-faq="faq.json">
+      <div data-faq-widget data-faq="faq.json" data-ai-endpoint="https://desire-chatbot-demo.desire-studio-agency.workers.dev/chat">
         <noscript><p>Este assistente precisa de JavaScript. / This assistant needs JavaScript.</p></noscript>
       </div>
     </main>
 
     <footer class="foot">
-      <p data-faqw-text="privacy">As suas perguntas são processadas apenas no seu navegador. Nada é enviado para servidores nem guardado.</p>
+      <p data-faqw-text="privacy">A sua pergunta é enviada à Cloudflare (Workers AI) para gerar a resposta. A conversa não é guardada, apenas um contador diário anónimo.</p>
       <p>© Desire Agency</p>
     </footer>
   </div>

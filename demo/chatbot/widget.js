@@ -1,6 +1,9 @@
-/* Desire Agency – FAQ-Demo-Widget (rein clientseitig).
-   Kein Server, keine externen Requests, kein Tracking, keine Cookies, kein localStorage.
-   Nutzertext wird nur per textContent ausgegeben (nie innerHTML).
+/* Desire Agency – FAQ-Demo-Widget.
+   Ohne data-ai-endpoint: rein clientseitig, keine externen Requests.
+   Mit data-ai-endpoint="…/chat" (Cloudflare Worker, Workers AI): die Frage und bis zu 5 vorherige
+   Nachrichten gehen per POST an diesen Endpunkt; bei Fehler/Timeout/leerer Antwort lokale FAQ.
+   Kein Tracking, keine Cookies, kein localStorage/sessionStorage.
+   Nutzertext und KI-Antwort werden nur per textContent ausgegeben (nie innerHTML).
    Trefferlogik: Übernahme der Stichwortsuche aus ../bot.py (faq_fallback), erweitert um
    FAQ-Stichwörter je Sprache, Akzent-Normalisierung und Wortgrenzen für Phrasen. */
 (function (global) {
@@ -110,8 +113,47 @@
     return e;
   }
 
-  function initWidget(root, faq) {
+  var AI_TIMEOUT_MS = 10000;
+
+  /* Letzte <= 6 Nachrichten (Nutzer + Assistent) fuer den KI-Endpunkt, je <= 300 Zeichen. */
+  function aiMessages(history, lang) {
+    var out = [];
+    history.forEach(function (m) {
+      if (m.greeting || m.pending) return; // Begruessung / Ladeplatzhalter nicht mitschicken
+      var txt = typeof m.text === "string" ? m.text : (m.text[lang] || m.text.en);
+      txt = String(txt || "").slice(0, 300);
+      if (txt) out.push({ role: m.role === "user" ? "user" : "assistant", content: txt });
+    });
+    return out.slice(-6);
+  }
+
+  /* POST an den Worker. Loest immer auf: {reply, source} oder null (= lokale FAQ nutzen). */
+  function askAi(endpoint, lang, messages) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, AI_TIMEOUT_MS);
+    var opts = {
+      method: "POST",
+      credentials: "omit",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lang: lang, messages: messages })
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(endpoint, opts)
+      .then(function (r) {
+        if (r.status !== 200) return null;
+        return r.json().then(function (d) {
+          if (!d || typeof d.reply !== "string" || !d.reply.trim()) return null;
+          return { reply: d.reply, source: typeof d.source === "string" ? d.source : "" };
+        }, function () { return null; });
+      }, function () { return null; })
+      .then(function (res) { clearTimeout(timer); return res; },
+            function () { clearTimeout(timer); return null; });
+  }
+
+  function initWidget(root, faq, endpoint) {
     var index = buildIndex(faq);
+    endpoint = String(endpoint || "").trim();
     var lang = pickLang(navigator.language || (navigator.languages && navigator.languages[0]));
     var history = []; // {role:'user'|'bot', text:{pt,en}|string}
 
@@ -213,17 +255,35 @@
       });
     }
 
+    function localBotMessage(text, knownItem) {
+      var hit = knownItem ? { item: knownItem } : match(text, index);
+      if (hit) {
+        return { role: "bot", text: { pt: hit.item.a.pt, en: hit.item.a.en }, id: hit.item.id, source: "local-faq" };
+      }
+      return { role: "bot", fallback: true, text: { pt: faq.ui.pt.fallback, en: faq.ui.en.fallback }, source: "local-fallback" };
+    }
+
     function ask(text, knownItem) {
       text = String(text || "").trim();
       if (!text) return;
       history.push({ role: "user", text: text });
-      var hit = knownItem ? { item: knownItem } : match(text, index);
-      if (hit) {
-        history.push({ role: "bot", text: { pt: hit.item.a.pt, en: hit.item.a.en }, id: hit.item.id });
-      } else {
-        history.push({ role: "bot", fallback: true, text: { pt: faq.ui.pt.fallback, en: faq.ui.en.fallback } });
+      if (!endpoint) {
+        history.push(localBotMessage(text, knownItem));
+        renderLog();
+        return;
       }
+      var payload = aiMessages(history, lang);
+      // KI-Modus: Platzhalter "…" bis die Antwort da ist (oder die lokale FAQ einspringt)
+      var pending = { role: "bot", pending: true, text: "…" };
+      history.push(pending);
       renderLog();
+      askAi(endpoint, lang, payload).then(function (res) {
+        var i = history.indexOf(pending);
+        var msg = res ? { role: "bot", text: res.reply, source: res.source || "ai" }
+                      : localBotMessage(text, knownItem);
+        if (i >= 0) history[i] = msg; else history.push(msg);
+        renderLog();
+      });
     }
 
     function setLang(l) {
@@ -241,7 +301,7 @@
       ask(v);
     });
 
-    history.push({ role: "bot", text: { pt: faq.ui.pt.greeting, en: faq.ui.en.greeting } });
+    history.push({ role: "bot", greeting: true, text: { pt: faq.ui.pt.greeting, en: faq.ui.en.greeting } });
     setLang(lang);
   }
 
@@ -251,7 +311,9 @@
     var src = roots[0].getAttribute("data-faq") || "faq.json";
     fetch(src, { credentials: "omit", cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (faq) { roots.forEach(function (r) { initWidget(r, faq); }); })
+      .then(function (faq) {
+        roots.forEach(function (r) { initWidget(r, faq, r.getAttribute("data-ai-endpoint")); });
+      })
       .catch(function () {
         roots.forEach(function (r) {
           var p = el("p", "faqw-error", "FAQ nicht geladen / FAQ not loaded / FAQ não carregadas.");
