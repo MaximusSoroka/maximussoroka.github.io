@@ -1,0 +1,92 @@
+/* Desire Agency – FAQ-Demo-Widget. Farben/Fonts wie css/site.css der Hauptseite (Light + Dark per prefers-color-scheme). */
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaff; --bg-2: #f3f0fa; --surface: #ffffff;
+  --ink: #120f1c; --muted: #5e5873;
+  --line: #e7e3f0; --line-2: #d6d0e4;
+  --accent: #b0169e; --accent-2: #8d0f80; --accent-soft: #fde8fa; --accent-ink: #ffffff;
+  --warn: #fdf1d3; --warn-ink: #6b4e09;
+  --radius-s: 10px; --radius: 16px; --radius-l: 24px;
+  --shadow: 0 1px 2px rgba(14, 16, 20, .04), 0 8px 24px -8px rgba(14, 16, 20, .10);
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #06060c; --bg-2: #0c0c18; --surface: #0f0e1c;
+    --ink: #f3f0fb; --muted: #a7a2c2;
+    --line: #1f1d36; --line-2: #2d2a4a;
+    --accent: #ff6be8; --accent-2: #ff9cf0; --accent-soft: #2b0d2e; --accent-ink: #14041a;
+    --warn: #1d1a10; --warn-ink: #e7cf8f;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-text-size-adjust: 100%; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
+.site-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.1rem; }
+.brand-mark { width: 36px; height: 36px; }
+.brand .wm-2 { color: var(--accent); }
+.back { font-size: .92rem; font-weight: 600; text-decoration: none; }
+
+.page-title { font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 12px 0 6px; letter-spacing: -.01em; }
+.page-lead { color: var(--muted); margin: 0 0 16px; }
+
+.notice { border-radius: var(--radius); padding: 12px 14px; margin: 0 0 10px; display: flex; gap: 10px; align-items: flex-start; }
+.notice strong { display: block; }
+.notice-demo { background: var(--accent-soft); border: 2px solid var(--accent); color: var(--ink); font-size: 1.02rem; font-weight: 600; }
+.notice-fictional { background: var(--warn); color: var(--warn-ink); border: 1px solid transparent; font-size: .92rem; }
+.notice-icon { flex: 0 0 auto; font-size: 1.2rem; line-height: 1.3; }
+
+/* ---- Widget ---- */
+.faqw { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow); overflow: hidden; margin-top: 18px; min-height: 420px; height: min(640px, calc(100dvh - 260px)); }
+.faqw-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.faqw-avatar { width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); font-size: 1.4rem; }
+.faqw-titles { flex: 1 1 auto; min-width: 0; }
+.faqw-title { margin: 0; font-size: 1.02rem; }
+.faqw-sub { margin: 0; font-size: .82rem; color: var(--muted); }
+.faqw-lang { display: inline-flex; border: 1.5px solid var(--accent); border-radius: 999px; overflow: hidden; font-weight: 700; font-size: .82rem; }
+.faqw-lang-btn { min-height: 40px; min-width: 46px; border: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+.faqw-lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.faqw-log { flex: 1 1 auto; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.faqw-msg { display: flex; }
+.faqw-msg-user { justify-content: flex-end; }
+.faqw-bubble { margin: 0; max-width: 85%; padding: 10px 14px; border-radius: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.faqw-msg-bot .faqw-bubble { background: var(--bg-2); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.faqw-msg-user .faqw-bubble { background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 6px; }
+.faqw-msg-fallback .faqw-bubble { border-style: dashed; border-color: var(--accent); }
+
+.faqw-chips { padding: 8px 16px 4px; border-top: 1px solid var(--line); }
+.faqw-chips-label { margin: 0 0 6px; font-size: .78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.faqw-chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.faqw-chip { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; cursor: pointer; text-align: left; }
+.faqw-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.faqw-form { display: flex; gap: 8px; padding: 12px 16px 16px; }
+.faqw-input { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 0 14px; border-radius: var(--radius-s); border: 1.5px solid var(--line-2); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.faqw-send { min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius-s); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.faqw-error { padding: 16px; }
+
+.faqw-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.foot { margin-top: 18px; color: var(--muted); font-size: .88rem; }
+.foot p { margin: 4px 0; }
+
+@media (max-width: 520px) {
+  .site-head { padding: 10px 0; }
+  .page-title { margin: 4px 0 10px; }
+  .notice { padding: 10px 12px; margin-bottom: 8px; }
+  .faqw { height: auto; min-height: 0; border-radius: var(--radius); }
+  .faqw { margin-top: 12px; }
+  .faqw-log { min-height: 110px; max-height: 40dvh; padding: 12px; }
+  .faqw-chips-row { gap: 6px; }
+  .faqw-chip { min-height: 44px; padding: 4px 12px; font-size: .88rem; }
+  .faqw-form { padding: 10px 12px 12px; }
+  .faqw-bubble { max-width: 92%; }
+  .faqw-send { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .faqw-log { scroll-behavior: auto; } }

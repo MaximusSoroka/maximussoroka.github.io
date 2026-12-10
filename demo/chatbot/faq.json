@@ -1,0 +1,348 @@
+{
+  "_hinweis": "BEISPIEL / EXEMPLO / EXAMPLE: fiktiver Betrieb \"Padaria Fictícia da Graça\", Lissabon. Alle Namen, Adressen, Preise, Zeiten und die Telefonnummer sind erfunden. Quelle: ../faq_lissabon_beispiel.md",
+  "business": {
+    "name": "Padaria Fictícia da Graça",
+    "phone": "+351 000 000 000",
+    "fictional": true
+  },
+  "ui": {
+    "pt": {
+      "demo_notice": "Assistente de demonstração, respostas a partir das nossas FAQ",
+      "fictional_notice": "Negócio de exemplo fictício: Padaria Fictícia da Graça, Lisboa. Nomes, moradas, preços, horários e número de telefone são inventados.",
+      "chat_title": "Padaria Fictícia da Graça",
+      "chat_sub": "Assistente FAQ · PT",
+      "greeting": "Olá! Sou o assistente de demonstração da Padaria Fictícia da Graça. Pergunte-me sobre horários, preços, encomendas ou alergénios.",
+      "input_label": "A sua pergunta",
+      "placeholder": "Escreva a sua pergunta…",
+      "send": "Enviar",
+      "chips_label": "Perguntas frequentes",
+      "log_label": "Conversa",
+      "you": "Você",
+      "bot": "Assistente",
+      "fallback": "Desculpe, não encontrei essa informação nas nossas FAQ. Contacte-nos diretamente pelo telefone +351 000 000 000 (número fictício) e teremos todo o gosto em ajudar.",
+      "load_error": "Não foi possível carregar as FAQ. Tente recarregar a página.",
+      "lang_label": "Idioma",
+      "privacy": "As suas perguntas são processadas apenas no seu navegador. Nada é enviado para servidores nem guardado.",
+      "page_title": "Demo do chatbot"
+    },
+    "en": {
+      "demo_notice": "Demo assistant, answers from our FAQ",
+      "fictional_notice": "Fictional example business: Padaria Fictícia da Graça, Lisbon. Names, addresses, prices, opening hours and phone number are made up.",
+      "chat_title": "Padaria Fictícia da Graça",
+      "chat_sub": "FAQ assistant · EN",
+      "greeting": "Hello! I'm the demo assistant of Padaria Fictícia da Graça. Ask me about opening hours, prices, orders or allergens.",
+      "input_label": "Your question",
+      "placeholder": "Type your question…",
+      "send": "Send",
+      "chips_label": "Frequent questions",
+      "log_label": "Conversation",
+      "you": "You",
+      "bot": "Assistant",
+      "fallback": "Sorry, I couldn't find that in our FAQ. Please contact us directly by phone at +351 000 000 000 (fictional number) and we'll be happy to help.",
+      "load_error": "The FAQ could not be loaded. Please reload the page.",
+      "lang_label": "Language",
+      "privacy": "Your questions are processed only in your browser. Nothing is sent to a server or stored.",
+      "page_title": "Chatbot demo"
+    }
+  },
+  "chips": [
+    "hours",
+    "prices",
+    "orders",
+    "allergens"
+  ],
+  "items": [
+    {
+      "id": "about",
+      "keywords": {
+        "pt": [
+          "sobre",
+          "quem são",
+          "o que fazem",
+          "pão",
+          "esplanada",
+          "pastelaria"
+        ],
+        "en": [
+          "about",
+          "who are you",
+          "what do you do",
+          "terrace",
+          "seating"
+        ]
+      },
+      "q": {
+        "pt": "O que é a Padaria Fictícia da Graça?",
+        "en": "What is Padaria Fictícia da Graça?"
+      },
+      "a": {
+        "pt": "Somos uma pequena padaria de bairro na Graça, em Lisboa. Fazemos pão de massa-mãe, pastéis de nata e bolos caseiros. Temos uma esplanada pequena com 4 mesas.",
+        "en": "We are a small neighbourhood bakery in Graça, Lisbon, serving sourdough bread, pastéis de nata and homemade cakes. We have a small terrace with 4 tables."
+      }
+    },
+    {
+      "id": "hours",
+      "keywords": {
+        "pt": [
+          "horário",
+          "horas",
+          "aberto",
+          "abrem",
+          "abre",
+          "fecham",
+          "fecha",
+          "encerrado",
+          "domingo",
+          "sábado",
+          "feriado",
+          "feriados",
+          "natal",
+          "funcionamento"
+        ],
+        "en": [
+          "hours",
+          "opening hours",
+          "open",
+          "close",
+          "closed",
+          "closing",
+          "sunday",
+          "saturday",
+          "weekend",
+          "holiday",
+          "holidays",
+          "christmas"
+        ]
+      },
+      "q": {
+        "pt": "Qual é o vosso horário?",
+        "en": "What are your opening hours?"
+      },
+      "a": {
+        "pt": "Segunda a sexta: 07:00–19:00. Sábado e domingo: 08:00–14:00. Encerrado nos feriados de 25 de dezembro e 1 de janeiro.",
+        "en": "Monday to Friday 07:00–19:00. Saturday and Sunday 08:00–14:00. Closed on 25 December and 1 January."
+      }
+    },
+    {
+      "id": "address",
+      "keywords": {
+        "pt": [
+          "morada",
+          "onde",
+          "ficam",
+          "localização",
+          "endereço",
+          "estacionamento",
+          "estacionar",
+          "parque",
+          "miradouro",
+          "chegar",
+          "como chego"
+        ],
+        "en": [
+          "address",
+          "where",
+          "located",
+          "location",
+          "find you",
+          "parking",
+          "park",
+          "directions",
+          "get there",
+          "how do i get"
+        ]
+      },
+      "q": {
+        "pt": "Onde ficam?",
+        "en": "Where are you located?"
+      },
+      "a": {
+        "pt": "Rua Exemplo 12, 1170-000 Lisboa (morada fictícia), perto do Miradouro da Graça. Não temos estacionamento próprio.",
+        "en": "Rua Exemplo 12, 1170-000 Lisbon (fictional address), near Miradouro da Graça. No private parking."
+      }
+    },
+    {
+      "id": "prices",
+      "keywords": {
+        "pt": [
+          "preço",
+          "preços",
+          "custa",
+          "custam",
+          "custo",
+          "quanto",
+          "valor",
+          "pastel de nata",
+          "pastéis de nata",
+          "café",
+          "pão de massa-mãe",
+          "fatia"
+        ],
+        "en": [
+          "price",
+          "prices",
+          "cost",
+          "costs",
+          "how much",
+          "pastel de nata",
+          "coffee",
+          "sourdough",
+          "slice"
+        ]
+      },
+      "q": {
+        "pt": "Quanto custa um pastel de nata?",
+        "en": "How much is a pastel de nata?"
+      },
+      "a": {
+        "pt": "Pastel de nata: 1,40 €. Pão de massa-mãe (800 g): 4,50 €. Café: 0,90 €. Bolo do dia (fatia): 3,00 €.",
+        "en": "Pastel de nata 1.40 €. Sourdough loaf (800 g) 4.50 €. Coffee 0.90 €. Cake of the day (slice) 3.00 €."
+      }
+    },
+    {
+      "id": "orders",
+      "keywords": {
+        "pt": [
+          "encomenda",
+          "encomendas",
+          "encomendar",
+          "bolo de aniversário",
+          "aniversário",
+          "antecedência",
+          "reservar",
+          "levantamento"
+        ],
+        "en": [
+          "order",
+          "orders",
+          "ordering",
+          "birthday cake",
+          "birthday",
+          "in advance",
+          "pre-order",
+          "reserve"
+        ]
+      },
+      "q": {
+        "pt": "Posso encomendar um bolo de aniversário?",
+        "en": "Can I order a birthday cake?"
+      },
+      "a": {
+        "pt": "Aceitamos encomendas de bolos de aniversário com pelo menos 3 dias de antecedência, aqui no chat ou por telefone (número fictício: +351 000 000 000). Pagamento no levantamento.",
+        "en": "We take birthday cake orders at least 3 days in advance, here in the chat or by phone (fictional number: +351 000 000 000). Payment on pickup."
+      }
+    },
+    {
+      "id": "allergens",
+      "keywords": {
+        "pt": [
+          "alergénio",
+          "alergénios",
+          "alergia",
+          "alergias",
+          "glúten",
+          "sem glúten",
+          "celíaco",
+          "intolerância",
+          "leite de aveia",
+          "aveia",
+          "lactose",
+          "vegetariano",
+          "vegano"
+        ],
+        "en": [
+          "allergen",
+          "allergens",
+          "allergy",
+          "allergies",
+          "gluten",
+          "gluten-free",
+          "gluten free",
+          "coeliac",
+          "celiac",
+          "oat milk",
+          "oats",
+          "lactose",
+          "vegan"
+        ]
+      },
+      "q": {
+        "pt": "Têm opções sem glúten?",
+        "en": "Do you have gluten-free options?"
+      },
+      "a": {
+        "pt": "Temos pão sem glúten às terças e sextas, feito num forno separado. Temos leite de aveia para o café sem custo extra. Para alergias graves, fale connosco antes de encomendar.",
+        "en": "We have gluten-free bread on Tuesdays and Fridays, baked in a separate oven. Oat milk for coffee at no extra cost. For serious allergies, please contact us before ordering."
+      }
+    },
+    {
+      "id": "payment",
+      "keywords": {
+        "pt": [
+          "pagamento",
+          "pagamentos",
+          "pagar",
+          "multibanco",
+          "cartão",
+          "cartões",
+          "contactless",
+          "dinheiro",
+          "cheque",
+          "cheques",
+          "mb way"
+        ],
+        "en": [
+          "payment",
+          "payments",
+          "pay",
+          "multibanco",
+          "card",
+          "cards",
+          "contactless",
+          "cash",
+          "cheque",
+          "cheques",
+          "credit card"
+        ]
+      },
+      "q": {
+        "pt": "Que formas de pagamento aceitam?",
+        "en": "Which payment methods do you accept?"
+      },
+      "a": {
+        "pt": "Aceitamos dinheiro, Multibanco e cartões contactless. Não aceitamos cheques.",
+        "en": "We accept cash, Multibanco and contactless cards. No cheques."
+      }
+    },
+    {
+      "id": "delivery",
+      "keywords": {
+        "pt": [
+          "entrega",
+          "entregas",
+          "entregam",
+          "domicílio",
+          "casa",
+          "uber eats",
+          "glovo"
+        ],
+        "en": [
+          "delivery",
+          "deliver",
+          "deliveries",
+          "home delivery",
+          "uber eats",
+          "glovo"
+        ]
+      },
+      "q": {
+        "pt": "Fazem entregas?",
+        "en": "Do you deliver?"
+      },
+      "a": {
+        "pt": "Não fazemos entregas. Pode levantar a encomenda na loja durante o horário de abertura.",
+        "en": "We do not deliver. Orders can be picked up in the shop during opening hours."
+      }
+    }
+  ]
+}
