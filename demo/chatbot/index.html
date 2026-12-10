@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, follow">
+  <title>Chatbot-Demo (FAQ) – Desire Agency</title>
+  <meta name="description" content="Demo eines FAQ-Chat-Assistenten für einen fiktiven Beispielbetrieb (Padaria Fictícia da Graça, Lissabon). Läuft nur im Browser, ohne Server und ohne Tracking.">
+  <link rel="canonical" href="https://desire-agency.com/demo/chatbot/">
+  <meta name="theme-color" content="#b0169e">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="widget.css">
+  <script src="widget.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="brand" href="../../">
+        <svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5ee6"/><stop offset=".5" stop-color="#b45cff"/><stop offset="1" stop-color="#3fe6f2"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="#07071a"/><g transform="translate(11.4 12.2) scale(.8)"><path d="M22 16H58C83 16 100 35 100 60C100 85 83 104 58 104H22ZM40 34V86H57C71 86 81 75 81 60C81 45 71 34 57 34ZM22 16L40 34M22 104L40 86" fill="none" stroke="url(#ng)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
+        <span>Desire <span class="wm-2">Agency</span></span>
+      </a>
+      <a class="back" href="../../demos/">Demos</a>
+    </header>
+
+    <main>
+      <h1 class="page-title" data-faqw-text="page_title">Chatbot-Demo</h1>
+
+      <div class="notice notice-demo" role="note">
+        <span class="notice-icon" aria-hidden="true">💬</span>
+        <strong data-faqw-text="demo_notice">Assistente de demonstração, respostas a partir das nossas FAQ</strong>
+      </div>
+      <div class="notice notice-fictional" role="note">
+        <span class="notice-icon" aria-hidden="true">ℹ️</span>
+        <span data-faqw-text="fictional_notice">Negócio de exemplo fictício: Padaria Fictícia da Graça, Lisboa. Nomes, moradas, preços, horários e número de telefone são inventados.</span>
+      </div>
+
+      <div data-faq-widget data-faq="faq.json">
+        <noscript><p>Este assistente precisa de JavaScript. / This assistant needs JavaScript.</p></noscript>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <p data-faqw-text="privacy">As suas perguntas são processadas apenas no seu navegador. Nada é enviado para servidores nem guardado.</p>
+      <p>© Desire Agency</p>
+    </footer>
+  </div>
+</body>
+</html>
