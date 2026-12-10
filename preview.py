@@ -1,6 +1,6 @@
-"""Personalised draft pages for individual leads (noindex), 2026-12-10. Imported by build.py.
+"""Personalised concept pages for individual leads (noindex), 2026-12-10. Imported by build.py.
 
-Each page is a small one-page homepage DRAFT proposed by Desire Agency for a local business that
+Each page is a small one-page homepage CONCEPT proposed by Desire Agency for a local business that
 has no website of its own. Content = only what the business itself has made public (Páginas Amarelas
 listing, checked 2026-12-10): name, address, hours, phone, e-mail, services/description.
 Nothing is invented: no reviews, ratings, prices, testimonials, numbers or photos.
@@ -115,6 +115,32 @@ def _hours_rows(hours: list) -> str:
 def _hours_js(hours: list) -> str:
     return "[" + ",".join("[" + ",".join(f'["{a}","{b}"]' for a, b in (h or [])) + "]" for h in hours) + "]"
 
+# Banner / title / footer wording per lead language (b["lang"] = "pt" | "en", default "pt").
+TEXTS = {
+    "pt": {
+        "html_lang": "pt-PT",
+        "badge": "Conceito",
+        "banner": "Conceito – esboço para {name}, não é um site oficial",
+        "title": "Conceito – {name} (esboço de Desire Agency)",
+        "description": "Conceito de homepage para {name}, esboço de Desire Agency. Não é um site oficial.",
+        "footer": '<strong>Conceito</strong> – esboço de <a href="{credit}">Desire Agency</a>, Lisboa, para {name}. Não é um site oficial.',
+        "source": "Fonte da informação: ficha pública em {label} ({url}), consultada a {checked}. Sem fotografias, avaliações, preços ou números inventados – tudo o que está aqui é só um ponto de partida.",
+        "unlisted": "Esta página não está listada em nenhum índice e não deve ser partilhada publicamente.",
+        "checked": "10 de dezembro de 2026",
+    },
+    "en": {
+        "html_lang": "en",
+        "badge": "Concept",
+        "banner": "Concept sketch, not an official site",
+        "title": "Concept sketch – {name} (by Desire Agency)",
+        "description": "Concept sketch of a homepage for {name}, by Desire Agency. Not an official site.",
+        "footer": '<strong>Concept sketch</strong> by <a href="{credit}">Desire Agency</a>, Lisbon, for {name}. Not an official site.',
+        "source": "Source of the information: public listing on {label} ({url}), checked on {checked}. No invented photos, reviews, prices or numbers – everything here is only a starting point.",
+        "unlisted": "This page is not listed in any index and should not be shared publicly.",
+        "checked": "10 December 2026",
+    },
+}
+
 
 def _tel(n: str) -> str:
     return "+351" + "".join(c for c in n if c.isdigit())
@@ -123,7 +149,9 @@ def _tel(n: str) -> str:
 def render(b: dict, site: str) -> str:
     name = b["name"]
     url = f"{site}/preview/{b['slug']}/"
-    banner = f"Rascunho / Entwurf / Draft – proposta de Desire Agency, não é o site oficial de {name}"
+    lang = "en" if b.get("lang") == "en" else "pt"  # lead language; default PT
+    t = TEXTS[lang]
+    banner = t["banner"].format(name=name)
     maps = "https://www.google.com/maps/search/?api=1&query=" + _e(b["maps_q"].replace(" ", "+"), quote=True)
     phones = b["phones"]
     cards = "".join(
@@ -134,20 +162,20 @@ def render(b: dict, site: str) -> str:
     ph_html = f'<div class="ph"><b>{_e(extra_ph[0])}</b> {_e(extra_ph[1])}</div>' if extra_ph else ""
     style_vars = ";".join(f"--{k}:{v}" for k, v in b["theme"].items())
     return f"""<!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="{t["html_lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Rascunho – {_e(name)} (proposta de Desire Agency)</title>
-<meta name="description" content="Rascunho de homepage para {_e(name)}, proposto pela Desire Agency. Não é o site oficial.">
+<title>{_e(t["title"].format(name=name))}</title>
+<meta name="description" content="{_e(t["description"].format(name=name))}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="{b['theme']['hero']}">
 <style>{CSS}</style>
 </head>
 <body style="{style_vars}">
-<div class="banner" role="note"><div class="wrap"><b>Rascunho</b><span>{_e(banner)}</span></div></div>
+<div class="banner" role="note"><div class="wrap"><b>{t["badge"]}</b><span>{_e(banner)}</span></div></div>
 <header class="hero"><div class="wrap">
 <div>
 <span class="kicker">{ico(b['icon'], 18)} {_e(b['industry'])} · {_e(b['area'])}</span>
@@ -184,9 +212,9 @@ def render(b: dict, site: str) -> str:
 <footer><div class="wrap">
 <img src="{LOGO}" alt="Logótipo Desire Agency" width="56" height="56">
 <div>
-<p><strong>Rascunho / Entwurf / Draft</strong> – proposta de <a href="{CREDIT_URL}">Desire Agency</a>, Lisboa, para {_e(name)}. Não é o site oficial de {_e(name)}.</p>
-<p>Fonte da informação: ficha pública em {_e(b['source_label'])} ({_e(b['source_url'])}), consultada a {CHECKED}. Sem fotografias, avaliações, preços ou números inventados – tudo o que está aqui é só um ponto de partida.</p>
-<p>Esta página não está listada em nenhum índice e não deve ser partilhada publicamente.</p>
+<p>{t["footer"].format(name=_e(name), credit=CREDIT_URL)}</p>
+<p>{t['source'].format(label=_e(b['source_label']), url=_e(b['source_url']), checked=t['checked'])}</p>
+<p>{t["unlisted"]}</p>
 </div></div></footer>
 <script>window.__HOURS__={_hours_js(b['hours'])};{JS}</script>
 </body>
