@@ -461,6 +461,13 @@ AGENCY = {
 }
 
 
+# Startangebot (until 31.12.2026, no conditions). Remove after 31 December 2026.
+OFFER = {
+    "pt": "Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
+    "en": "Until 31 December 2026, the first clients get 25% off our public website packages.",
+    "de": "Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.",
+}
+
 def agency(lang: str, pkg: str, root: str, what: str) -> str:
     anchor, price = PKG[pkg]
     a = AGENCY[lang]
@@ -472,7 +479,7 @@ def agency(lang: str, pkg: str, root: str, what: str) -> str:
     <span class="atag">{a["tag"]}</span>
     <h2>{a["h"]}</h2>
     <p>{what} {m}</p>
-    <p>{VAT[lang]} {a["pay"]}</p>
+    <p>{VAT[lang]} {a["pay"]} {OFFER[lang]}</p>
     <div class="btns"><a class="b1" href="{root}{WEB[lang]}#{anchor}">{a["see"]} {pkg} →</a><a class="b2" href="{root}{WEB[lang]}#contacto">{a["q"]}</a></div>
     <small>{a["cred"].format(r=root)}</small>
   </div>

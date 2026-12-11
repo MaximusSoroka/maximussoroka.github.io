@@ -289,7 +289,7 @@ def make(N_TOOLS: int, GUIDE_EARLY_URL: str, JOURNAL_URL: str) -> dict:
         ],
         "status": (
             "Os botões de produto na recomendação do n8n levam ao site oficial do n8n "
-            "(N8N_AFFILIATE_URL em config.js está vazio; não há ligações de afiliados ativas). "
+            "(não há ligações de afiliados ativas). "
             f"Data das fontes dos preços: {PRUEF_PT}."
         ),
         "ad": (

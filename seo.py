@@ -131,6 +131,11 @@ ARTICLES.append({
 })
 
 
+# Lead-magnet checklists (PT-PT + EN), content from Marketing; see checklists.py.
+import checklists as _checklists
+ARTICLES.extend(_checklists.articles())
+
+
 def build(ns: dict) -> None:
     """ns = build.py globals."""
     from pathlib import Path
