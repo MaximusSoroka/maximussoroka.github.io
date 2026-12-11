@@ -113,16 +113,13 @@ SUBSCRIBE_LABEL = {
 
 FOOT = {
     "en": (
-        f"Prices and programme terms as of {PRUEF_EN}, from the vendors’ official pages. "
-        "Not financial advice."
+        f"Prices and programme terms as of {PRUEF_EN}, from the vendors’ official pages."
     ),
     "de": (
-        f"Stand der Preise und Programmbedingungen: {PRUEF}, offizielle Seiten der Anbieter. "
-        "Keine Finanzberatung."
+        f"Stand der Preise und Programmbedingungen: {PRUEF}, offizielle Seiten der Anbieter."
     ),
     "pt": (
-        f"Preços e condições dos programas a {PRUEF_PT}, a partir das páginas oficiais dos fornecedores. "
-        "Não é aconselhamento financeiro."
+        f"Preços e condições dos programas a {PRUEF_PT}, a partir das páginas oficiais dos fornecedores."
     ),
 }
 
@@ -138,19 +135,19 @@ for _l, _pre in (("en", ""), ("de", "/de"), ("pt", "/pt")):
 DEMOS_OV = {"en": "/demos/en/", "de": "/demos/de/", "pt": "/demos/"}
 SHOWCASE = {
     "en": {
-        "nav": "Examples", "kicker": "Examples", "h2": "See real examples",
+        "nav": "Examples", "kicker": "Examples", "h2": "See our demo sites",
         "lede_home": "Six clickable demo sites for fictional neighbourhood businesses. Open one and try it the way a customer would.",
         "lede_web": "Six clickable demo sites, each with its own look. The businesses are fictional — this is how your site can look on a phone.",
         "all": "See all examples", "cta": "See examples", "open": "Open demo", "mark": "Demo",
     },
     "de": {
-        "nav": "Beispiele", "kicker": "Beispiele", "h2": "Echte Beispiele ansehen",
+        "nav": "Beispiele", "kicker": "Beispiele", "h2": "Unsere Demo-Websites ansehen",
         "lede_home": "Sechs klickbare Demo-Websites für fiktive Betriebe aus der Nachbarschaft. Öffne eine und probiere sie aus wie deine Kundschaft.",
         "lede_web": "Sechs klickbare Demo-Websites, jede mit eigenem Stil. Die Betriebe sind fiktiv — so kann deine Seite auf dem Handy aussehen.",
         "all": "Alle Beispiele ansehen", "cta": "Beispiele ansehen", "open": "Demo öffnen", "mark": "Demo",
     },
     "pt": {
-        "nav": "Exemplos", "kicker": "Exemplos", "h2": "Veja exemplos reais",
+        "nav": "Exemplos", "kicker": "Exemplos", "h2": "Veja as nossas demos",
         "lede_home": "Seis sites de demonstração para negócios de bairro fictícios. Abra um e experimente como se fosse cliente.",
         "lede_web": "Seis sites de demonstração, cada um com o seu estilo. Os negócios são fictícios — assim pode ficar o seu site no telemóvel.",
         "all": "Ver todos os exemplos", "cta": "Ver exemplos", "open": "Ver demo", "mark": "Demo",
@@ -282,8 +279,8 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
     root = paths["root"]
     nav = []
     for key, label in NAV[lang]:
-        if key == "legal":
-            continue  # legal lives in the footer
+        if key in ("legal", "n8n", "templates", "directory"):
+            continue  # legal + n8n/templates/directory live in the footer (pages stay indexed)
         href = paths[key]
         cur = ' aria-current="page"' if key == page else ""
         if key == "websites":
@@ -315,6 +312,7 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
     if (ROOT / "apple-touch-icon.png").exists():
         png_icons += f'  <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">\n'
     f = FOOTER_TEXT[lang]
+    foot_note = f"<p>{esc(FOOT[lang])}</p>\n        " if page in ("n8n", "templates", "directory") else ""
     sub_label = SUBSCRIBE_LABEL[lang]
     cur_attr = ' aria-current="true"'
     sw = lang_switch_hrefs(lang, page, depth)
@@ -404,11 +402,8 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
           </ul>
         </div>
         <div class="footer-col">
-          <h3>{esc(f["products"])}</h3>
-          <ul>
-            <li><a href="{GUIDE_URL}" rel="noopener">{esc(f["guide"])}</a></li>
-            <li><a href="{JOURNAL_URL}" rel="noopener">{esc(f["journal"])}</a></li>
-            <li><a href="{paths['templates']}">{esc(f["templates"])}</a></li>
+          <h3>{T3(lang, "Guides", "Ratgeber", "Guias")}</h3>
+          <ul>{footer_guides(root)}
           </ul>
         </div>
         <div class="footer-col">
@@ -422,8 +417,7 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
         </div>
       </div>
       <div class="footer-bottom">
-        <p>{esc(FOOT[lang])}</p>
-        <p>© 2026 Desire Agency · Lisboa · {T3(lang, "No cookies, no tracking.", "Keine Cookies, kein Tracking.", "Sem cookies, sem rastreio.")}</p>
+        {foot_note}<p>© 2026 Desire Agency · Lisboa · {T3(lang, "No cookies, no tracking.", "Keine Cookies, kein Tracking.", "Sem cookies, sem rastreio.")}</p>
       </div>
     </div>
   </footer>
@@ -897,7 +891,7 @@ WEBSITES = {
         "lede": "A clean site that works on the phone, brings enquiries and belongs to you. No builder subscription and no tracking unless you want it. Built by the same team that runs this site.",
         "status": "Send the form or an email and you get a written quote by email first. Payment after completion – no deposit.",
         "cta_quote": "Get a written quote",
-        "cta_demos": "See packages and demos",
+        "cta_demos": "See demos →",
         "trust": "Free written quote in 24 hours · Pay after completion, no deposit · Example demos, clearly labelled as fictional",
         "vat": "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal).",
         "from": "from", "per_month": "/ month",
@@ -913,7 +907,7 @@ WEBSITES = {
         ],
         "time_note": "Delivery times count from the complete briefing (texts, photos, logo, access), not from the first message.",
         "not": "Not included: shops, booking systems, member areas, WordPress, logo design, photography, ad campaigns. Anything beyond the package is quoted before we start.",
-        "example": "Live example: this website.",
+        "example": "See our demo sites",
         "contact": "Questions first? Write to us",
         "offer_title": "Introductory offer, until 31 December 2026",
         "offer_body": "A one-page Vitrine site is ready in 5–7 working days after a complete briefing. You pay only after the site is finished, with no deposit. Until 31 December 2026, the first clients get 25% off our public website packages.",
@@ -926,7 +920,7 @@ WEBSITES = {
         "lede": "Eine klare Seite, die auf dem Handy funktioniert, Anfragen bringt und dir gehört. Kein Baukasten-Abo und kein Tracking, wenn du keines willst. Gebaut vom selben Team, das diese Seite betreibt.",
         "status": "Formular oder E-Mail genügt: Du bekommst zuerst ein schriftliches Angebot per E-Mail. Zahlung erst nach Fertigstellung – keine Anzahlung.",
         "cta_quote": "Schriftliches Angebot anfragen",
-        "cta_demos": "Pakete und Demos",
+        "cta_demos": "Demos ansehen →",
         "trust": "Kostenloses schriftliches Angebot in 24 Stunden · Zahlung erst nach Fertigstellung, keine Anzahlung · Beispiel-Demos, eindeutig als fiktiv gekennzeichnet",
         "vat": "Endpreise. Keine MwSt. – Steuerbefreiung nach Art. 53 CIVA (Portugal).",
         "from": "ab", "per_month": "/ Monat",
@@ -942,7 +936,7 @@ WEBSITES = {
         ],
         "time_note": "Lieferzeiten gelten ab vollständigem Briefing (Texte, Fotos, Logo, Zugänge), nicht ab der ersten Nachricht.",
         "not": "Nicht enthalten: Shops, Buchungssysteme, Mitgliederbereiche, WordPress, Logo-Design, Fotos, Werbekampagnen. Alles darüber hinaus bekommst du vorher als Angebot.",
-        "example": "Live-Beispiel: diese Website.",
+        "example": "Unsere Demo-Websites ansehen",
         "contact": "Erst Fragen? Schreib uns",
         "offer_title": "Startangebot, bis 31. Dezember 2026",
         "offer_body": "Eine einseitige Vitrine-Website ist in 5–7 Werktagen nach vollständigem Briefing fertig. Sie zahlen erst, wenn die Website fertig ist, ohne Anzahlung. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.",
@@ -955,7 +949,7 @@ WEBSITES = {
         "lede": "Um site claro no telemóvel, que traz contactos e fica a ser vosso. Sem mensalidade de construtor de sites e sem rastreio, a não ser que o queira. Feito pela mesma equipa que gere este site, a partir de Lisboa.",
         "status": "Basta o formulário ou um e-mail: recebe primeiro um orçamento por escrito, por e-mail. Pagamento só após conclusão – sem sinal.",
         "cta_quote": "Pedir orçamento",
-        "cta_demos": "Ver pacotes e demos",
+        "cta_demos": "Ver demos →",
         "trust": "Orçamento gratuito por escrito em 24 horas · Pagamento só após conclusão, sem sinal · Demos de exemplo, claramente assinaladas como fictícias",
         "vat": "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA.",
         "from": "a partir de", "per_month": "/ mês",
@@ -971,7 +965,7 @@ WEBSITES = {
         ],
         "time_note": "Os prazos contam a partir do briefing completo (textos, fotografias, logótipo, acessos), não da primeira mensagem.",
         "not": "Não inclui: lojas online, sistemas de reservas, áreas de cliente, WordPress, design de logótipo, fotografia, campanhas de publicidade. Tudo o que vá além do pacote é orçamentado antes de começarmos.",
-        "example": "Exemplo real: este site.",
+        "example": "Veja as nossas demos",
         "contact": "Tem dúvidas? Escreva-nos",
         "offer_title": "Oferta de arranque, até 31 de dezembro de 2026",
         "offer_body": "Um site Vitrine de uma página fica pronto em 5–7 dias úteis após um briefing completo. Só paga quando o site estiver concluído, sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
@@ -1002,12 +996,12 @@ DEMOS = [
 
 WEB_EXTRA = {
     "en": {
-        "demos_h": "See real examples", "demos_p": "Six clickable demo sites, each with its own look. The businesses are fictional — this is how your site can look on a phone.",
+        "demos_h": "See our demo sites", "demos_p": "Six clickable demo sites, each with its own look. The businesses are fictional — this is how your site can look on a phone.",
         "demo_label": "Demo", "demo_open": "Open demo",
-        "form_h": "Send an enquiry", "form_p": "Tell us a little about your business. We reply by email with questions or a written quote. No obligation.",
+        "form_h": "Send an enquiry", "form_p": "Tell us a little about your business. We reply in writing, by email, with questions or a written quote – no obligation and no sales calls. Until 31 December 2026, the first clients get 25% off our public website packages.",
         "f_name": "Name", "f_email": "Email", "f_biz": "Business name or current website (optional)", "f_pkg": "Package",
         "f_pkg_opts": ["Not sure yet", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Message", "f_send": "Send enquiry",
-        "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by FormSubmit (formsubmit.co). This site stores none of your details. Only the visit source (utm parameters) stays in your browser tab until you close it and is sent with the form. No newsletter, no sharing.",
+        "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by the service FormSubmit. This site stores none of your details. Only where your visit came from stays in this browser tab until you close it and is sent with the form. No newsletter, no sharing.",
         "legal_link": "Privacy",
         "fallback": "Prefer email? Write to", "thanks": "Thank you – your message was sent. We will reply by email.",
         "subject": "New enquiry (EN) – Websites",
@@ -1027,12 +1021,12 @@ WEB_EXTRA = {
         ],
     },
     "de": {
-        "demos_h": "Echte Beispiele ansehen", "demos_p": "Sechs klickbare Demo-Websites, jede mit eigenem Stil. Die Betriebe sind fiktiv — so kann deine Seite auf dem Handy aussehen.",
+        "demos_h": "Unsere Demo-Websites ansehen", "demos_p": "Sechs klickbare Demo-Websites, jede mit eigenem Stil. Die Betriebe sind fiktiv — so kann deine Seite auf dem Handy aussehen.",
         "demo_label": "Demo", "demo_open": "Demo öffnen",
-        "form_h": "Anfrage senden", "form_p": "Erzähl uns kurz von deinem Betrieb. Wir antworten per E-Mail mit Rückfragen oder einem schriftlichen Angebot. Unverbindlich.",
+        "form_h": "Anfrage senden", "form_p": "Erzähl uns kurz von deinem Betrieb. Wir antworten schriftlich per E-Mail mit Rückfragen oder einem Angebot – unverbindlich und ohne Werbeanrufe. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.",
         "f_name": "Name", "f_email": "E-Mail", "f_biz": "Name des Betriebs oder aktuelle Website (optional)", "f_pkg": "Paket",
         "f_pkg_opts": ["Noch unsicher", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Nachricht", "f_send": "Anfrage senden",
-        "privacy": "Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über FormSubmit (formsubmit.co) an unser Postfach zugestellt. Diese Seite speichert keine Daten von dir. Nur die Herkunft des Besuchs (utm-Parameter) bleibt im Browser-Tab, bis du ihn schließt, und wird mit dem Formular gesendet. Kein Newsletter, keine Weitergabe.",
+        "privacy": "Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über den Dienst FormSubmit an unser Postfach zugestellt. Diese Seite speichert keine Daten von dir. Nur woher dein Besuch kam, bleibt in diesem Browser-Tab, bis du ihn schließt, und wird mit dem Formular gesendet. Kein Newsletter, keine Weitergabe.",
         "legal_link": "Datenschutz",
         "fallback": "Lieber per E-Mail? Schreib an", "thanks": "Danke – deine Nachricht wurde gesendet. Wir antworten per E-Mail.",
         "subject": "Neue Anfrage (DE) – Websites",
@@ -1052,12 +1046,12 @@ WEB_EXTRA = {
         ],
     },
     "pt": {
-        "demos_h": "Veja exemplos reais", "demos_p": "Seis sites de demonstração, cada um com o seu estilo. Os negócios são fictícios — assim pode ficar o seu site no telemóvel.",
+        "demos_h": "Veja as nossas demos", "demos_p": "Seis sites de demonstração, cada um com o seu estilo. Os negócios são fictícios — assim pode ficar o seu site no telemóvel.",
         "demo_label": "Demo", "demo_open": "Ver demo",
-        "form_h": "Pedir orçamento", "form_p": "Conte-nos um pouco sobre o seu negócio. Respondemos por e-mail com perguntas ou um orçamento por escrito. Sem compromisso.",
+        "form_h": "Pedir orçamento", "form_p": "Conte-nos um pouco sobre o seu negócio. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
         "f_name": "Nome", "f_email": "E-mail", "f_biz": "Nome do negócio ou site atual (opcional)", "f_pkg": "Pacote",
         "f_pkg_opts": ["Ainda não sei", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Mensagem", "f_send": "Enviar pedido",
-        "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através do FormSubmit (formsubmit.co). Este site não guarda os seus dados. Só a origem da visita (parâmetros utm) fica no separador do navegador até o fechar e segue com o formulário. Sem newsletter, sem partilha com terceiros.",
+        "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através do serviço FormSubmit. Este site não guarda os seus dados. Só a indicação de onde veio a visita fica neste separador do navegador até o fechar e segue com o formulário. Sem newsletter, sem partilha com terceiros.",
         "legal_link": "Privacidade e dados",
         "fallback": "Prefere e-mail? Escreva para", "thanks": "Obrigado – a sua mensagem foi enviada. Respondemos por e-mail.",
         "subject": "Novo pedido (PT) – Sites",
@@ -1175,6 +1169,7 @@ def contact_form(lang: str) -> str:
       <section class="section" id="contacto">
         <div class="section-head"><h2>{esc(x["form_h"])}</h2><p>{esc(x["form_p"])}</p></div>
         <p class="notice notice-info form-thanks" id="obrigado" role="status">{esc(x["thanks"])}</p>
+        <div class="contact-grid">
         <form class="panel contact-form" action="{FORM_ACTION}" method="POST" accept-charset="UTF-8">
           <input type="hidden" name="_subject" value="{esc(x["subject"])}">
           <input type="hidden" name="_captcha" value="true">
@@ -1193,12 +1188,14 @@ def contact_form(lang: str) -> str:
           </div>
           <label>{esc(x["f_biz"])}<input type="text" name="negocio" maxlength="200"></label>
           <label>{esc(x["f_pkg"])}<select name="pacote">{opts}</select></label>
-          <label>{esc(x["f_msg"])}<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+          <label>{esc(x["f_msg"])}<textarea name="message" rows="5" required maxlength="3000" placeholder="{esc(FORM_PH[lang])}"></textarea></label>
           <p class="note form-privacy">{esc(x["privacy"])}</p>
           <div class="actions"><button class="btn btn-primary" type="submit">{esc(x["f_send"])} <span class="arrow" aria-hidden="true">→</span></button></div>
           <p class="note form-legal-link"><a href="{esc(_legal_href(lang))}">{esc(x["legal_link"])}</a></p>
           <p class="note">{esc(x["fallback"])} <a href="{esc(_mailto(WEBSITES[lang]["subject"].format(name="Website")))}">{CONTACT_EMAIL}</a>.</p>
         </form>
+        {contact_aside(lang)}
+        </div>
         <script>(function(){{try{{var f=document.querySelector("form.contact-form");if(!f)return;var q=new URLSearchParams(location.search),clean=function(v){{return String(v||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,100);}},vals={{}};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){{var v=q.has(k)?clean(q.get(k)):"";if(v){{try{{sessionStorage.setItem(k,v);}}catch(e){{}}}}else{{try{{v=clean(sessionStorage.getItem(k));}}catch(e){{v="";}}}}vals[k]=v;var el=f.querySelector('input[type=hidden][name="'+k+'"]');if(el)el.value=v;}});var o=document.getElementById("origem"),u=["utm_source","utm_medium","utm_campaign","utm_content"].map(function(k){{return vals[k]?k+"="+vals[k]:"";}}).filter(Boolean).join("&");if(o&&u)o.value=o.value+" | "+u;var s=f.querySelector("select[name=pacote]");if(s&&q.get("pacote")){{for(var i=0;i<s.options.length;i++){{if(s.options[i].value===q.get("pacote"))s.selectedIndex=i;}}}}}}catch(e){{}}}})();</script>
       </section>"""
 
@@ -1230,8 +1227,9 @@ def websites_body(lang: str) -> str:
     rl, rw = WEB_ROT[lang]
     rot = "".join(f'<span class="rot-w{" is-on" if i == 0 else ""}">{esc(w)}</span>' for i, w in enumerate(rw))
     return f"""
-      <header class="hero web-hero">
+      <header class="hero web-hero has-visual">
         <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hero-copy">
         <p class="kicker">{esc(t["kicker"])}</p>
         <h1 class="page-title">{esc(t["h1"])}</h1>
         <p class="rotator">{esc(rl)} <span class="rot" aria-hidden="true">{rot}</span><span class="visually-hidden">{esc(", ".join(rw))}</span></p>
@@ -1241,6 +1239,9 @@ def websites_body(lang: str) -> str:
         </div>
         <p class="hero-links"><a href="#demos">{esc(t["cta_demos"])}</a></p>
         <p class="hero-trust" role="note">{esc(t["trust"])}</p>
+        <p class="hero-offer"><a href="#startangebot">{esc(HERO_OFFER[lang])}</a></p>
+        </div>
+        {hero_visual(lang, paths["root"])}
       </header>
       <h2 class="visually-hidden">{T3(lang, "Packages", "Pakete", "Pacotes")}</h2>
       <div class="products products-4">{''.join(cards)}
@@ -1254,14 +1255,14 @@ def websites_body(lang: str) -> str:
       <section class="section">
         <div class="split">
           <div class="panel"><h3>{esc(t["common_title"])}</h3><ul class="checks">{common}</ul></div>
-          <div class="panel"><p>{esc(t["not"])}</p><p><a href="#case-study">{esc(t["example"])}</a></p>
+          <div class="panel"><p>{esc(t["not"])}</p><p><a href="#demos">{esc(t["example"])} →</a></p>
             <p><a class="btn btn-ghost" href="#contacto">{esc(t["contact"])} <span class="arrow" aria-hidden="true">→</span></a></p></div>
         </div>
-      </section>{portfolio_section(lang)}{case_section(lang, paths, "#contacto")}{pre_enquiry_section(lang)}{contact_form(lang)}
+      </section>{portfolio_section(lang)}{preview_section(lang, paths, "web")}{pre_enquiry_section(lang)}{contact_form(lang)}
 """
 
 
-def home_body(lang: str, paths: dict) -> str:
+def _old_home_body(lang: str, paths: dict) -> str:
     t = HOME[lang]
     benefits = "\n            ".join(f"<li>{esc(b)}</li>" for b in t["offer_benefits"])
     stats = "\n".join(
@@ -1393,6 +1394,305 @@ def home_body(lang: str, paths: dict) -> str:
         </div>
       </section>
 """
+
+
+# ---------------------------------------------------------------------------
+# Focused home page + shared conversion blocks (overhaul 11.12.2026)
+# Only verified facts: public package prices, delivery times, revision rounds,
+# Art. 53 CIVA, payment after completion, Startangebot until 31.12.2026 without
+# conditions, six fictional demo sites. No invented clients, revenue or reviews.
+# ---------------------------------------------------------------------------
+
+HERO_OFFER = {
+    "en": "Until 31 December 2026: 25% off Vitrine, Atelier and Maison for the first clients.",
+    "de": "Bis 31. Dezember 2026: 25 % auf Vitrine, Atelier und Maison für die ersten Kunden.",
+    "pt": "Até 31 de dezembro de 2026: 25% de desconto nos pacotes Vitrine, Atelier e Maison para os primeiros clientes.",
+}
+
+FORM_PH = {
+    "en": "E.g. I run a barbershop in Arroios and would like a site with services, opening hours and WhatsApp booking.",
+    "de": "Z. B.: Ich habe einen Barbershop in Arroios und hätte gern eine Website mit Leistungen, Öffnungszeiten und Terminanfrage per WhatsApp.",
+    "pt": "Ex.: Tenho uma barbearia em Arroios e gostava de um site com serviços, horário e marcação por WhatsApp.",
+}
+
+CONTACT_BOX = {
+    "en": {"h": "How we work with you", "items": [
+        ("In writing only", "Everything by email: questions, quote and review rounds. No sales calls."),
+        ("Free written quote", "We reply within 24 hours with questions or a quote."),
+        ("€0 deposit", "You pay only after the site is finished."),
+        ("Final prices", "No VAT charged – exempt under Art. 53 CIVA (Portugal)."),
+        ("Introductory offer", "Until 31 December 2026, the first clients get 25% off our public website packages. No conditions attached."),
+    ], "mail": "Prefer email? Write to"},
+    "de": {"h": "So arbeiten wir mit dir", "items": [
+        ("Nur schriftlich", "Alles per E-Mail: Rückfragen, Angebot und Korrekturrunden. Keine Werbeanrufe."),
+        ("Kostenloses schriftliches Angebot", "Wir antworten innerhalb von 24 Stunden mit Rückfragen oder einem Angebot."),
+        ("0 € Anzahlung", "Du zahlst erst, wenn die Seite fertig ist."),
+        ("Endpreise", "Keine MwSt. – befreit nach Art. 53 CIVA (Portugal)."),
+        ("Startangebot", "Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete. Ohne Bedingungen."),
+    ], "mail": "Lieber direkt per E-Mail? Schreib an"},
+    "pt": {"h": "Como trabalhamos consigo", "items": [
+        ("Só por escrito", "Tudo por e-mail: perguntas, orçamento e rondas de revisão. Sem telefonemas."),
+        ("Orçamento gratuito por escrito", "Respondemos em 24 horas com perguntas ou um orçamento."),
+        ("0 € de sinal", "Só paga depois de o site estar concluído."),
+        ("Preços finais", "IVA isento ao abrigo do artigo 53.º do CIVA."),
+        ("Oferta de arranque", "Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites. Sem condições."),
+    ], "mail": "Prefere e-mail? Escreva para"},
+}
+
+
+def contact_aside(lang: str) -> str:
+    b = CONTACT_BOX[lang]
+    items = "".join(f"<li><strong>{esc(h)}</strong><span>{esc(p)}</span></li>" for h, p in b["items"])
+    return (f'<aside class="panel contact-aside" aria-label="{esc(b["h"])}"><h3>{esc(b["h"])}</h3><ul class="trust-list">{items}</ul>'
+            '</aside>')
+
+
+MOCK_ALT = {
+    "tasca": {"en": "Desktop screenshot of the demo site Tasca do Pátio Azul (fictional tasca in Lisbon)",
+              "de": "Desktop-Screenshot der Demo-Website Tasca do Pátio Azul (fiktive Tasca in Lissabon)",
+              "pt": "Captura de ecrã em computador da demo Tasca do Pátio Azul (tasca fictícia em Lisboa)"},
+    "barbearia": {"en": "Phone screenshot of the demo site Barbearia Navalha d'Ouro (fictional barbershop in Lisbon)",
+                  "de": "Handy-Screenshot der Demo-Website Barbearia Navalha d'Ouro (fiktiver Barbershop in Lissabon)",
+                  "pt": "Captura de ecrã no telemóvel da demo Barbearia Navalha d'Ouro (barbearia fictícia em Lisboa)"},
+}
+MOCK_CAP = {
+    "en": "Real screenshots of our demo sites · fictional businesses",
+    "de": "Echte Screenshots unserer Demo-Websites · fiktive Betriebe",
+    "pt": "Capturas reais das nossas demos · negócios fictícios",
+}
+
+
+def hero_visual(lang: str, root: str) -> str:
+    return (f'<figure class="device-duo">'
+            f'<div class="device-desktop"><div class="dbar" aria-hidden="true"><i></i><i></i><i></i><span>Tasca do Pátio Azul · demo</span></div>'
+            f'<img src="{root}img/mockups/tasca-desktop.svg" width="1200" height="750" alt="{esc(MOCK_ALT["tasca"][lang])}" decoding="async" fetchpriority="high"></div>'
+            f'<div class="device-phone"><img src="{root}img/mockups/barbearia-mobile.svg" width="360" height="780" alt="{esc(MOCK_ALT["barbearia"][lang])}" decoding="async" fetchpriority="high"></div>'
+            f'<figcaption>{esc(MOCK_CAP[lang])}</figcaption></figure>')
+
+
+PREVIEW = {
+    "en": {"kicker": "Demo previews", "h": "How a site from us looks on desktop and phone",
+           "p": "Real screenshots of three of our live demo sites. The businesses are fictional and labelled as such on every page; the sites are real and you can click through them.",
+           "open": "Open demo", "facts_h": "Facts you can check",
+           "facts": ["Six live demo sites, each marked “Demo – fictional business”", "Public prices on this site: Vitrine from €390, Atelier from €750, Maison from €1,190, Care €29/month",
+                     "Every package: mobile-first design, technical SEO, basic legal pages, no tracking unless you ask for it",
+                     "Hosting on GitHub Pages with HTTPS in the first year; you own the files, and the domain is set up in your name",
+                     "Your Google profile is checked at launch: name, address, hours and phone match your new site",
+                     "This site sets no cookies and runs no tracking"]},
+    "de": {"kicker": "Demo-Vorschau", "h": "So sieht eine Seite von uns auf Desktop und Handy aus",
+           "p": "Echte Screenshots von drei unserer Live-Demo-Websites. Die Betriebe sind fiktiv und auf jeder Seite so gekennzeichnet; die Seiten sind echt und klickbar.",
+           "open": "Demo öffnen", "facts_h": "Fakten, die du prüfen kannst",
+           "facts": ["Sechs Live-Demo-Websites, jede als „Demo – fiktiver Betrieb“ gekennzeichnet", "Öffentliche Preise auf dieser Seite: Vitrine ab 390 €, Atelier ab 750 €, Maison ab 1.190 €, Care 29 €/Monat",
+                     "Jedes Paket: mobilfreundliches Design, technisches SEO, rechtliche Grundseiten, kein Tracking, wenn du keines willst",
+                     "Hosting auf GitHub Pages mit HTTPS im ersten Jahr; die Dateien gehören dir, die Domain läuft auf deinen Namen",
+                     "Dein Google-Profil wird beim Launch geprüft: Name, Adresse, Zeiten und Telefon passen zur neuen Seite",
+                     "Diese Seite setzt keine Cookies und hat kein Tracking"]},
+    "pt": {"kicker": "Pré-visualização", "h": "Assim fica um site nosso no computador e no telemóvel",
+           "p": "Capturas reais de três das nossas demos online. Os negócios são fictícios e estão assinalados como tal em cada página; os sites são reais e pode navegar neles.",
+           "open": "Ver demo", "facts_h": "Factos que pode verificar",
+           "facts": ["Seis demos online, cada uma assinalada como “Demo – negócio fictício”", "Preços públicos neste site: Vitrine desde 390 €, Atelier desde 750 €, Maison desde 1190 €, Care 29 €/mês",
+                     "Em todos os pacotes: design pensado para o telemóvel, SEO técnico, páginas legais básicas, sem rastreio a não ser que o queira",
+                     "Alojamento no GitHub Pages com HTTPS no primeiro ano; os ficheiros são seus e o domínio fica em seu nome",
+                     "O seu perfil Google é verificado no lançamento: nome, morada, horário e telefone iguais aos do novo site",
+                     "Este site não usa cookies nem rastreio"]},
+}
+PREVIEW_DEMOS = ("barbearia", "sapateiro", "cafe")
+
+
+def preview_section(lang: str, paths: dict, where: str = "home") -> str:
+    import demos as _d
+    t = PREVIEW[lang]
+    names = {slug: name for slug, name, _p in _d.DEMO_LIST}
+    root = paths["root"]
+    items = []
+    for slug in PREVIEW_DEMOS:
+        href = root + "demos/" + _d.rel(slug, lang)
+        items.append(f"""
+          <a class="preview-card" href="{href}">
+            <span class="device-duo is-small">
+              <span class="device-desktop"><span class="dbar" aria-hidden="true"><i></i><i></i><i></i></span><img src="{root}img/mockups/{slug}-desktop.svg" width="1200" height="750" loading="lazy" decoding="async" alt=""></span>
+              <span class="device-phone"><img src="{root}img/mockups/{slug}-mobile.svg" width="360" height="780" loading="lazy" decoding="async" alt=""></span>
+            </span>
+            <span class="preview-body"><span class="pill pill-demo">Demo</span><b>{esc(names[slug])}</b><small>{esc(_d.NICHE[slug][lang])}</small><span class="text-link">{esc(t["open"])} →</span></span>
+          </a>""")
+    facts = "".join(f"<li>{esc(f)}</li>" for f in t["facts"])
+    return f"""
+      <section class="section" id="demo-previews">
+        <div class="section-head"><div><p class="kicker">{esc(t["kicker"])}</p><h2>{esc(t["h"])}</h2><p>{esc(t["p"])}</p></div></div>
+        <div class="preview-grid">{''.join(items)}
+        </div>
+        <div class="panel facts-panel"><h3>{esc(t["facts_h"])}</h3><ul class="checks">{facts}</ul></div>
+      </section>"""
+
+
+GUIDES = [
+    ("pt", "/pt/guias/site-para-restaurante-em-lisboa/", "Site para restaurante em Lisboa: o que deve ter"),
+    ("pt", "/pt/guias/site-para-barbearia-em-lisboa/", "Site para barbearia em Lisboa: o que deve ter"),
+    ("en", "/guides/small-business-website-lisbon/", "Small business website in Lisbon: what it actually needs"),
+    ("pt", "/pt/guias/checklist-site-lisboa/", "Checklist: site e SEO local em Lisboa (31 pontos)"),
+    ("en", "/guides/website-checklist-lisbon/", "Checklist: website & local SEO in Lisbon (31 points)"),
+]
+
+
+def footer_guides(root: str) -> str:
+    return "".join(f'\n            <li><a href="{root}{p.lstrip("/")}" hreflang="{"pt-PT" if l == "pt" else "en"}">{esc(title.split(":")[0])} ({l.upper()})</a></li>'
+                   for l, p, title in GUIDES)
+
+
+HOME2 = {
+    "en": {
+        "eyebrow": "Desire Agency · Lisbon · PT, EN, DE",
+        "h1_a": "Fast, clean websites for small businesses", "h1_b": "in Lisbon.",
+        "lede": "We build mobile-first websites for cafés, restaurants, barbershops and other local businesses in Lisbon, in Portuguese, English or German. Public prices, a written quote first, and you pay only after the site is finished.",
+        "cta": "Get a written quote", "cta2": "See demos →",
+        "note": "Free written quote in 24 hours · Pay after completion, no deposit · Demos clearly labelled as fictional",
+        "price_kicker": "Prices", "price_h": "Transparent prices, final amounts",
+        "price_p": "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing (texts, photos, logo, access).",
+        "details": "Package details", "all_pkgs": "Compare all packages",
+        "faq_kicker": "FAQ", "faq_h": "Questions owners ask first",
+        "faq": [
+            ("How much does a website cost?", "Vitrine (one page) from €390, Atelier (3–5 pages) from €750, Maison (up to 8 pages, two languages) from €1,190. Care is optional at €29/month. These are final prices: no VAT is charged, exempt under Art. 53 CIVA. Until 31 December 2026, the first clients get 25% off our public website packages."),
+            ("How long does it take?", "Vitrine 5–7 working days, Atelier 10–14, Maison 14–21. Delivery counts from the complete briefing (texts, photos, logo, access), not from the first message."),
+            ("Do I pay anything upfront?", "No. You get a written quote first and pay only after the site is finished. No deposit."),
+            ("How many changes can I ask for?", "Every package includes revision rounds: 2 for Vitrine and Atelier, 3 for Maison."),
+            ("Where is the site hosted, and who owns it?", "On GitHub Pages with HTTPS, included in the first year. You own the files, and the domain is set up in your name (registry fee paid by you or passed on 1:1). After that, Care at €29/month is optional and can be cancelled with 30 days’ notice."),
+            ("Do we need a call or a meeting?", "No. Everything happens in writing, by email: your enquiry, our questions, the quote and the review rounds. No sales calls."),
+        ],
+        "guides_kicker": "Guides", "guides_h": "Free guides and checklists",
+        "guides_p": "Practical, plain-language guides for small businesses in Lisbon. No sign-up needed.",
+        "band_h": "Tell us about your business", "band_p": "Send a short message. We reply in writing within 24 hours with questions or a free quote. No sales calls.",
+        "band_cta": "Get a written quote",
+    },
+    "de": {
+        "eyebrow": "Desire Agency · Lissabon · PT, EN, DE",
+        "h1_a": "Schnelle, klare Websites für kleine Betriebe", "h1_b": "in Lissabon.",
+        "lede": "Wir bauen mobilfreundliche Websites für Cafés, Restaurants, Barbershops und andere lokale Betriebe, auf Portugiesisch, Englisch oder Deutsch. Öffentliche Preise, zuerst ein schriftliches Angebot, und du zahlst erst, wenn die Seite fertig ist.",
+        "cta": "Schriftliches Angebot anfragen", "cta2": "Demos ansehen →",
+        "note": "Kostenloses schriftliches Angebot in 24 Stunden · Zahlung erst nach Fertigstellung, keine Anzahlung · Demos eindeutig als fiktiv gekennzeichnet",
+        "price_kicker": "Preise", "price_h": "Transparente Preise, Endbeträge",
+        "price_p": "Endpreise. Keine MwSt. – befreit nach Art. 53 CIVA (Portugal). Lieferzeiten ab vollständigem Briefing (Texte, Fotos, Logo, Zugänge).",
+        "details": "Paket-Details", "all_pkgs": "Alle Pakete vergleichen",
+        "faq_kicker": "FAQ", "faq_h": "Fragen, die Inhaber zuerst stellen",
+        "faq": [
+            ("Was kostet eine Website?", "Vitrine (eine Seite) ab 390 €, Atelier (3–5 Seiten) ab 750 €, Maison (bis 8 Seiten, zwei Sprachen) ab 1.190 €. Care ist optional für 29 €/Monat. Das sind Endpreise: keine MwSt., befreit nach Art. 53 CIVA. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete."),
+            ("Wie lange dauert es?", "Vitrine 5–7 Werktage, Atelier 10–14, Maison 14–21. Die Lieferzeit zählt ab vollständigem Briefing (Texte, Fotos, Logo, Zugänge), nicht ab der ersten Nachricht."),
+            ("Zahle ich etwas im Voraus?", "Nein. Du bekommst zuerst ein schriftliches Angebot und zahlst erst, wenn die Seite fertig ist. Keine Anzahlung."),
+            ("Wie viele Änderungen sind drin?", "Jedes Paket enthält Korrekturrunden: 2 bei Vitrine und Atelier, 3 bei Maison."),
+            ("Wo liegt die Seite, und wem gehört sie?", "Auf GitHub Pages mit HTTPS, im ersten Jahr inklusive. Die Dateien gehören dir, und die Domain wird auf deinen Namen eingerichtet (Registrierungsgebühr zahlst du direkt oder 1:1 weitergegeben). Danach ist Care für 29 €/Monat optional und mit 30 Tagen Vorlauf kündbar."),
+            ("Brauchen wir ein Telefonat oder Treffen?", "Nein. Alles läuft schriftlich per E-Mail: deine Anfrage, unsere Rückfragen, das Angebot und die Korrekturrunden. Keine Werbeanrufe."),
+        ],
+        "guides_kicker": "Ratgeber", "guides_h": "Kostenlose Ratgeber und Checklisten",
+        "guides_p": "Praktische Ratgeber für kleine Betriebe in Lissabon (auf Portugiesisch und Englisch). Ohne Anmeldung.",
+        "band_h": "Erzähl uns von deinem Betrieb", "band_p": "Schick eine kurze Nachricht. Wir antworten schriftlich innerhalb von 24 Stunden mit Rückfragen oder einem kostenlosen Angebot. Keine Werbeanrufe.",
+        "band_cta": "Schriftliches Angebot anfragen",
+    },
+    "pt": {
+        "eyebrow": "Desire Agency · Lisboa · PT, EN, DE",
+        "h1_a": "Sites rápidos e claros para pequenos negócios", "h1_b": "em Lisboa.",
+        "lede": "Fazemos sites pensados para o telemóvel para cafés, restaurantes, barbearias e outros negócios locais em Lisboa, em português, inglês ou alemão. Preços públicos, orçamento por escrito primeiro, e só paga depois de o site estar concluído.",
+        "cta": "Pedir orçamento", "cta2": "Ver demos →",
+        "note": "Orçamento gratuito por escrito em 24 horas · Pagamento só após conclusão, sem sinal · Demos claramente assinaladas como fictícias",
+        "price_kicker": "Preços", "price_h": "Preços transparentes, valores finais",
+        "price_p": "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA. Os prazos contam a partir do briefing completo (textos, fotografias, logótipo, acessos).",
+        "details": "Detalhes do pacote", "all_pkgs": "Comparar todos os pacotes",
+        "faq_kicker": "Perguntas", "faq_h": "Perguntas que os donos fazem primeiro",
+        "faq": [
+            ("Quanto custa um site?", "Vitrine (uma página) desde 390 €, Atelier (3–5 páginas) desde 750 €, Maison (até 8 páginas, dois idiomas) desde 1190 €. O plano Care é opcional, por 29 €/mês. São preços finais: IVA isento ao abrigo do artigo 53.º do CIVA. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites."),
+            ("Quanto tempo demora?", "Vitrine 5–7 dias úteis, Atelier 10–14, Maison 14–21. O prazo conta a partir do briefing completo (textos, fotografias, logótipo, acessos), não da primeira mensagem."),
+            ("Pago alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito e só paga depois de o site estar concluído. Sem sinal."),
+            ("Quantas alterações posso pedir?", "Cada pacote inclui rondas de revisão: 2 no Vitrine e no Atelier, 3 no Maison."),
+            ("Onde fica alojado o site e de quem é?", "No GitHub Pages com HTTPS, incluído no primeiro ano. Os ficheiros são seus e o domínio fica registado em seu nome (a taxa de registo é paga por si ou cobrada 1:1). Depois, o plano Care (29 €/mês) é opcional e cancela-se com 30 dias de aviso."),
+            ("É preciso uma chamada ou reunião?", "Não. Tudo é feito por escrito, por e-mail: o seu pedido, as nossas perguntas, o orçamento e as rondas de revisão. Sem telefonemas."),
+        ],
+        "guides_kicker": "Guias", "guides_h": "Guias e checklists gratuitos",
+        "guides_p": "Guias práticos, em linguagem simples, para pequenos negócios em Lisboa. Sem registo.",
+        "band_h": "Fale-nos do seu negócio", "band_p": "Envie uma mensagem curta. Respondemos por escrito em 24 horas com perguntas ou um orçamento gratuito. Sem telefonemas.",
+        "band_cta": "Pedir orçamento",
+    },
+}
+
+
+def home_body(lang: str, paths: dict) -> str:
+    t = HOME2[lang]
+    w = WEBSITES[lang]
+    web = paths["websites"]
+    cards = []
+    for i, (name, sub, who, feats, price, monthly, delivery, revs) in enumerate(w["packages"]):
+        pre = "" if monthly else f'<span class="price-from">{esc(w["from"])}</span>'
+        post = f'<span class="price-sub">{esc(w["per_month"])}</span>' if monthly else ""
+        meta = (f'<dl class="pkg-meta"><div><dt>{esc(w["delivery"])}</dt><dd>{esc(delivery)}</dd></div>'
+                f'<div><dt>{esc(w["revisions"])}</dt><dd>{esc(revs)}</dd></div></dl>') if delivery else ""
+        cards.append(f"""
+          <article class="product pkg{" is-featured" if i == 1 else ""}">
+            <span class="pill">{esc(sub)}</span>
+            <h3>{esc(name)}</h3>
+            <p>{esc(who)}</p>
+            <div class="price-line">{pre}<span class="price-big">{esc(price)}</span>{post}</div>
+            {meta}
+            <div class="actions"><a class="btn btn-ghost" href="{web}#pkg-{name.lower()}">{esc(t["details"])} <span class="arrow" aria-hidden="true">→</span></a></div>
+          </article>""")
+    faq = "".join(f'<details><summary>{esc(q)}</summary><div class="faq-a"><p>{esc(a)}</p></div></details>' for q, a in t["faq"])
+    gl = []
+    for gl_lang, gpath, gtitle in GUIDES:
+        hl = "pt-PT" if gl_lang == "pt" else "en"
+        gl.append(f'<a class="guide-card" href="{paths["root"]}{gpath.lstrip("/")}" hreflang="{hl}" lang="{hl}"><span class="pill">{gl_lang.upper()}</span><b>{esc(gtitle)}</b><span class="text-link" aria-hidden="true">→</span></a>')
+    return f"""
+      <section class="home-hero has-visual">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{esc(t["eyebrow"])}</p>
+          <h1>{esc(t["h1_a"])} <span class="grad">{esc(t["h1_b"])}</span></h1>
+          <p class="lede">{esc(t["lede"])}</p>
+          <div class="actions">
+            <a class="btn btn-light" href="{web}#contacto">{esc(t["cta"])} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-links"><a href="#examples">{esc(t["cta2"])}</a></p>
+          <p class="hero-note">{esc(t["note"])}</p>
+          <p class="hero-offer"><a href="{web}#startangebot">{esc(HERO_OFFER[lang])}</a></p>
+        </div>
+        {hero_visual(lang, paths["root"])}
+      </section>
+
+      <section class="section" id="precos">
+        <div class="section-head"><div><p class="kicker">{esc(t["price_kicker"])}</p><h2>{esc(t["price_h"])}</h2><p>{esc(t["price_p"])}</p></div>
+          <div class="actions" style="margin:0"><a class="btn btn-ghost" href="{web}">{esc(t["all_pkgs"])} <span class="arrow" aria-hidden="true">→</span></a></div></div>
+        <div class="products products-4">{''.join(cards)}
+        </div>
+        <aside class="intro-offer" id="startangebot">
+          <h2>{esc(w["offer_title"])}</h2>
+          <p>{esc(w["offer_body"])}</p>
+          <p class="actions"><a class="btn btn-ghost" href="{web}#contacto">{esc(w["offer_cta"])} <span class="arrow" aria-hidden="true">→</span></a></p>
+        </aside>
+      </section>
+{examples_section(lang, paths, "home")}
+{preview_section(lang, paths, "home")}
+{process_section(lang)}
+      <section class="section" id="faq">
+        <div class="section-head"><div><p class="kicker">{esc(t["faq_kicker"])}</p><h2>{esc(t["faq_h"])}</h2></div></div>
+        <div class="faq">{faq}</div>
+      </section>
+      <section class="section" id="guias">
+        <div class="section-head"><div><p class="kicker">{esc(t["guides_kicker"])}</p><h2>{esc(t["guides_h"])}</h2><p>{esc(t["guides_p"])}</p></div></div>
+        <div class="guide-grid">{''.join(gl)}</div>
+      </section>
+      <section class="section">
+        <div class="cta-band">
+          <div>
+            <h2>{esc(t["band_h"])}</h2>
+            <p>{esc(t["band_p"])}</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-light" href="{web}#contacto">{esc(t["band_cta"])} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+"""
+
+
+def home_faq_jsonld(lang: str) -> str:
+    import json as _json
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HOME2[lang]["faq"]]}
+    return '  <script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False) + "</script>\n"
 
 
 ARTICLE = {
@@ -1808,7 +2108,7 @@ LEGAL = {
         ],
         "status": (
             f"Product buttons on the n8n recommendation go to the official n8n site "
-            f"(N8N_AFFILIATE_URL in config.js is empty; there are no active affiliate links). "
+            f"(there are no active affiliate links). "
             f"Source date for prices: {PRUEF_EN}."
         ),
         "ad": (
@@ -1836,7 +2136,7 @@ LEGAL = {
         ],
         "status": (
             f"Die Produkt-Buttons auf der n8n-Empfehlung führen auf die offizielle n8n-Seite "
-            f"(N8N_AFFILIATE_URL in config.js ist leer; es sind keine Affiliate-Links aktiv). "
+            f"(es sind keine Affiliate-Links aktiv). "
             f"Quellenstand der Preise: {PRUEF}."
         ),
         "ad": (
@@ -2268,7 +2568,7 @@ def write_llms_txt() -> None:
     U = lambda lg, pg: site_url(CANONICAL[(lg, pg)])
     text_out = f"""# Desire Agency
 
-> Fast, mobile-first websites for small businesses in Lisbon, plus an honest, sourced recommendation of n8n and a directory of {N_TOOLS} automation and AI-agent tools. The whole site is available in English (/), German (/de/) and European Portuguese (/pt/).
+> Fast, mobile-first websites for small businesses in Lisbon (and for clients who need English or German). Side resources: an honest, sourced recommendation of n8n and a directory of {N_TOOLS} automation and AI-agent tools. The whole site is available in English (/), German (/de/) and European Portuguese (/pt/).
 
 Live site: {SITE_URL}/
 Operator: Saveliy Soroka, Lisboa. Contact: desire.studio.agency@gmail.com (see the legal notice in each language).
@@ -2280,7 +2580,7 @@ This is a static site with no cookies, tracking or analytics.
 
 ## Pages (EN / DE / PT)
 
-- Home: [EN]({U("en", "home")}) · [DE]({U("de", "home")}) · [PT]({U("pt", "home")}). Websites for small businesses in Lisbon in Portuguese, English or German. Ready in 5–7 working days after a complete briefing, free written quote within 24 hours, payment only after completion, no deposit. Packages Vitrine, Atelier and Maison, demo sites labelled as fictional, products (Agent Team Guide, free trading journal, free n8n templates), why we recommend n8n, and sourced cloud-pricing facts as of {PRUEF_EN}.
+- Home: [EN]({U("en", "home")}) · [DE]({U("de", "home")}) · [PT]({U("pt", "home")}). Desire Agency: fast, mobile-first websites for small businesses in Lisbon, in Portuguese, English or German. Prices Vitrine from €390 (5–7 working days), Atelier from €750 (10–14 working days), Maison from €1,190 (14–21 working days), Care €29/month; final prices, no VAT charged (Art. 53 CIVA, Portugal); free written quote within 24 hours; payment only after completion, no deposit; until 31 December 2026 the first clients get 25% off the public website packages. Six demo sites for fictional businesses, clearly labelled, a 4-step process, FAQ and links to the guides and checklists.
 - Websites: [EN]({U("en", "websites")}) · [DE]({U("de", "websites")}) · [PT]({U("pt", "websites")}). Website service for small businesses in Lisbon: Vitrine (one page) from €390, Atelier (3–5 pages, a good fit if you need more than one page) from €750, Maison (up to 8 pages, two languages) from €1,190, Care €29/month. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing. Enquiries by contact form (delivered via FormSubmit) or email; no online payment. Payment after completion, no deposit. Every website package includes a Google profile check at launch so name, address, hours and phone match the site, and the Website, Call and Directions buttons work. The page answers common questions on payment, ownership, revisions and optional Care, and sets out the steps after an enquiry.
 - n8n recommendation: [EN]({U("en", "n8n")}) · [DE]({U("de", "n8n")}) · [PT]({U("pt", "n8n")}). Sourced article on n8n, self-hosting, and a fair comparison with Make. Buttons go to the official n8n site.
 - Tool directory: [EN]({U("en", "directory")}) · [DE]({U("de", "directory")}) · [PT]({U("pt", "directory")}). {N_TOOLS} sourced entries (n8n listed first). Each entry has a short description, official and pricing URLs, and a price field. Where a figure was not reliably readable, it is marked unknown. schema.org JSON-LD (ItemList of SoftwareApplication) is embedded in each page, in that page's language.
@@ -2291,6 +2591,8 @@ This is a static site with no cookies, tracking or analytics.
 - Guide (PT): [Site para restaurante em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-restaurante-em-lisboa/). European Portuguese guide for restaurants, tascas and cafés in Lisbon on what a restaurant website needs: opening hours, address and phone at the top, menu in text instead of a photo or PDF, a clear way to reserve or ask, real lightweight photos, map and directions, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days after a complete briefing, plus a short checklist before launch.
 - Guide (EN): [Small business website in Lisbon: what it actually needs]({SITE_URL}/guides/small-business-website-lisbon/). English guide for small businesses in Lisbon on what a local website needs: it must work on a phone first, match the Google Business Profile (name, address, hours, phone), say clearly what you do and what it costs, use the right language(s), give one obvious next step, and stay simple and owned by you. Prices and delivery time: Vitrine one-page site from €390, ready in 5–7 working days after a complete briefing; Atelier from €750, 10–14 working days; final prices, payment after completion, no deposit; plus a pre-launch checklist and links to fictional demo sites.
 - Guide (PT): [Site para barbearia em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-barbearia-em-lisboa/). European Portuguese guide for barbershops in Lisbon on what a barbershop website needs: services and prices in text, easy booking by WhatsApp or phone, correct opening hours, address and map, real lightweight photos, a fast mobile page, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days (Vitrine) after a complete briefing, plus a short checklist and a link to the fictional demo Barbearia Navalha d'Ouro.
+- Checklist (PT): [Checklist: site e SEO local para cafés, restaurantes e salões em Lisboa]({SITE_URL}/pt/guias/checklist-site-lisboa/). Free 31-point yes/no checklist in European Portuguese (mobile and speed, Google Business Profile and local SEO, menu/prices and opening hours, trust and two languages, contact and booking). Interactive tick boxes (nothing stored or sent), printable and savable as PDF.
+- Checklist (EN): [Website & local SEO checklist for cafés, restaurants and salons in Lisbon]({SITE_URL}/guides/website-checklist-lisbon/). The same 31-point yes/no checklist in English, printable and savable as PDF.
 
 ## Machine-readable
 
@@ -2371,6 +2673,8 @@ def build() -> None:
                 extra_head = directory_jsonld(lang)
             elif page == "websites":
                 extra_head = websites_faq_jsonld(lang)
+            elif page == "home":
+                extra_head = home_faq_jsonld(lang)
             else:
                 extra_head = ""
             html_out = split_h1(shell(lang, page, 0, meta["title"], meta["description"], body, extra_head=extra_head))
