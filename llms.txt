@@ -20,6 +20,7 @@ This is a static site with no cookies, tracking or analytics.
 - Legal notice / Impressum: [EN](https://desire-agency.com/legal/) · [DE](https://desire-agency.com/de/legal/) · [PT](https://desire-agency.com/pt/legal/). Operator, address, contact, advertising note, and privacy (static site, no cookies or tracking).
 - Demos: [PT](https://desire-agency.com/demos/) · [EN](https://desire-agency.com/demos/en/) · [DE](https://desire-agency.com/demos/de/). Six example sites for fictional small businesses (Lisbon barbearia, bilingual tasca, Christmas campaign tasca, sapateiro; Dublin café; Bristol handyman), clearly labelled as demos.
 - [Desire Agency newsletter](https://desireagency.beehiiv.com/subscribe): Sign-up page for the free “build log” newsletter.
+- Guide (PT): [Site para restaurante em Lisboa: o que deve ter](https://desire-agency.com/pt/guias/site-para-restaurante-em-lisboa/). European Portuguese guide for restaurants, tascas and cafés in Lisbon on what a restaurant website needs: opening hours, address and phone at the top, menu in text instead of a photo or PDF, a clear way to reserve or ask, real lightweight photos, map and directions, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days after a complete briefing, plus a short checklist before launch.
 
 ## Machine-readable
 
