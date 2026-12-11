@@ -916,7 +916,7 @@ WEBSITES = {
         "example": "Live example: this website.",
         "contact": "Questions first? Write to us",
         "offer_title": "Introductory offer, until 31 December 2026",
-        "offer_body": "A one-page Vitrine site is ready in 5–7 working days after a complete briefing. You pay only after the site is finished, with no deposit. Until 31 December 2026, the first clients get 25% off our public website packages, in exchange for permission to show the project as a reference or case study.",
+        "offer_body": "A one-page Vitrine site is ready in 5–7 working days after a complete briefing. You pay only after the site is finished, with no deposit. Until 31 December 2026, the first clients get 25% off our public website packages.",
         "offer_cta": "Get a written quote",
     },
     "de": {
@@ -945,7 +945,7 @@ WEBSITES = {
         "example": "Live-Beispiel: diese Website.",
         "contact": "Erst Fragen? Schreib uns",
         "offer_title": "Startangebot, bis 31. Dezember 2026",
-        "offer_body": "Eine einseitige Vitrine-Website ist in 5–7 Werktagen nach vollständigem Briefing fertig. Sie zahlen erst, wenn die Website fertig ist, ohne Anzahlung. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete, im Gegenzug für die Erlaubnis, das Projekt als Referenz oder Fallstudie zu zeigen.",
+        "offer_body": "Eine einseitige Vitrine-Website ist in 5–7 Werktagen nach vollständigem Briefing fertig. Sie zahlen erst, wenn die Website fertig ist, ohne Anzahlung. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.",
         "offer_cta": "Schriftliches Angebot anfragen",
     },
     "pt": {
@@ -974,7 +974,7 @@ WEBSITES = {
         "example": "Exemplo real: este site.",
         "contact": "Tem dúvidas? Escreva-nos",
         "offer_title": "Oferta de arranque, até 31 de dezembro de 2026",
-        "offer_body": "Um site Vitrine de uma página fica pronto em 5–7 dias úteis após um briefing completo. Só paga quando o site estiver concluído, sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites, em troca da autorização para mostrar o projeto como referência ou estudo de caso.",
+        "offer_body": "Um site Vitrine de uma página fica pronto em 5–7 dias úteis após um briefing completo. Só paga quando o site estiver concluído, sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
         "offer_cta": "Pedir um orçamento por escrito",
     },
 }
@@ -2288,6 +2288,7 @@ This is a static site with no cookies, tracking or analytics.
 - Legal notice / Impressum: [EN]({U("en", "legal")}) · [DE]({U("de", "legal")}) · [PT]({U("pt", "legal")}). Operator, address, contact, advertising note, and privacy (static site, no cookies or tracking).
 - Demos: [PT]({SITE_URL}/demos/) · [EN]({SITE_URL}/demos/en/) · [DE]({SITE_URL}/demos/de/). Six example sites for fictional small businesses (Lisbon barbearia, bilingual tasca, Christmas campaign tasca, sapateiro; Dublin café; Bristol handyman), clearly labelled as demos.
 - [Desire Agency newsletter]({SUBSCRIBE_URL}): Sign-up page for the free “build log” newsletter.
+- Guide (PT): [Site para restaurante em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-restaurante-em-lisboa/). European Portuguese guide for restaurants, tascas and cafés in Lisbon on what a restaurant website needs: opening hours, address and phone at the top, menu in text instead of a photo or PDF, a clear way to reserve or ask, real lightweight photos, map and directions, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days after a complete briefing, plus a short checklist before launch.
 
 ## Machine-readable
 
