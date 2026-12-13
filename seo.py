@@ -131,6 +131,198 @@ ARTICLES.append({
 })
 
 
+SITE_PARA_CLINICA_DENTARIA_EM_LISBOA_BODY = """
+      <article>
+        <p class="eyebrow">Guia · Lisboa</p>
+        <h1>Site para clínica dentária em Lisboa: o que tem mesmo de ter</h1>
+        <p>Quem procura dentista em Lisboa raramente está a comparar com calma. Muitas vezes é uma dor de dentes, uma prótese partida ou um orçamento que quer pedir antes de decidir, e a pesquisa faz-se no telemóvel. Se o site da sua clínica não diz depressa quem são, o que tratam, onde ficam e como marcar, o paciente liga para a clínica seguinte. Este guia explica o que um site de clínica dentária precisa de ter, o que convém evitar e quanto custa fazer um bem feito.</p>
+
+        <h2>1. Diga com clareza quem é e o que trata</h2>
+        <p>Comece pelo básico: nome da clínica, zona de Lisboa, serviços principais em linguagem simples (consulta de rotina, destartarização, tratamento de cáries, ortodontia, implantes, urgências) e quem são os médicos dentistas. Uma pequena apresentação da equipa, com nome e área de atuação, dá confiança a quem nunca lá foi. Explique cada tratamento em poucas frases que um paciente perceba, sem jargão. Uma página por tratamento importante ajuda quem pesquisa por “implantes dentários em Lisboa” ou “ortodontia Lisboa” a chegar ao sítio certo.</p>
+
+        <h2>2. Marcar consulta tem de ser fácil</h2>
+        <p>Escolha uma ação principal e deixe-a evidente no topo: ligar, enviar mensagem por WhatsApp ou preencher um pequeno pedido de marcação. Um formulário com nome, telefone, motivo geral da consulta e melhor hora para contacto chega para a maioria das clínicas pequenas. Diga também o que acontece a seguir (por exemplo, que a receção responde no mesmo dia útil) e o que fazer em caso de urgência fora de horas. Quem está com dor não quer procurar.</p>
+
+        <h2>3. Horário, morada e acessos corretos</h2>
+        <p>Ponha o horário, a morada, o telefone e um mapa bem visíveis. Indique o metro ou a paragem mais próxima, se há estacionamento e se o espaço tem acesso para pessoas com mobilidade reduzida. São frases curtas que poupam chamadas. O nome, a morada, o horário e o telefone do site devem ser iguais aos do seu perfil no Google; quando há diferenças, o paciente fica sem saber em qual acreditar.</p>
+
+        <h2>4. Preços e seguros, sem surpresas</h2>
+        <p>Nem todas as clínicas querem publicar tabelas, e é uma escolha legítima. Mas pode dizer como funciona o primeiro contacto: se a primeira consulta tem custo, como é dado o orçamento e se há plano de pagamento. Escreva também com que seguros de saúde e convenções trabalha, se for o caso. Um paciente que percebe isto antes de ligar liga com mais confiança.</p>
+
+        <h2>5. Confiança sem exageros</h2>
+        <p>Fotografias reais da clínica e da equipa valem mais do que imagens de bancos de imagens. Ligue o site ao seu perfil do Google, onde as avaliações são dos pacientes, em vez de copiar frases soltas. Tenha cuidado com antes e depois e com promessas de resultados: a publicidade a serviços de saúde tem regras próprias, definidas pela Ordem dos Médicos Dentistas e pela Entidade Reguladora da Saúde. Verifique o que se aplica à sua clínica com a sua ordem ou o seu contabilista; nós construímos o site, não damos aconselhamento jurídico.</p>
+
+        <h2>6. Privacidade em primeiro lugar</h2>
+        <p>Dados de saúde são dados sensíveis. O formulário do site deve pedir só o essencial (nome, contacto, motivo geral) e dizer, em linguagem simples, quem recebe a mensagem e para quê. Peça aos pacientes que não enviem detalhes clínicos por formulário ou WhatsApp e que os tratem na consulta. Ponha uma página de privacidade clara e evite rastreio e banners de cookies que não precise.</p>
+
+        <h2>7. O que pode ficar para depois</h2>
+        <ul>
+          <li>Um blogue que ninguém vai atualizar.</li>
+          <li>Marcação online com calendário integrado, que pode ser útil mais tarde.</li>
+          <li>Vídeos pesados e animações que deixam a página lenta em dados móveis.</li>
+        </ul>
+
+        <h2>8. Quanto custa e quanto demora</h2>
+        <p>Para uma clínica pequena, um site de uma página bem feito costuma chegar para começar: apresentação, tratamentos, equipa, horário, mapa e marcação. Na Desire Agency, em Lisboa, é o pacote Vitrine, <strong>desde 390 €</strong>, pronto em 5–7 dias úteis depois de recebermos o briefing completo (textos, fotografias, logótipo, acessos). Se precisar de uma página por tratamento, o pacote Atelier (até 5 páginas) começa nos 750 € e demora 10–14 dias úteis. Os preços são finais; estamos isentos de IVA ao abrigo do artigo 53.º do CIVA.</p>
+        <p>Recebe primeiro um orçamento por escrito e só paga depois de o site estar concluído, sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites. Os ficheiros e o domínio ficam em seu nome. Não há mensalidade de construtor de sites; existe um plano opcional de manutenção (Care, 29 € por mês, cancelável com 30 dias de aviso).</p>
+
+        <h2>9. Veja como pode ficar</h2>
+        <p>Ainda não temos uma demonstração só para clínicas. Temos sites de demonstração para outros negócios locais, todos fictícios, que mostram o estilo e as funções: a <a href="{root}demos/barbearia/">Barbearia Navalha d'Ouro</a>, com pedido de marcação, horário e mapa, mostra bem a estrutura que usaríamos. Veja também <a href="{demos}">todos os exemplos</a> e a <a href="{root}pt/guias/checklist-site-lisboa/">checklist de site e SEO local</a>.</p>
+
+        <h2>Lista rápida antes de lançar o site</h2>
+        <ol>
+          <li>Serviços e equipa em linguagem simples.</li>
+          <li>Um botão principal para marcar: ligar, WhatsApp ou pedido de marcação.</li>
+          <li>Horário, morada, telefone e acessos iguais aos do perfil no Google.</li>
+          <li>Seguros e convenções indicados, se aplicável.</li>
+          <li>Formulário que pede só o essencial e página de privacidade.</li>
+          <li>Texto de publicidade confirmado com a sua ordem profissional.</li>
+          <li>Abrir o site no telemóvel e testar tudo com uma só mão.</li>
+        </ol>
+
+        <p>Quer um site assim para a sua clínica? Veja os <a href="{websites}">pacotes e preços</a> ou <a href="{websites}#contacto">peça um orçamento por escrito</a>. Respondemos em 24 horas.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": 'pt',
+    "slug": 'site-para-clinica-dentaria-em-lisboa',
+    "path": '/pt/guias/site-para-clinica-dentaria-em-lisboa/',
+    "date": "2026-12-13",
+    "title": 'Site para clínica dentária em Lisboa: o que deve ter',
+    "description": 'O que um site de clínica dentária em Lisboa precisa de ter: serviços, marcação, horário e acessos, privacidade, confiança. Quanto custa e quanto demora.',
+    "body": SITE_PARA_CLINICA_DENTARIA_EM_LISBOA_BODY,
+    "jsonld": True,
+})
+
+SITE_PARA_OFICINA_AUTOMOVEL_EM_LISBOA_BODY = """
+      <article>
+        <p class="eyebrow">Guia · Lisboa</p>
+        <h1>Site para oficina automóvel em Lisboa: o que tem mesmo de ter</h1>
+        <p>Quando o carro avaria ou a luz do painel acende, quase ninguém tem tempo para comparar oficinas durante uma hora. Procura-se “oficina perto de mim” no telemóvel, escolhe-se uma que pareça de confiança e liga-se. Se o site da sua oficina não mostra depressa o que faz, onde fica e como pedir um orçamento, essa chamada vai para outra. Este guia explica o que um site de oficina automóvel precisa de ter, o que pode esperar e quanto custa fazer um bem feito.</p>
+
+        <h2>1. Serviços em linguagem de cliente</h2>
+        <p>Liste o que faz como o cliente fala: revisão, mudança de óleo, travões, pneus, diagnóstico eletrónico, ar condicionado, bateria, preparação para a inspeção periódica. Se trabalha com certas marcas ou tipos de veículo (ligeiros, carrinhas, elétricos e híbridos, motos), diga-o. Evite uma lista enorme de termos técnicos; um cliente quer perceber, em poucos segundos, se resolve o problema dele.</p>
+
+        <h2>2. Pedir orçamento ou marcar sem esforço</h2>
+        <p>A ação principal deve estar sempre à vista: ligar, enviar mensagem por WhatsApp ou preencher um pequeno pedido de orçamento. Um formulário com nome, telefone, marca e modelo, matrícula (se o cliente quiser) e uma descrição curta do problema ajuda-o a responder com mais rapidez. O WhatsApp é ótimo para fotografias de uma avaria ou do painel. Diga também em quanto tempo responde e se atende sem marcação.</p>
+
+        <h2>3. Seja claro sobre preços e prazos</h2>
+        <p>Ninguém espera um preço fixo para um problema que ainda não foi visto, mas muitos valorizam saber como funciona: se o diagnóstico tem custo, se o orçamento é dado antes de começar o trabalho e como são avisados caso apareça algo novo. Preços de serviços simples, como mudança de óleo ou travões, podem ser dados como “a partir de”. Isto afasta quem só quer saber se vai ser uma surpresa e atrai quem procura transparência.</p>
+
+        <h2>4. Horário, morada, mapa e estacionamento</h2>
+        <p>Ponha o horário, a morada, o telefone e um mapa onde se vê imediatamente. Diga onde o cliente pode deixar o carro, se há recolha ou viatura de substituição e a que horas pode levantá-lo. O nome, a morada, o horário e o telefone do site devem ser iguais aos do seu perfil no Google; é comum as oficinas serem encontradas primeiro no Maps, e dois horários diferentes tiram a confiança. Em todos os nossos sites verificamos o perfil Google no lançamento.</p>
+
+        <h2>5. Confiança sem exageros</h2>
+        <p>Fotografias reais da oficina, da equipa e do trabalho dizem mais do que imagens genéricas. Indique há quantos anos trabalha, se tem formação ou certificações de marcas e a garantia que oferece, só se for verdade e puder ser confirmada. Ligue o site ao seu perfil no Google, onde as avaliações são dos clientes. Se o seu negócio está obrigado a ter Livro de Reclamações, confirme com o seu contabilista ou associação e ponha a ligação para o Livro de Reclamações Eletrónico no rodapé do site.</p>
+
+        <h2>6. Rápido e legível no telemóvel</h2>
+        <p>Abra o seu site no telemóvel, com dados móveis, e use-o com uma só mão. A página abre depressa? O botão de ligar é fácil de tocar? Quem está na bomba de gasolina ou à beira da estrada tem pouca paciência. Animações pesadas, vídeos de fundo e carrosséis são as causas habituais de um site lento. Para uma oficina, texto claro, algumas boas fotografias e botões grandes chegam.</p>
+
+        <h2>7. O que pode ficar para depois</h2>
+        <ul>
+          <li>Uma loja online de peças, a não ser que as envie mesmo.</li>
+          <li>Um blogue que ninguém vai atualizar.</li>
+          <li>Marcação online com calendário integrado, que pode ser útil mais tarde.</li>
+        </ul>
+
+        <h2>8. Quanto custa e quanto demora</h2>
+        <p>Para uma oficina pequena, um site de uma página bem feito costuma chegar: serviços, fotografias, horário, mapa e botões de ligar, WhatsApp e pedido de orçamento. Na Desire Agency, em Lisboa, é o pacote Vitrine, <strong>desde 390 €</strong>, pronto em 5–7 dias úteis depois de recebermos o briefing completo (textos, fotografias, logótipo, acessos). Se quiser uma página por serviço ou por marca, o pacote Atelier (até 5 páginas) começa nos 750 € e demora 10–14 dias úteis. Os preços são finais; estamos isentos de IVA ao abrigo do artigo 53.º do CIVA.</p>
+        <p>Recebe primeiro um orçamento por escrito e só paga depois de o site estar concluído, sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites. Os ficheiros e o domínio ficam em seu nome. Não há mensalidade de construtor de sites; existe um plano opcional de manutenção (Care, 29 € por mês, cancelável com 30 dias de aviso).</p>
+
+        <h2>9. Veja como pode ficar</h2>
+        <p>Ainda não temos uma demonstração para oficinas. Temos sites de demonstração para outros negócios locais, todos fictícios, que mostram o estilo e as funções. A <a href="{root}demos/sapateiro/">Sapataria Meia-Sola</a>, uma reparação de calçado, mostra serviços com preços, horário e mapa, uma estrutura muito próxima da de uma oficina. Veja também <a href="{demos}">todos os exemplos</a> e a <a href="{root}pt/guias/checklist-site-lisboa/">checklist de site e SEO local</a>.</p>
+
+        <h2>Lista rápida antes de lançar o site</h2>
+        <ol>
+          <li>Serviços principais em linguagem simples.</li>
+          <li>Um botão principal: ligar, WhatsApp ou pedido de orçamento.</li>
+          <li>Horário, morada e telefone iguais aos do perfil no Google.</li>
+          <li>Mapa, estacionamento e informação sobre recolha, se existir.</li>
+          <li>Fotografias reais, leves e com texto alternativo.</li>
+          <li>Ligação ao Livro de Reclamações Eletrónico, se aplicável.</li>
+          <li>Abrir o site no telemóvel e testar tudo com uma só mão.</li>
+        </ol>
+
+        <p>Quer um site assim para a sua oficina? Veja os <a href="{websites}">pacotes e preços</a> ou <a href="{websites}#contacto">peça um orçamento por escrito</a>. Respondemos em 24 horas.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": 'pt',
+    "slug": 'site-para-oficina-automovel-em-lisboa',
+    "path": '/pt/guias/site-para-oficina-automovel-em-lisboa/',
+    "date": "2026-12-13",
+    "title": 'Site para oficina automóvel em Lisboa: o que deve ter',
+    "description": 'O que um site de oficina automóvel em Lisboa precisa de ter: serviços, pedido de orçamento, horário e mapa, confiança. Quanto custa e quanto demora.',
+    "body": SITE_PARA_OFICINA_AUTOMOVEL_EM_LISBOA_BODY,
+    "jsonld": True,
+})
+
+WEBSITE_FOR_FLORIST_LISBON_BODY = """
+      <article>
+        <p class="eyebrow">Guide · Lisbon</p>
+        <h1>Website for a florist in Lisbon: what it actually needs</h1>
+        <p>People rarely browse for flowers. They need a bouquet for tonight, a birthday arrangement for a friend across town, or flowers for a wedding in the spring, and they search on their phone. If your shop's website does not show what you sell, where you are, how to order and when it can arrive, they will pick the florist whose page does. This guide covers what a Lisbon florist's website needs, what can wait and what a simple site costs with us.</p>
+
+        <h2>1. Show real flowers, sized for a phone</h2>
+        <p>Flowers sell with pictures, so photos matter more here than for almost any other small business. Use your own: the shop, the counter, bouquets you actually made. Stock photos of roses that look nothing like your work disappoint customers when they walk in. Keep images light, though. A page full of huge photos opens slowly on mobile data, and a slow page loses visitors before they see a single flower. A handful of well-sized photos beats a giant gallery.</p>
+
+        <h2>2. Say what you offer and give starting prices</h2>
+        <p>List your main categories in plain words: bouquets, plants, sympathy flowers, weddings and events, corporate subscriptions. Where you can, show a starting price for each (for example, bouquets from a given amount). Customers who cannot guess the cost often call somebody else. If every arrangement is custom, say how it works: tell us your budget and occasion and we will propose something.</p>
+
+        <h2>3. Make ordering simple, and say how delivery works</h2>
+        <p>Most small florists do well with a short order request rather than a full web shop. Ask for what you actually need: what and when, delivery or pickup, address, a card message, a phone number. Then spell out the practical rules: which areas of Lisbon you deliver to, the delivery fee, the cut-off time for same-day orders and the minimum order. A WhatsApp button with a prepared message works well for quick orders. Be honest about busy days such as Valentine's Day, Mother's Day, All Saints' and Christmas, and tell customers how early to order.</p>
+
+        <h2>4. Opening hours, address and map must be right</h2>
+        <p>Put your hours, address, phone number and a map where people see them at once. If you close for lunch or on Sundays, write it. Then check that the name, address, hours and phone on the site match your Google Business Profile exactly. A customer who sees two different closing times will not know which to trust, and florists get a lot of last-minute visits. We check this for every site at launch.</p>
+
+        <h2>5. Weddings, events and regular orders</h2>
+        <p>If you do weddings, funerals, restaurants' weekly arrangements or office subscriptions, give each its own short section and a clear way to ask. For events, ask for the date, the venue and a rough budget, and say how quickly you reply. These are your higher-value jobs, and customers usually need to feel they can talk to a real person first.</p>
+
+        <h2>6. Choose your languages on purpose</h2>
+        <p>Lisbon florists serve locals, residents from other countries and visitors sending flowers to someone here. If a share of your customers write in English, a good English version of the key pages will pay off. Write each language properly instead of running everything through a translation tool, and keep the information identical in both.</p>
+
+        <h2>7. What can wait</h2>
+        <ul>
+          <li>A full online shop with payment, unless you really want to take orders online and ship every day.</li>
+          <li>A blog nobody will update.</li>
+          <li>Autoplay video and sliders that slow the page down.</li>
+        </ul>
+
+        <h2>8. What it costs with us</h2>
+        <p>At Desire Agency in Lisbon, a one-page <strong>Vitrine</strong> site starts at <strong>€390</strong> and is ready in 5–7 working days after we receive a complete briefing (texts, photos, logo, access). If you want separate pages for weddings, plants and delivery, <strong>Atelier</strong> (up to 5 pages) starts at €750 and takes 10–14 working days. Prices are final: we are exempt from VAT under Art. 53 of the Portuguese VAT code. You receive a written quote first and pay only after the site is finished, with no deposit. Until 31 December 2026, the first clients get 25% off our public website packages. There is no builder subscription; an optional Care plan for hosting, monitoring and small changes is €29 per month and can be cancelled with 30 days' notice. Your domain and files stay in your name.</p>
+
+        <h2>9. See how it can look</h2>
+        <p>We do not have a florist demo yet. We built demo sites for other local businesses, all fictional, to show the style and features. The <a href="{root}demos/barbearia/en/">Barbearia Navalha d'Ouro</a> demo shows a booking request, opening hours and a map, the same structure we would use for a flower shop. You can also <a href="{demos}">browse all demos</a> or run through our <a href="{root}guides/website-checklist-lisbon/">website and local SEO checklist</a>.</p>
+
+        <h2>Checklist before you launch</h2>
+        <ol>
+          <li>Real photos of your shop and your bouquets, sized for the web.</li>
+          <li>Categories listed in plain words, with starting prices where you can.</li>
+          <li>One clear way to order: WhatsApp, call or short request form.</li>
+          <li>Delivery areas, fee, cut-off time and minimum order written down.</li>
+          <li>Name, address, hours and phone match your Google profile.</li>
+          <li>A separate short section for weddings and events.</li>
+          <li>The page opens quickly on a phone with mobile data.</li>
+        </ol>
+
+        <p>Want a site like this for your flower shop? See the <a href="{websites}">packages and prices</a> or <a href="{websites}#contacto">ask for a written quote</a>. We reply within 24 hours.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": 'en',
+    "slug": 'website-for-florist-lisbon',
+    "path": '/guides/website-for-florist-lisbon/',
+    "date": "2026-12-13",
+    "title": 'Website for a florist in Lisbon: what it actually needs',
+    "description": "What a florist's website in Lisbon needs: real photos, starting prices, simple ordering and delivery rules, correct hours. Costs and timeline.",
+    "body": WEBSITE_FOR_FLORIST_LISBON_BODY,
+    "jsonld": True,
+})
+
+
 # Lead-magnet checklists (PT-PT + EN), content from Marketing; see checklists.py.
 import checklists as _checklists
 ARTICLES.extend(_checklists.articles())
