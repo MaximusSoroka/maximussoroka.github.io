@@ -9,6 +9,7 @@ from __future__ import annotations
 import html
 import json
 import shutil
+import verticals
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -404,7 +405,7 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
         <div class="footer-col">
           <h3>{T3(lang, "Guides", "Ratgeber", "Guias")}</h3>
           <ul>{footer_guides(root)}
-          </ul>
+          </ul>{verticals.footer_industry(lang, root)}
         </div>
         <div class="footer-col">
           <h3>{esc(f["follow"])}</h3>
@@ -1161,9 +1162,14 @@ def _legal_href(lang: str) -> str:
     return _LEGAL_HREF.get(lang, "/legal/")
 
 
-def contact_form(lang: str) -> str:
-    x = WEB_EXTRA[lang]
-    nxt = site_url(CANONICAL[(lang, "websites")]) + "?enviado=1#obrigado"
+def contact_form(lang: str, over: dict | None = None) -> str:
+    """Quote form. over (industry pages): form_h, form_p, subject, next (absolute URL), ph, send."""
+    x = dict(WEB_EXTRA[lang])
+    o = over or {}
+    nxt = o.get("next") or site_url(CANONICAL[(lang, "websites")]) + "?enviado=1#obrigado"
+    x["form_h"] = o.get("form_h", x["form_h"]); x["form_p"] = o.get("form_p", x["form_p"])
+    x["subject"] = o.get("subject", x["subject"]); x["f_send"] = o.get("send", x["f_send"])
+    ph = o.get("ph", FORM_PH[lang])
     opts = "".join(f'<option value="{esc(o)}">{esc(o)}</option>' for o in x["f_pkg_opts"])
     return f"""
       <section class="section" id="contacto">
@@ -1188,7 +1194,7 @@ def contact_form(lang: str) -> str:
           </div>
           <label>{esc(x["f_biz"])}<input type="text" name="negocio" maxlength="200"></label>
           <label>{esc(x["f_pkg"])}<select name="pacote">{opts}</select></label>
-          <label>{esc(x["f_msg"])}<textarea name="message" rows="5" required maxlength="3000" placeholder="{esc(FORM_PH[lang])}"></textarea></label>
+          <label>{esc(x["f_msg"])}<textarea name="message" rows="5" required maxlength="3000" placeholder="{esc(ph)}"></textarea></label>
           <p class="note form-privacy">{esc(x["privacy"])}</p>
           <div class="actions"><button class="btn btn-primary" type="submit">{esc(x["f_send"])} <span class="arrow" aria-hidden="true">→</span></button></div>
           <p class="note form-legal-link"><a href="{esc(_legal_href(lang))}">{esc(x["legal_link"])}</a></p>
@@ -2599,6 +2605,7 @@ This is a static site with no cookies, tracking or analytics.
 - Free n8n templates: [EN]({U("en", "templates")}) · [DE]({U("de", "templates")}) · [PT]({U("pt", "templates")}). Three free, importable n8n workflows (RSS digest email, form to Google Sheet, website uptime alert with a 60-second retry before the alert). Each section has setup steps and a download link to workflow.json. Credentials in the files are placeholders only. The workflow.json files are shared by all languages.
 - Legal notice / Impressum: [EN]({U("en", "legal")}) · [DE]({U("de", "legal")}) · [PT]({U("pt", "legal")}). Operator, address, contact, advertising note, and privacy (static site, no cookies or tracking).
 - Demos: [PT]({SITE_URL}/demos/) · [EN]({SITE_URL}/demos/en/) · [DE]({SITE_URL}/demos/de/). Six example sites for fictional small businesses (Lisbon barbearia, bilingual tasca, Christmas campaign tasca, sapateiro; Dublin café; Bristol handyman), clearly labelled as demos.
+{verticals.llms_lines(SITE_URL)}
 - [Desire Agency newsletter]({SUBSCRIBE_URL}): Sign-up page for the free “build log” newsletter.
 - Guide (PT): [Site para restaurante em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-restaurante-em-lisboa/). European Portuguese guide for restaurants, tascas and cafés in Lisbon on what a restaurant website needs: opening hours, address and phone at the top, menu in text instead of a photo or PDF, a clear way to reserve or ask, real lightweight photos, map and directions, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days after a complete briefing, plus a short checklist before launch.
 - Guide (EN): [Small business website in Lisbon: what it actually needs]({SITE_URL}/guides/small-business-website-lisbon/). English guide for small businesses in Lisbon on what a local website needs: it must work on a phone first, match the Google Business Profile (name, address, hours, phone), say clearly what you do and what it costs, use the right language(s), give one obvious next step, and stay simple and owned by you. Prices and delivery time: Vitrine one-page site from €390, ready in 5–7 working days after a complete briefing; Atelier from €750, 10–14 working days; final prices, payment after completion, no deposit; plus a pre-launch checklist and links to fictional demo sites.
@@ -2639,7 +2646,8 @@ def write_sitemap() -> None:
     lastmod_today = "2026-12-03"
     import seo
     lm = {p: d for p, _pr, _fr, d in seo.sitemap_entries()}
-    paths += [(p, pr, fr) for p, pr, fr, _d in seo.sitemap_entries()]
+    lm.update({p: d for p, _pr, _fr, d in verticals.sitemap_entries()})
+    paths += [(p, pr, fr) for p, pr, fr, _d in seo.sitemap_entries() + verticals.sitemap_entries()]
     urls = []
     for path, pr, freq in paths:
         urls.append(
@@ -2698,6 +2706,7 @@ def build() -> None:
             write(path, html_out)
     import seo
     seo.build(globals())
+    verticals.build(globals())
     write(ROOT / "404.html", not_found())
     import demos_i18n
     for lang in ("en", "de"):
