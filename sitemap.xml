@@ -139,6 +139,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://desire-agency.com/calculator/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://desire-agency.com/pt/calculadora/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://desire-agency.com/pt/guias/site-para-restaurante-em-lisboa/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>

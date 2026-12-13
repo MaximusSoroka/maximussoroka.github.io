@@ -1,0 +1,85 @@
+/* Website ROI & package calculator (/calculator/, /pt/calculadora/) — uses the tokens from site.css */
+.calc-hero .page-title { max-width: 16em; }
+.calc-hero { padding: clamp(1.3rem, 3.5vw, 2.4rem); }
+.calc-hero .page-title { font-size: clamp(1.9rem, 4.6vw, 3rem); margin-bottom: .7rem; }
+.calc-hero .lede { margin-bottom: 1rem; }
+.calc-hero .notice { margin-bottom: 0; }
+@media (max-width: 640px) { .calc-hero .hero-links { display: none; } .calc-hero .lede { font-size: 1rem; } }
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.1rem; align-items: start; margin-top: 1.6rem; }
+.calc-form { display: grid; gap: 1rem; }
+.calc-step { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-s); padding: 1.2rem 1.25rem 1.3rem; }
+.calc-step > legend { float: left; width: 100%; padding: 0; margin: 0 0 .85rem; font-weight: 700; font-size: 1.02rem; letter-spacing: -.01em; color: var(--ink); display: flex; gap: .6rem; align-items: center; }
+.calc-step > legend + * { clear: both; }
+.calc-step .step-n { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent-2); font-size: .8rem; font-weight: 750; flex: none; }
+.calc-help { margin: .25rem 0 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+.calc-tag { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: .12rem .45rem; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--muted); margin-left: .35rem; vertical-align: middle; }
+.opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.2rem, 1fr)); gap: .5rem; }
+.opt-grid.is-2 { grid-template-columns: 1fr 1fr; }
+.opt-grid.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opt { position: relative; display: block; margin: 0; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt > span { display: flex; flex-direction: column; justify-content: center; gap: .1rem; min-height: 3rem; padding: .6rem .85rem; border: 1px solid var(--line-2); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); font-weight: 600; font-size: .92rem; line-height: 1.3; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+.opt > span small { font-weight: 500; color: var(--muted); font-size: .78rem; }
+.opt:hover > span { border-color: var(--ink-2); }
+.opt input:checked + span { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
+.opt input:checked + span small { color: var(--ink-2); }
+.opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt.is-check > span { flex-direction: row; align-items: center; gap: .7rem; }
+.opt.is-check > span::before { content: ""; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 6px; border: 2px solid var(--line-2); background: var(--surface); }
+.opt.is-check input:checked + span::before { border-color: var(--accent); background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/80% no-repeat; }
+.opt-stack { display: grid; gap: .5rem; }
+.rng { display: grid; gap: .15rem; margin: 0 0 1.05rem; }
+.rng:last-of-type { margin-bottom: 0; }
+.rng-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.rng label { font-weight: 600; font-size: .93rem; color: var(--ink-2); }
+.rng output { font-weight: 750; font-size: 1.05rem; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rng input[type=range] { width: 100%; height: 2.2rem; margin: 0; accent-color: var(--accent); touch-action: pan-y; cursor: pointer; background: transparent; }
+.calc-subs { display: grid; gap: .9rem; }
+.calc-result { position: sticky; top: 5rem; display: grid; gap: .9rem; }
+.res-card { border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: var(--radius); background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 70%, var(--surface)) 0%, var(--surface) 55%); box-shadow: var(--shadow); padding: 1.3rem 1.3rem 1.2rem; }
+.res-card h2 { margin: 0 0 .15rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.res-name { margin: 0; font-size: clamp(1.7rem, 4vw, 2.2rem); font-weight: 780; letter-spacing: -.035em; line-height: 1.1; color: var(--ink); }
+.res-tagline { margin: .2rem 0 .8rem; color: var(--muted); font-size: .92rem; }
+.res-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; margin: 0 0 .15rem; }
+.res-price .from { font-size: .85rem; color: var(--muted); }
+.res-price .now { font-size: clamp(1.9rem, 5vw, 2.5rem); font-weight: 780; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.res-price .old { font-size: 1.05rem; color: var(--muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+.res-offer { display: inline-block; margin: 0 0 .8rem; padding: .22rem .6rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .76rem; font-weight: 700; letter-spacing: .02em; }
+.res-offer[hidden], .res-lines [hidden] { display: none; }
+.res-why { margin: 0 0 1rem; padding: 0; list-style: none; display: grid; gap: .4rem; font-size: .9rem; color: var(--ink-2); }
+.res-why li { position: relative; padding-left: 1.3rem; line-height: 1.45; }
+.res-why li::before { content: ""; position: absolute; left: .15rem; top: .55em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+.res-lines { margin: 0 0 1rem; padding: .8rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .45rem; font-size: .92rem; }
+.res-lines div { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink-2); }
+.res-lines dt, .res-lines dd { margin: 0; }
+.res-lines dd { font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.res-lines .tot { padding-top: .5rem; border-top: 1px dashed var(--line-2); font-size: 1rem; }
+.res-lines .tot dt { font-weight: 700; color: var(--ink); }
+.res-card .btn { width: 100%; justify-content: center; }
+.res-fine { margin: .8rem 0 0; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.roi-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-s); padding: 1.1rem 1.25rem; }
+.roi-card h3 { margin: 0 0 .5rem; font-size: 1rem; letter-spacing: -.01em; }
+.roi-card p { margin: 0 0 .55rem; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
+.roi-card p:last-child { margin-bottom: 0; }
+.roi-big { font-size: 1.5rem; font-weight: 760; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.roi-warn { font-size: .82rem !important; color: var(--muted) !important; }
+.pkg-cmp .product.is-reco { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.pkg-cmp .product .reco-flag { display: none; }
+.pkg-cmp .product.is-reco .reco-flag { display: inline-flex; }
+.pkg-cmp .was { text-decoration: line-through; color: var(--muted); font-size: .95rem; font-weight: 500; margin-left: .4rem; }
+.calc-bar { display: none; }
+@media (max-width: 899px) {
+  .calc-grid { grid-template-columns: 1fr; }
+  .calc-result { position: static; }
+  .calc-bar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line-2); box-shadow: 0 -8px 24px -12px rgba(0,0,0,.35); transform: translateY(0); transition: transform .2s ease; }
+  .calc-bar.is-hidden { transform: translateY(110%); pointer-events: none; }
+  .calc-bar b { display: block; font-size: .98rem; line-height: 1.25; color: var(--ink); }
+  .calc-bar small { display: block; color: var(--muted); font-size: .78rem; }
+  .calc-bar .btn { flex: none; }
+  body.has-calc-bar .site-footer { padding-bottom: 5rem; }
+}
+@media (max-width: 520px) {
+  .opt-grid.is-3 { grid-template-columns: 1fr; }
+  .calc-step { padding: 1.05rem 1rem 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) { .calc-bar, .opt > span { transition: none; } }

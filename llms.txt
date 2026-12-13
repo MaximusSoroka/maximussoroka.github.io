@@ -31,6 +31,7 @@ This is a static site with no cookies, tracking or analytics.
 
 ## Machine-readable
 
+- Calculator: [EN](https://desire-agency.com/calculator/) · [PT](https://desire-agency.com/pt/calculadora/). Interactive website package calculator: pick industry, languages and extras, get the matching package (Vitrine from €390, Atelier from €750, Maison from €1,190) with the 25% introductory offer until 31 December 2026 on the website packages only, and an example ROI estimate that is explicitly not a promise. Final prices, no VAT charged (Art. 53 CIVA).
 - [tools.json](https://desire-agency.com/tools.json): JSON copy of all 19 directory entries in English, German and Portuguese, including official URLs, pricing URLs, sourced price text, and price-status. No affiliate links.
 - [sitemap.xml](https://desire-agency.com/sitemap.xml): URL list for this site.
 - [robots.txt](https://desire-agency.com/robots.txt): Allows indexing and points to the sitemap.
