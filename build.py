@@ -1294,7 +1294,7 @@ def gbp_section(lang: str) -> str:
             "Correção completa do Perfil de Empresa no Google (categorias, serviços, horários, links e descrição clara em PT/EN).",
             "Alinhamento dos dados públicos com o seu site, Apple Business Connect e Bing Places.",
             "Cartão QR pronto a imprimir para pedir avaliações reais na loja (sem incentivos) + 5 modelos de resposta a avaliações.",
-            "<strong>Pagamento após entrega:</strong> só paga quando o perfil estiver atualizado e o material entregue por e-mail (a verificação externa da Google, Apple ou Bing decorre fora do nosso controlo e não bloqueia a entrega).",
+            "<strong>Pagamento na confirmação:</strong> pagamento único de 149 € na confirmação por escrito, antes da execução (a verificação externa da Google, Apple ou Bing decorre fora do nosso controlo e não bloqueia a entrega).",
         ]
         c1_note = "Não acumulável com a oferta de lançamento de 25 %."
         c2_pill = "Opcional"
@@ -1321,7 +1321,7 @@ def gbp_section(lang: str) -> str:
             "Full cleanup of your Google Business Profile (categories, services, hours, links, and clear EN/PT description).",
             "Consistent business details across your website, Apple Business Connect, and Bing Places.",
             "Print-ready QR review card for genuine in-store reviews (no incentives) + 5 reply templates.",
-            "<strong>Pay after delivery:</strong> you pay once the profile updates and files are delivered by email (external verification timelines by Google, Apple, or Bing are outside our control and do not delay delivery).",
+            "<strong>Payment on confirmation:</strong> one-off €149 payment upon written confirmation, before implementation (external verification timelines by Google, Apple, or Bing are outside our control and do not delay delivery).",
         ]
         c1_note = "Excluded from the 25% launch offer."
         c2_pill = "Optional"
