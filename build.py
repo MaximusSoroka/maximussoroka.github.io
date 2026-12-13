@@ -1266,7 +1266,7 @@ def websites_body(lang: str) -> str:
         <h2>{esc(t["offer_title"])}</h2>
         <p>{esc(t["offer_body"])}</p>
         <p class="actions"><a class="btn btn-ghost" href="#contacto">{esc(t["offer_cta"])} <span class="arrow" aria-hidden="true">→</span></a>{calc_link(lang)}</p>
-      </aside>
+      </aside>{gbp_section(lang)}
       <section class="section">
         <div class="split">
           <div class="panel"><h3>{esc(t["common_title"])}</h3><ul class="checks">{common}</ul></div>
@@ -1276,6 +1276,91 @@ def websites_body(lang: str) -> str:
       </section>{portfolio_section(lang)}{preview_section(lang, paths, "web")}{pre_enquiry_section(lang)}{contact_form(lang)}
 """
 
+
+
+def gbp_section(lang: str) -> str:
+    if lang not in ("pt", "en"):
+        return ""
+    if lang == "pt":
+        sec_id = "perfil-google"
+        kicker = "Já tem site?"
+        h2 = "Já tem site? Corrigimos o seu Perfil de Empresa no Google."
+        sub = "Para negócios locais em Lisboa que já têm site, mas perdem clientes por horários desatualizados, categorias em falta ou dados diferentes entre o site e o Google Maps."
+        c1_pill = "Pagamento único"
+        c1_title = "Perfil Google Plus"
+        c1_price = "149 €"
+        c1_sub = ""
+        c1_items = [
+            "Correção completa do Perfil de Empresa no Google (categorias, serviços, horários, links e descrição clara em PT/EN).",
+            "Alinhamento dos dados públicos com o seu site, Apple Business Connect e Bing Places.",
+            "Cartão QR pronto a imprimir para pedir avaliações reais na loja (sem incentivos) + 5 modelos de resposta a avaliações.",
+            "<strong>Pagamento após entrega:</strong> só paga quando o perfil estiver atualizado e o material entregue por e-mail (a verificação externa da Google, Apple ou Bing decorre fora do nosso controlo e não bloqueia a entrega).",
+        ]
+        c1_note = "Não acumulável com a oferta de lançamento de 25 %."
+        c2_pill = "Opcional"
+        c2_title = "Care Plus"
+        c2_price = "49 €"
+        c2_sub = "/mês"
+        c2_items = [
+            "Até 60 minutos/mês de atualizações por e-mail (resposta em até 2 dias úteis): horários de feriados, fotos, serviços e pequenos ajustes no site ou no perfil.",
+            "Revisão trimestral do Perfil Google e horários especiais.",
+            "Sem fidelização, cancelável com pré-aviso de 30 dias. Minutos não utilizados não acumulam.",
+        ]
+        tax = "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA. Após o pagamento, emitimos fatura-recibo oficial pelo Portal das Finanças."
+        cta = "Pedir verificação do Perfil Google por escrito"
+    else:
+        sec_id = "google-profile"
+        kicker = "Already have a website?"
+        h2 = "Already have a website? We fix your Google Business Profile."
+        sub = "For local businesses in Lisbon that already have a site, but lose foot traffic to outdated hours, missing categories, or mismatched details between their website and Google Maps."
+        c1_pill = "One-off"
+        c1_title = "Google Profile Plus"
+        c1_price = "€149"
+        c1_sub = ""
+        c1_items = [
+            "Full cleanup of your Google Business Profile (categories, services, hours, links, and clear EN/PT description).",
+            "Consistent business details across your website, Apple Business Connect, and Bing Places.",
+            "Print-ready QR review card for genuine in-store reviews (no incentives) + 5 reply templates.",
+            "<strong>Pay after delivery:</strong> you pay once the profile updates and files are delivered by email (external verification timelines by Google, Apple, or Bing are outside our control and do not delay delivery).",
+        ]
+        c1_note = "Excluded from the 25% launch offer."
+        c2_pill = "Optional"
+        c2_title = "Care Plus"
+        c2_price = "€49"
+        c2_sub = "/month"
+        c2_items = [
+            "Up to 60 minutes/month of email updates (2-business-day turnaround): holiday hours, photos, services, and small site or profile edits.",
+            "Quarterly Google profile and holiday-hours check.",
+            "No minimum term, cancel with 30 days&#39; notice. Unused minutes do not roll over.",
+        ]
+        tax = "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). An official <em>fatura-recibo</em> is issued via Portal das Finanças after payment."
+        cta = "Request a written Google Profile check"
+    li1 = "".join(f"<li>{x}</li>" for x in c1_items)
+    li2 = "".join(f"<li>{x}</li>" for x in c2_items)
+    sub2 = f'<span class="price-sub">{esc(c2_sub)}</span>' if c2_sub else ""
+    return f"""
+      <section class="section" id="{sec_id}">
+        <p class="kicker">{esc(kicker)}</p>
+        <h2>{esc(h2)}</h2>
+        <p class="lede">{esc(sub)}</p>
+        <div class="split">
+          <article class="product pkg">
+            <span class="pill">{esc(c1_pill)}</span>
+            <h3>{esc(c1_title)}</h3>
+            <div class="price-line"><span class="price-big">{esc(c1_price)}</span></div>
+            <ul class="checks checks-sm">{li1}</ul>
+            <p class="note"><em>{esc(c1_note)}</em></p>
+          </article>
+          <article class="product pkg">
+            <span class="pill">{esc(c2_pill)}</span>
+            <h3>{esc(c2_title)}</h3>
+            <div class="price-line"><span class="price-big">{esc(c2_price)}</span>{sub2}</div>
+            <ul class="checks checks-sm">{li2}</ul>
+          </article>
+        </div>
+        <p class="note">{tax}</p>
+        <p class="actions"><a class="btn btn-primary" href="#contacto">{esc(cta)} <span class="arrow" aria-hidden="true">→</span></a></p>
+      </section>"""
 
 def _old_home_body(lang: str, paths: dict) -> str:
     t = HOME[lang]
