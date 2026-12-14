@@ -1294,7 +1294,7 @@ def gbp_section(lang: str) -> str:
             "Correção completa do Perfil de Empresa no Google (categorias, serviços, horários, links e descrição clara em PT/EN).",
             "Alinhamento dos dados públicos com o seu site, Apple Business Connect e Bing Places.",
             "Cartão QR pronto a imprimir para pedir avaliações reais na loja (sem incentivos) + 5 modelos de resposta a avaliações.",
-            "<strong>Pagamento na confirmação:</strong> pagamento único de 149 € na confirmação por escrito, antes da execução (a verificação externa da Google, Apple ou Bing decorre fora do nosso controlo e não bloqueia a entrega).",
+            "<strong>Pagamento na confirmação:</strong> pagamento único de 149 € na confirmação por escrito, antes da execução. Entrega em 5 dias úteis após pagamento e acesso de gestor. Se o perfil ainda não estiver verificado, o prazo conta a partir da verificação.",
         ]
         c1_note = "Não acumulável com a oferta de lançamento de 25 %."
         c2_pill = "Opcional"
@@ -1306,7 +1306,7 @@ def gbp_section(lang: str) -> str:
             "Revisão trimestral do Perfil Google e horários especiais.",
             "Sem fidelização, cancelável com pré-aviso de 30 dias. Minutos não utilizados não acumulam.",
         ]
-        tax = "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA. Após o pagamento, emitimos fatura-recibo oficial pelo Portal das Finanças."
+        tax = "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA. A fatura-recibo oficial é emitida no Portal das Finanças após o pagamento."
         cta = "Pedir verificação do Perfil Google por escrito"
     else:
         sec_id = "google-profile"
@@ -1321,7 +1321,7 @@ def gbp_section(lang: str) -> str:
             "Full cleanup of your Google Business Profile (categories, services, hours, links, and clear EN/PT description).",
             "Consistent business details across your website, Apple Business Connect, and Bing Places.",
             "Print-ready QR review card for genuine in-store reviews (no incentives) + 5 reply templates.",
-            "<strong>Payment on confirmation:</strong> one-off €149 payment upon written confirmation, before implementation (external verification timelines by Google, Apple, or Bing are outside our control and do not delay delivery).",
+            "<strong>Payment on confirmation:</strong> one-off €149 payment upon written confirmation, before implementation. Delivery within 5 working days after payment and manager access. If the profile isn't verified yet, the time starts once it is verified.",
         ]
         c1_note = "Excluded from the 25% launch offer."
         c2_pill = "Optional"
@@ -1333,7 +1333,7 @@ def gbp_section(lang: str) -> str:
             "Quarterly Google profile and holiday-hours check.",
             "No minimum term, cancel with 30 days&#39; notice. Unused minutes do not roll over.",
         ]
-        tax = "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). An official <em>fatura-recibo</em> is issued via Portal das Finanças after payment."
+        tax = "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). The official invoice-receipt (<em>fatura-recibo</em>) is issued via Portal das Finanças after payment."
         cta = "Request a written Google Profile check"
     li1 = "".join(f"<li>{x}</li>" for x in c1_items)
     li2 = "".join(f"<li>{x}</li>" for x in c2_items)
