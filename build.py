@@ -886,20 +886,20 @@ CONTACT_EMAIL = "desire.studio.agency@gmail.com"
 
 WEBSITES = {
     "en": {
-        "title": "Websites for small businesses in Lisbon — Desire Agency",
-        "description": "Fast, mobile-first websites for small businesses, built by Desire Agency in Lisbon. Vitrine from €390, Atelier from €750, Maison from €1,190, Care €29/month. Final prices, no VAT charged. No builder subscription, no tracking unless you want it.",
-        "kicker": "Websites", "h1": "Fast, honest websites for small businesses in Lisbon",
-        "lede": "A clean site that works on the phone, brings enquiries and belongs to you. No builder subscription and no tracking unless you want it. Built by the same team that runs this site.",
+        "title": "Web design in Lisbon — Desire Agency",
+        "description": "Web design in Lisbon: fast, mobile-first websites for small businesses. Written quote in 24 hours, pay after completion. No builder subscription.",
+        "kicker": "Websites", "h1": "Web design in Lisbon for small businesses",
+        "lede": "Web design and websites for small businesses in Lisbon: a clean site that works on the phone, brings enquiries and belongs to you. No builder subscription and no tracking unless you want it. Built by the same team that runs this site.",
         "status": "Send the form or an email and you get a written quote by email first. Payment after completion – no deposit.",
         "cta_quote": "Get a written quote",
         "cta_demos": "See demos →",
-        "trust": "Free written quote in 24 hours · Pay after completion, no deposit · Example demos, clearly labelled as fictional",
+        "trust": "Free written quote in 24 hours · Pay after completion, no deposit · Example demos, clearly labelled as fictional · Files and domain in your name",
         "vat": "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal).",
         "from": "from", "per_month": "/ month",
         "delivery": "Delivery", "revisions": "Revisions",
         "ask": "Ask about {name}", "subject": "Enquiry {name}",
         "common_title": "Included in every package",
-        "common": ["Mobile-first, premium design in the style of this site", "One clear main action: WhatsApp, call or form", "Technical SEO: titles, descriptions, sitemap, robots.txt, preview image", "Basic legal pages; no tracking unless you ask for it", "Hosting on GitHub Pages with HTTPS in the first year; you own the files", "Domain set up in your name (registry fee paid by you or passed on 1:1)", "Your Google profile checked at launch: name, address, hours and phone match your new site, and the Website, Call and Directions buttons work."],
+        "common": ["Mobile-first, premium design in the style of this site", "One clear main action: WhatsApp, call or form", "Technical SEO: titles, descriptions, sitemap, robots.txt, preview image", "Basic legal pages; no tracking unless you ask for it", "Hosting on GitHub Pages with HTTPS in the first year; you own the files", "Domain set up in your name (registry fee paid by you or passed on at cost)", "Your Google profile checked at launch: name, address, hours and phone match your new site, and the Website, Call and Directions buttons work."],
         "packages": [
             ("Vitrine", "One-page site", "For a local business or a single offer.", ["One long page, one language (PT, EN or DE)", "WhatsApp button and/or contact form", "Basic SEO and preview image"], "390 €", False, "5–7 working days", "2 rounds"),
             ("Atelier", "Business site, 3–5 pages", "A good fit if you need more than one page.", ["Everything in Vitrine", "Up to 5 pages, one language", "Navigation, 404 page, shared footer", "Optional embedded map and links to your profiles"], "750 €", False, "10–14 working days", "2 rounds"),
@@ -944,14 +944,14 @@ WEBSITES = {
         "offer_cta": "Schriftliches Angebot anfragen",
     },
     "pt": {
-        "title": "Sites para pequenos negócios em Lisboa — Desire Agency",
-        "description": "Sites rápidos, pensados para o telemóvel, para pequenos negócios em Lisboa. Vitrine a partir de 390 €, Atelier a partir de 750 €, Maison a partir de 1190 €, Care 29 €/mês. Preços finais, IVA isento. Sem mensalidade de construtor de sites.",
-        "kicker": "Sites", "h1": "Sites rápidos e honestos para pequenos negócios em Lisboa",
-        "lede": "Um site claro no telemóvel, que traz contactos e fica a ser vosso. Sem mensalidade de construtor de sites e sem rastreio, a não ser que o queira. Feito pela mesma equipa que gere este site, a partir de Lisboa.",
+        "title": "Criação de sites em Lisboa — Desire Agency",
+        "description": "Criação de sites e web design em Lisboa: sites rápidos, pensados para o telemóvel, para pequenos negócios. Orçamento por escrito em 24 h, pagamento só após conclusão.",
+        "kicker": "Sites", "h1": "Criação de sites em Lisboa para pequenos negócios",
+        "lede": "Criação de sites e web design em Lisboa para pequenos negócios: um site claro no telemóvel, que traz contactos e fica a ser vosso. Sem mensalidade de construtor de sites e sem rastreio, a não ser que o queira. Feito pela mesma equipa que gere este site, a partir de Lisboa.",
         "status": "Basta o formulário ou um e-mail: recebe primeiro um orçamento por escrito, por e-mail. Pagamento só após conclusão – sem sinal.",
         "cta_quote": "Pedir orçamento",
         "cta_demos": "Ver demos →",
-        "trust": "Orçamento gratuito por escrito em 24 horas · Pagamento só após conclusão, sem sinal · Demos de exemplo, claramente assinaladas como fictícias",
+        "trust": "Orçamento gratuito por escrito em 24 horas · Pagamento só após conclusão, sem sinal · Demos de exemplo, claramente assinaladas como fictícias · Ficheiros e domínio em seu nome",
         "vat": "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA.",
         "from": "a partir de", "per_month": "/ mês",
         "delivery": "Prazo", "revisions": "Revisões",
@@ -1247,14 +1247,14 @@ def websites_body(lang: str) -> str:
         <div class="hero-copy">
         <p class="kicker">{esc(t["kicker"])}</p>
         <h1 class="page-title">{esc(t["h1"])}</h1>
-        <p class="rotator">{esc(rl)} <span class="rot" aria-hidden="true">{rot}</span><span class="visually-hidden">{esc(", ".join(rw))}</span></p>
+        <p class="rotator" aria-label="{esc(rl)} {esc(", ".join(rw))}"><span aria-hidden="true">{esc(rl)} <span class="rot">{rot}</span></span></p>
         <p class="lede">{esc(t["lede"])}</p>
         <div class="actions">
           <a class="btn btn-primary" href="#contacto">{esc(t["cta_quote"])} <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <p class="hero-links"><a href="#demos">{esc(t["cta_demos"])}</a></p>
         <p class="hero-trust" role="note">{esc(t["trust"])}</p>
-        <p class="hero-offer"><a href="#startangebot">{esc(HERO_OFFER[lang])}</a></p>
+        <p class="hero-offer"><a href="#startangebot">{esc(HERO_OFFER_WEB.get(lang, HERO_OFFER[lang]))}</a></p>
         </div>
         {hero_visual(lang, paths["root"])}
       </header>
@@ -1509,6 +1509,12 @@ HERO_OFFER = {
     "pt": "Até 31 de dezembro de 2026: 25% de desconto nos pacotes Vitrine, Atelier e Maison para os primeiros clientes.",
 }
 
+# Ads landing pages /websites/ + /pt/websites/: offer line states "no conditions" above the fold (Marketing 14.12.2026)
+HERO_OFFER_WEB = {
+    "en": HERO_OFFER["en"] + " No conditions attached.",
+    "pt": HERO_OFFER["pt"] + " Sem condições.",
+}
+
 FORM_PH = {
     "en": "E.g. I run a barbershop in Arroios and would like a site with services, opening hours and WhatsApp booking.",
     "de": "Z. B.: Ich habe einen Barbershop in Arroios und hätte gern eine Website mit Leistungen, Öffnungszeiten und Terminanfrage per WhatsApp.",
@@ -1659,7 +1665,7 @@ HOME2 = {
             ("How long does it take?", "Vitrine 5–7 working days, Atelier 10–14, Maison 14–21. Delivery counts from the complete briefing (texts, photos, logo, access), not from the first message."),
             ("Do I pay anything upfront?", "No. You get a written quote first and pay only after the site is finished. No deposit."),
             ("How many changes can I ask for?", "Every package includes revision rounds: 2 for Vitrine and Atelier, 3 for Maison."),
-            ("Where is the site hosted, and who owns it?", "On GitHub Pages with HTTPS, included in the first year. You own the files, and the domain is set up in your name (registry fee paid by you or passed on 1:1). After that, Care at €29/month is optional and can be cancelled with 30 days’ notice."),
+            ("Where is the site hosted, and who owns it?", "On GitHub Pages with HTTPS, included in the first year. You own the files, and the domain is set up in your name (registry fee paid by you or passed on at cost). After that, Care at €29/month is optional and can be cancelled with 30 days’ notice."),
             ("Do we need a call or a meeting?", "No. Everything happens in writing, by email: your enquiry, our questions, the quote and the review rounds. No sales calls."),
         ],
         "guides_kicker": "Guides", "guides_h": "Free guides and checklists",
@@ -1705,7 +1711,7 @@ HOME2 = {
             ("Quanto tempo demora?", "Vitrine 5–7 dias úteis, Atelier 10–14, Maison 14–21. O prazo conta a partir do briefing completo (textos, fotografias, logótipo, acessos), não da primeira mensagem."),
             ("Pago alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito e só paga depois de o site estar concluído. Sem sinal."),
             ("Quantas alterações posso pedir?", "Cada pacote inclui rondas de revisão: 2 no Vitrine e no Atelier, 3 no Maison."),
-            ("Onde fica alojado o site e de quem é?", "No GitHub Pages com HTTPS, incluído no primeiro ano. Os ficheiros são seus e o domínio fica registado em seu nome (a taxa de registo é paga por si ou cobrada 1:1). Depois, o plano Care (29 €/mês) é opcional e cancela-se com 30 dias de aviso."),
+            ("Onde fica alojado o site e de quem é?", "No GitHub Pages com HTTPS, incluído no primeiro ano. Os ficheiros são seus e o domínio fica registado em seu nome (a taxa de registo é paga por si ou cobrada ao preço de custo). Depois, o plano Care (29 €/mês) é opcional e cancela-se com 30 dias de aviso."),
             ("É preciso uma chamada ou reunião?", "Não. Tudo é feito por escrito, por e-mail: o seu pedido, as nossas perguntas, o orçamento e as rondas de revisão. Sem telefonemas."),
         ],
         "guides_kicker": "Guias", "guides_h": "Guias e checklists gratuitos",
