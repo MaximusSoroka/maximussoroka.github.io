@@ -325,6 +325,70 @@ ARTICLES.append({
 })
 
 
+WEBSITE_FOR_HAIR_SALON_LISBON_BODY = """
+      <article>
+        <p class="eyebrow">Guide · Lisbon</p>
+        <h1>Website for a hair salon in Lisbon: what it actually needs</h1>
+        <p>Someone new in the neighbourhood searches "hair salon near me" on their phone, scrolls past three results and books the one that shows services, prices and a way to book in a few seconds. If your salon's page makes them hunt for any of that, they move on. This guide covers what a hair salon website in Lisbon needs, what can wait and what a simple site costs with us.</p>
+
+        <h2>1. Services and prices, in plain words</h2>
+        <p>The first thing visitors want to know is what you do and roughly what it costs. List your main services (cut, colour, highlights, treatments, styling for events) with a starting price or a price range. If prices depend on hair length or the stylist, say so in one line instead of hiding everything behind "contact us". People who cannot guess the cost often book elsewhere.</p>
+
+        <h2>2. One clear way to book</h2>
+        <p>Pick a main action and make it obvious: call, WhatsApp with a prepared message, or a short booking request form with name, service, preferred day and a phone number. Three equally loud buttons confuse people. For most small salons a request that lands in your phone or email is enough; you confirm by message. You do not need a complicated booking system to start. Say how fast you reply, and be honest about busy periods such as Christmas and summer weddings.</p>
+
+        <h2>3. Hours, address and map, right at the top</h2>
+        <p>Salons get plenty of last-minute visitors, so opening hours, the address and a phone button should be visible without scrolling. If you close on Sundays or Mondays, write it. Then check that the name, address, hours and phone on the site match your Google Business Profile exactly. Two different closing times make visitors doubt both.</p>
+
+        <h2>4. Your own photos, kept light</h2>
+        <p>Show the salon, the team and real work: cuts and colours you did, with the client's permission. Stock photos of models with perfect hair tell visitors nothing about you. Keep the files small, though. Heavy images slow the page on mobile data, and a page that opens slowly loses people before they read anything. A few well-sized photos work better than a huge gallery.</p>
+
+        <h2>5. Introduce the team</h2>
+        <p>Hair is personal. A short line on each stylist (what they like to do, which languages they speak) helps a new client choose and feel at ease before the first visit. If a stylist works by appointment only, say so.</p>
+
+        <h2>6. Think about languages</h2>
+        <p>Lisbon salons serve locals, residents from other countries and visitors. If part of your clientele prefers English, a properly written English version of the key pages is worth it. Write each language by hand instead of running everything through a translation tool, and keep prices and hours identical in both.</p>
+
+        <h2>7. What can wait</h2>
+        <ul>
+          <li>An online shop for hair products, unless you really want to ship them.</li>
+          <li>A blog nobody will update.</li>
+          <li>Autoplay video and heavy sliders that slow the page down.</li>
+        </ul>
+
+        <h2>8. What it costs with us</h2>
+        <p>At Desire Agency in Lisbon, a one-page <strong>Vitrine</strong> site starts at <strong>€390</strong> and is ready in 5–7 working days after we receive a complete briefing (texts, photos, logo, access). If you want separate pages for services, team and contact, <strong>Atelier</strong> (up to 5 pages) starts at €750 and takes 10–14 working days. Prices are final: we are exempt from VAT under Art. 53 of the Portuguese VAT code. You receive a written quote first and pay only after the site is finished, with no deposit. There is no builder subscription; an optional Care plan for hosting, monitoring and small changes is €29 per month and can be cancelled with 30 days' notice. Your domain and files stay in your name.</p>
+
+        <h2>9. See how it can look</h2>
+        <p>We built demo sites for local businesses. All businesses are fictional and only show style and features. The <a href="{root}demos/barbearia/en/">Barbearia Navalha d'Ouro</a> demo shows services, a booking request, opening hours and a map, the same structure we would use for a hair salon. You can also <a href="{demos}">browse all demos</a> or run through our <a href="{root}guides/website-checklist-lisbon/">website and local SEO checklist</a>. For the industry overview, see <a href="{root}barbershops/">websites for barbershops and salons in Lisbon</a>.</p>
+
+        <h2>Checklist before you launch</h2>
+        <ol>
+          <li>Services listed in plain words, with starting prices or ranges.</li>
+          <li>One clear way to book: call, WhatsApp or a short request form.</li>
+          <li>Hours, address, phone and map visible without scrolling.</li>
+          <li>Name, address, hours and phone match your Google profile.</li>
+          <li>Real photos of the salon and your work, small files.</li>
+          <li>A short line about each stylist.</li>
+          <li>The page opens quickly on a phone with mobile data.</li>
+        </ol>
+
+        <p>Want a site like this for your salon? See the <a href="{websites}">packages and prices</a> or <a href="{websites}#contacto">ask for a written quote</a>. We reply within 24 hours.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": "en",
+    "slug": "website-for-hair-salon-lisbon",
+    "path": "/guides/website-for-hair-salon-lisbon/",
+    "date": "2026-12-14",
+    "title": "Website for a hair salon in Lisbon: what it actually needs",
+    "description": "What a hair salon website in Lisbon needs: services and prices, simple booking, correct hours, real photos. Costs and timeline.",
+    "body": WEBSITE_FOR_HAIR_SALON_LISBON_BODY,
+    "jsonld": True,
+})
+
+
 # Lead-magnet checklists (PT-PT + EN), content from Marketing; see checklists.py.
 import checklists as _checklists
 ARTICLES.extend(_checklists.articles())
