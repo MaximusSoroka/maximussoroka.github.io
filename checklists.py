@@ -56,7 +56,7 @@ DATA = {'pt': {'title': 'Checklist: site e SEO local para cafés, restaurantes e
         'cta_h': 'Quer uma segunda opinião por escrito?',
         'cta_p': ['A Desire Agency, em Lisboa, faz sites rápidos e pensados primeiro para o telemóvel para pequenos negócios, em português, inglês ou alemão.',
                   'Envie-nos o formulário e respondemos por email com um orçamento por escrito, sem compromisso. Se quiser, preparamos um primeiro rascunho e '
-                  'enviamo-lo como link. Só paga depois de o site estar concluído, sem sinal.'],
+                  'enviamo-lo como link. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal.'],
         'links': [('Pacotes e formulário', 'https://desire-agency.com/pt/websites/'),
                   ('Exemplos (negócios fictícios, assinalados como tal)', 'https://desire-agency.com/demos/'),
                   ('Guia: site para restaurante em Lisboa', 'https://desire-agency.com/pt/guias/site-para-restaurante-em-lisboa/')],
@@ -116,7 +116,7 @@ DATA = {'pt': {'title': 'Checklist: site e SEO local para cafés, restaurantes e
         'cta_h': 'Would you like a second opinion in writing?',
         'cta_p': ['Desire Agency, based in Lisbon, builds fast, mobile-first websites for small businesses, in Portuguese, English or German.',
                   'Send us the form and we reply by email with a written quote, with no obligation. If you like, we prepare a first draft and send it as a '
-                  'link. You pay only after the site is finished, with no deposit.'],
+                  'link. Payment after you approve the site. Access and files are handed over once payment is received. No deposit.'],
         'links': [('Packages and form', 'https://desire-agency.com/websites/'),
                   ('Examples (fictional businesses, labelled as such)', 'https://desire-agency.com/demos/en/'),
                   ('Guide: small business website in Lisbon', 'https://desire-agency.com/guides/small-business-website-lisbon/')],
