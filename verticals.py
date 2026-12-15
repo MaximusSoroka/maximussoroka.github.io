@@ -17,14 +17,14 @@ VAT_NOTE = {
     "en": "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing (texts, photos, logo, access), not from the first message.",
 }
 TRUST = {
-    "pt": "Resposta por escrito em 24 horas · Pagamento só após conclusão · Ficheiros e domínio em seu nome",
-    "en": "Written reply within 24 hours · Pay after completion · Files and domain in your name",
+    "pt": "Resposta por escrito em 24 horas · Pagamento após a aceitação do site pelo cliente · Ficheiros e domínio em seu nome",
+    "en": "Written reply within 24 hours · Payment after you approve the site · Files and domain in your name",
 }
 STRIP = {
-    "pt": [("Primeiro vê, depois paga", "Orçamento por escrito antes de começar. O pagamento só é feito quando o site estiver concluído."),
+    "pt": [("Primeiro vê, depois paga", "Orçamento por escrito antes de começar. Pagamento após a aceitação do site pelo cliente."),
            ("Preço final, sem mensalidade obrigatória", "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA. O plano Care é opcional e os ficheiros ficam seus."),
            ("Feito a partir de Lisboa, em PT e EN", "Para pequenos negócios de Lisboa, com preços públicos aqui no site.")],
-    "en": [("See it first, then pay", "A written quote before we start. You pay only once the site is finished."),
+    "en": [("See it first, then pay", "A written quote before we start. Payment after you approve the site. Access and files are handed over once payment is received."),
            ("Final price, no mandatory monthly fee", "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Care is optional and the files are yours."),
            ("Built from Lisbon, in PT and EN", "For small businesses in Lisbon, with public prices right here on the site.")],
 }
@@ -49,10 +49,10 @@ V = {
   "form_pkg_default": None,
   "pt": {
     "title": "Sites para restaurantes e cafés em Lisboa — Desire Agency",
-    "description": "Site para o seu restaurante ou café em Lisboa: ementa em texto, horário e reservas no telemóvel. Orçamento por escrito, pagamento só após conclusão. Desde 390 €.",
+    "description": "Site para o seu restaurante ou café em Lisboa: ementa em texto, horário e reservas no telemóvel. Orçamento por escrito, pagamento após a aceitação do site pelo cliente. Desde 390 €.",
     "eyebrow": "Restaurantes & cafés · Lisboa",
     "h1": "Um site para o seu restaurante ou café em Lisboa, pronto para o telemóvel",
-    "sub": "Ementa em texto, horário certo, pedido de reserva e mapa num só sítio – em português e, se quiser, em inglês. Recebe primeiro um orçamento por escrito e só paga quando o site estiver concluído, sem sinal.",
+    "sub": "Ementa em texto, horário certo, pedido de reserva e mapa num só sítio – em português e, se quiser, em inglês. Recebe primeiro um orçamento por escrito. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal.",
     "cta": "Pedir orçamento por escrito", "cta2": "Ver a demo de restaurante →", "cta2_href": "/demos/tasca/",
     "pain_h": "O que os clientes procuram no site de um restaurante – e como resolvemos",
     "pains": [
@@ -74,7 +74,7 @@ V = {
     "pkg_reco": "A nossa recomendação: para um restaurante ou café com muitos visitantes estrangeiros, o Maison (até 8 páginas, dois idiomas). Se o seu público é sobretudo local, uma página Vitrine bem feita com ementa, horário e contacto costuma chegar; o Atelier serve se quiser páginas separadas, por exemplo para a ementa e para eventos.",
     "faq_h": "Perguntas de quem tem um restaurante ou café",
     "faq": [
-      ("Tenho de pagar alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito e só paga depois de o site estar concluído, sem sinal."),
+      ("Tenho de pagar alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal."),
       ("E se eu não tiver textos ou fotografias prontos?", "Trabalhamos com o que já tem: a ementa atual, fotografias do telemóvel da sala e dos pratos. Dizemos-lhe por escrito o que falta. Sessões fotográficas não estão incluídas; o prazo começa quando tivermos o material."),
       ("A ementa em PDF que já tenho pode ficar no site?", "Pode ficar como ligação adicional, mas recomendamos a ementa também em texto: lê-se melhor no telemóvel e é mais fácil de atualizar."),
       ("Posso ligar o site ao meu perfil no Google ou às redes sociais?", "Sim. Ligamos o site aos seus perfis e, no lançamento, verificamos que nome, morada, horário e telefone coincidem com o perfil Google."),
@@ -87,10 +87,10 @@ V = {
   },
   "en": {
     "title": "Websites for restaurants and cafés in Lisbon — Desire Agency",
-    "description": "A website for your restaurant or café in Lisbon: menu as text, opening hours and table requests on mobile. Written quote first, pay after completion. From €390.",
+    "description": "A website for your restaurant or café in Lisbon: menu as text, opening hours and table requests on mobile. Written quote first, payment after you approve the site. From €390.",
     "eyebrow": "Restaurants & cafés · Lisbon",
     "h1": "A website for your restaurant or café in Lisbon, made for the phone",
-    "sub": "Menu as text, correct opening hours, table requests and a map in one place – in Portuguese and, if you like, in English. You get a written quote first and pay only once the site is finished, with no deposit.",
+    "sub": "Menu as text, correct opening hours, table requests and a map in one place – in Portuguese and, if you like, in English. You get a written quote first. Payment after you approve the site. Access and files are handed over once payment is received. No deposit.",
     "cta": "Get a written quote", "cta2": "See the restaurant demo →", "cta2_href": "/demos/tasca/en/",
     "pain_h": "What guests look for on a restaurant website – and how we solve it",
     "pains": [
@@ -112,7 +112,7 @@ V = {
     "pkg_reco": "Our recommendation: for a restaurant or café with many international guests, Maison (up to 8 pages, two languages). If your guests are mostly local, a well-made one-page Vitrine site with menu, opening hours and contact is usually enough; Atelier fits if you want separate pages, for example for the menu and for events.",
     "faq_h": "Questions from restaurant and café owners",
     "faq": [
-      ("Do I have to pay anything upfront?", "No. You get a written quote first and pay only after the site is finished, with no deposit."),
+      ("Do I have to pay anything upfront?", "No. You get a written quote first. Payment after you approve the site. Access and files are handed over once payment is received. No deposit."),
       ("What if I don't have texts or photos ready?", "We work with what you already have: your current menu and phone photos of the room and the dishes. We tell you in writing what is missing. Photo shoots are not included; delivery time starts once we have the material."),
       ("Can the menu PDF I already have stay on the site?", "It can stay as an extra link, but we recommend the menu as text as well: it is easier to read on a phone and easier to update."),
       ("Can you link the site to my Google profile or social media?", "Yes. We link the site to your profiles and, at launch, check that name, address, opening hours and phone number match your Google profile."),
@@ -134,10 +134,10 @@ V = {
   "reco_pkg": "Vitrine",
   "pt": {
     "title": "Sites para barbearias e salões em Lisboa — Desire Agency",
-    "description": "Site para barbearia ou salão em Lisboa: serviços, preços e marcação por WhatsApp no telemóvel. Orçamento por escrito, pagamento só após conclusão. Desde 390 €.",
+    "description": "Site para barbearia ou salão em Lisboa: serviços, preços e marcação por WhatsApp no telemóvel. Orçamento por escrito, pagamento após a aceitação do site pelo cliente. Desde 390 €.",
     "eyebrow": "Barbearias & salões · Lisboa",
     "h1": "Um site para a sua barbearia ou salão em Lisboa, com serviços, preços e marcação à vista",
-    "sub": "Serviços e preços em texto, horário completo e um botão de marcação por WhatsApp logo no topo, no telemóvel. Recebe primeiro um orçamento por escrito e só paga quando o site estiver concluído, sem sinal.",
+    "sub": "Serviços e preços em texto, horário completo e um botão de marcação por WhatsApp logo no topo, no telemóvel. Recebe primeiro um orçamento por escrito. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal.",
     "cta": "Pedir orçamento por escrito", "cta2": "Ver a demo de barbearia →", "cta2_href": "/demos/barbearia/",
     "pain_h": "O que os clientes procuram no site de uma barbearia ou salão – e como resolvemos",
     "pains": [
@@ -157,7 +157,7 @@ V = {
     "pkg_reco": "A nossa recomendação: para a maioria das barbearias e salões, o Vitrine – uma página com serviços e preços, galeria, horário, mapa e marcação por WhatsApp. Se quiser páginas separadas, por exemplo para a equipa, os serviços ou uma segunda morada, o Atelier (até 5 páginas). Se atende muitos clientes estrangeiros, o Maison em dois idiomas.",
     "faq_h": "Perguntas de quem tem uma barbearia ou salão",
     "faq": [
-      ("Tenho de pagar alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito e só paga depois de o site estar concluído, sem sinal."),
+      ("Tenho de pagar alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal."),
       ("Já uso uma ferramenta de marcações como Fresha ou Booksy. Posso mantê-la?", "Sim. O botão de marcação do site pode levar diretamente à sua página nessas ferramentas. Assim mantém o sistema que já usa, sem precisar de um sistema próprio."),
       ("E se eu não tiver textos ou fotografias prontos?", "Trabalhamos com a sua lista de serviços atual e com fotografias do telemóvel do espaço e dos trabalhos. Dizemos-lhe por escrito o que falta. Sessões fotográficas não estão incluídas; o prazo começa quando tivermos o material."),
       ("O site fica meu?", "Sim. Os ficheiros são seus e o domínio fica registado em seu nome. Não há mensalidade obrigatória; o Care (29 €/mês) é opcional e cancela-se com 30 dias de aviso."),
@@ -169,10 +169,10 @@ V = {
   },
   "en": {
     "title": "Websites for barbershops and salons in Lisbon — Desire Agency",
-    "description": "A website for your barbershop or salon in Lisbon: services, prices and WhatsApp booking on mobile. Written quote first, pay after completion. From €390.",
+    "description": "A website for your barbershop or salon in Lisbon: services, prices and WhatsApp booking on mobile. Written quote first, payment after you approve the site. From €390.",
     "eyebrow": "Barbershops & salons · Lisbon",
     "h1": "A website for your barbershop or salon in Lisbon, with services, prices and booking in view",
-    "sub": "Services and prices as text, full opening hours and a WhatsApp booking button right at the top, on the phone. You get a written quote first and pay only once the site is finished, with no deposit.",
+    "sub": "Services and prices as text, full opening hours and a WhatsApp booking button right at the top, on the phone. You get a written quote first. Payment after you approve the site. Access and files are handed over once payment is received. No deposit.",
     "cta": "Get a written quote", "cta2": "See the barbershop demo →", "cta2_href": "/demos/barbearia/en/",
     "pain_h": "What clients look for on a barbershop or salon website – and how we solve it",
     "pains": [
@@ -192,7 +192,7 @@ V = {
     "pkg_reco": "Our recommendation: for most barbershops and salons, Vitrine – one page with services and prices, gallery, opening hours, map and WhatsApp booking. If you want separate pages, for example for the team, the services or a second location, Atelier (up to 5 pages). If you serve many international clients, Maison in two languages.",
     "faq_h": "Questions from barbershop and salon owners",
     "faq": [
-      ("Do I have to pay anything upfront?", "No. You get a written quote first and pay only after the site is finished, with no deposit."),
+      ("Do I have to pay anything upfront?", "No. You get a written quote first. Payment after you approve the site. Access and files are handed over once payment is received. No deposit."),
       ("I already use a booking tool like Fresha or Booksy. Can I keep it?", "Yes. The booking button on the site can link straight to your page on those tools. You keep the system you already use, without needing a system of your own."),
       ("What if I don't have texts or photos ready?", "We work with your current service list and phone photos of the space and your work. We tell you in writing what is missing. Photo shoots are not included; delivery time starts once we have the material."),
       ("Will I own the site?", "Yes. You own the files, and the domain is set up in your name. There is no mandatory monthly fee; Care (€29/month) is optional and can be cancelled with 30 days’ notice."),
@@ -389,8 +389,8 @@ def sitemap_entries():
 def llms_lines(site: str) -> str:
     out = []
     desc = {
-        "restaurantes": ("Restaurants & cafés in Lisbon", "Landing pages for restaurants and cafés in Lisbon: menu as text, correct opening hours, English menu, table requests and map. Written quote first, payment after completion (no deposit), packages Vitrine from €390, Atelier from €750, Maison from €1,190, final prices (Art. 53 CIVA), until 31 December 2026 the first clients get 25% off, FAQ and links to fictional demo sites."),
-        "barbearias": ("Barbershops & salons in Lisbon", "Landing pages for barbershops and salons in Lisbon: services and prices as text, WhatsApp booking button, opening hours, gallery. Written quote first, payment after completion (no deposit), packages Vitrine from €390, Atelier from €750, Maison from €1,190, final prices (Art. 53 CIVA), until 31 December 2026 the first clients get 25% off, FAQ and a fictional demo site."),
+        "restaurantes": ("Restaurants & cafés in Lisbon", "Landing pages for restaurants and cafés in Lisbon: menu as text, correct opening hours, English menu, table requests and map. Written quote first, payment after you approve the site (no deposit), packages Vitrine from €390, Atelier from €750, Maison from €1,190, final prices (Art. 53 CIVA), until 31 December 2026 the first clients get 25% off, FAQ and links to fictional demo sites."),
+        "barbearias": ("Barbershops & salons in Lisbon", "Landing pages for barbershops and salons in Lisbon: services and prices as text, WhatsApp booking button, opening hours, gallery. Written quote first, payment after you approve the site (no deposit), packages Vitrine from €390, Atelier from €750, Maison from €1,190, final prices (Art. 53 CIVA), until 31 December 2026 the first clients get 25% off, FAQ and a fictional demo site."),
     }
     for k in KEYS:
         t, d = desc[k]
