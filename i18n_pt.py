@@ -7,11 +7,11 @@ def make(N_TOOLS: int, GUIDE_EARLY_URL: str, JOURNAL_URL: str) -> dict:
 
     HOME = {
         "title": "Sites para pequenos negócios em Lisboa — Desire Agency",
-        "description": "Sites rápidos e pensados para o telemóvel, para pequenos negócios, feitos em Lisboa. Pacotes Vitrine, Atelier e Maison em português, inglês ou alemão. Orçamento gratuito em 24 horas, pagamento só após a conclusão, sem sinal.",
+        "description": "Sites rápidos e pensados para o telemóvel, para pequenos negócios, feitos em Lisboa. Pacotes Vitrine, Atelier e Maison em português, inglês ou alemão. Orçamento gratuito em 24 horas, pagamento após a aceitação do site pelo cliente, sem sinal.",
         "eyebrow": "De Lisboa · PT, EN, DE",
         "h1_a": "Sites rápidos e honestos para pequenos negócios",
         "h1_b": "em Lisboa.",
-        "lede": "Um site claro, que funciona no telemóvel, traz pedidos de contacto e fica a ser seu. Primeiro, um orçamento por escrito, gratuito. Só paga depois de o site estar concluído — sem sinal.",
+        "lede": "Um site claro, que funciona no telemóvel, traz pedidos de contacto e fica a ser seu. Primeiro, um orçamento por escrito, gratuito. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal.",
         "cta_news": "Receber o build log",
         "cta_web": "Pedir orçamento gratuito",
         "cta_secondary": "Ver pacotes e demos",
@@ -21,13 +21,13 @@ def make(N_TOOLS: int, GUIDE_EARLY_URL: str, JOURNAL_URL: str) -> dict:
         "link_tpl": "Templates n8n gratuitos",
         "link_journal": "Trading journal gratuito",
         "link_n8n": "Porque recomendamos o n8n",
-        "hero_note": "Orçamento gratuito em 24 horas · Pagamento só após a conclusão, sem sinal",
+        "hero_note": "Orçamento gratuito em 24 horas · Pagamento após a aceitação do site pelo cliente, sem sinal",
         "offer_title": "Num relance",
         "offer_meta": "Lisboa",
         "offer_benefits": [
             "Pronto em 5–7 dias úteis após o briefing completo",
             "PT · EN · DE",
-            "Pagamento só após a conclusão",
+            "Pagamento após a aceitação do site pelo cliente.",
             "Orçamento por escrito, gratuito, em 24 horas",
         ],
         "offer_cta": "Orçamento gratuito por escrito",
@@ -49,7 +49,7 @@ def make(N_TOOLS: int, GUIDE_EARLY_URL: str, JOURNAL_URL: str) -> dict:
         ],
         "rules_title": "Como trabalhamos consigo",
         "rules": [
-            "Primeiro um orçamento por escrito; pagamento só após a conclusão.",
+            "Primeiro um orçamento por escrito; pagamento após a aceitação do site pelo cliente.",
             "Sites em português, inglês ou alemão, a partir de Lisboa.",
             "As ligações de afiliados, se existirem, são identificadas como #ad / Anzeige.",
             "Este site não usa cookies nem rastreio.",
@@ -128,7 +128,7 @@ def make(N_TOOLS: int, GUIDE_EARLY_URL: str, JOURNAL_URL: str) -> dict:
     FAQ = {
         "kicker": "FAQ", "title": "Perguntas frequentes",
         "items": [
-            ("Como funciona o pagamento?", "Recebe primeiro um orçamento por escrito, por e-mail. Só paga após a conclusão, sem sinal."),
+            ("Como funciona o pagamento?", "Recebe primeiro um orçamento por escrito, por e-mail. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal."),
             ("Em que idiomas trabalham?", "Em português, inglês e alemão. O estúdio fica em Lisboa."),
             ("Posso ver exemplos?", "Sim. Os sites de demonstração são negócios fictícios e estão claramente identificados como demos. Este site é, ele próprio, um exemplo real da mesma abordagem."),
             ("Os templates n8n são mesmo gratuitos?", "Sim. Descarrega o workflow.json, importa-o para o seu próprio n8n e introduz as suas credenciais. Os ficheiros só contêm marcadores."),
@@ -137,12 +137,12 @@ def make(N_TOOLS: int, GUIDE_EARLY_URL: str, JOURNAL_URL: str) -> dict:
     }
 
     PROCESS = {"kicker": "Como trabalhamos", "title": "Do briefing ao lançamento",
-               "text": "Passos claros, primeiro um orçamento por escrito e pagamento só após a conclusão.",
+               "text": "Passos claros, primeiro um orçamento por escrito e pagamento após a aceitação do site pelo cliente.",
                "steps": [
                    ("01", "Briefing", "Envia-nos textos, fotografias e o seu logótipo. Respondemos com um orçamento por escrito, por e-mail."),
                    ("02", "Criação", "Desenhamos um site rápido, pensado para o telemóvel, em português, inglês ou alemão."),
                    ("03", "Revisão", "Passa pelas rondas de revisão incluídas no pacote."),
-                   ("04", "Lançamento", "O site entra no ar. Só paga após a conclusão, sem sinal."),
+                   ("04", "Lançamento", "O site entra no ar. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal."),
                ]}
 
     STACK = {"kicker": "Construído com", "title": "Uma stack pequena e sólida",
