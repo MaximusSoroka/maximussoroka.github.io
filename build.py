@@ -222,7 +222,7 @@ ICON = {
 
 FOOTER_TEXT = {
     "en": {
-        "about": "Desire Agency in Lisbon. Fast, mobile-first websites for small businesses, in Portuguese, English and German. Payment after completion.",
+        "about": "Desire Agency in Lisbon. Fast, mobile-first websites for small businesses, in Portuguese, English and German. Payment after you approve the site. Access and files are handed over once payment is received.",
         "site": "Site", "products": "Products", "follow": "Follow",
         "guide": "Agent Team Guide", "journal": "Free trading journal", "templates": "Free n8n templates",
         "newsletter": "Newsletter",
@@ -234,7 +234,7 @@ FOOTER_TEXT = {
         "newsletter": "Newsletter",
     },
     "pt": {
-        "about": "Desire Agency em Lisboa. Sites rápidos, pensados para o telemóvel, para pequenos negócios, em português, inglês e alemão. Pagamento só após conclusão.",
+        "about": "Desire Agency em Lisboa. Sites rápidos, pensados para o telemóvel, para pequenos negócios, em português, inglês e alemão. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento.",
         "site": "Site", "products": "Produtos", "follow": "Seguir",
         "guide": "Agent Team Guide (EN)", "journal": "Trading journal gratuito (EN)", "templates": "Templates n8n gratuitos (EN)",
         "newsletter": "Newsletter",
@@ -438,11 +438,11 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
 HOME = {
     "en": {
         "title": "Websites for small businesses in Lisbon — Desire Agency",
-        "description": "Fast, mobile-first websites for small businesses, built in Lisbon. Packages Vitrine, Atelier and Maison in Portuguese, English or German. Written quote first, payment after completion, no deposit.",
+        "description": "Fast, mobile-first websites for small businesses, built in Lisbon. Packages Vitrine, Atelier and Maison in Portuguese, English or German. Written quote first, payment after you approve the site, no deposit.",
         "eyebrow": "From Lisbon · PT, EN, DE",
         "h1_a": "Fast, honest websites for small businesses",
         "h1_b": "in Lisbon.",
-        "lede": "A clean site that works on the phone, brings enquiries and belongs to you. Written quote first. You only pay after the site is finished — no deposit.",
+        "lede": "A clean site that works on the phone, brings enquiries and belongs to you. Written quote first. Payment after you approve the site. Access and files are handed over once payment is received. No deposit.",
         "cta_news": "Get the build log",
         "cta_web": "Get a written quote",
         "cta_secondary": "See packages and demos",
@@ -452,13 +452,13 @@ HOME = {
         "link_tpl": "Free n8n templates",
         "link_journal": "Free trading journal",
         "link_n8n": "Why we recommend n8n",
-        "hero_note": "Free written quote in 24 hours · Pay after completion, no deposit",
+        "hero_note": "Free written quote in 24 hours · Payment after you approve the site, no deposit",
         "offer_title": "At a glance",
         "offer_meta": "Lisbon",
         "offer_benefits": [
             "Ready in 5–7 working days after a complete briefing",
             "PT · EN · DE",
-            "Payment only after completion",
+            "Payment after you approve the site.",
             "Free written quote within 24 hours",
         ],
         "offer_cta": "Free written quote",
@@ -480,7 +480,7 @@ HOME = {
         ],
         "rules_title": "How we work with you",
         "rules": [
-            "Written quote first, payment only after completion.",
+            "Written quote first, payment after you approve the site.",
             "Sites in Portuguese, English or German, from Lisbon.",
             "Affiliate links, if any, are labelled #ad / Anzeige.",
             "This site sets no cookies and runs no tracking.",
@@ -687,7 +687,7 @@ FAQ = {
     "en": {
         "kicker": "FAQ", "title": "Questions",
         "items": [
-            ("How does payment work?", "You get a written quote by email first. You pay only after completion, with no deposit."),
+            ("How does payment work?", "You get a written quote by email first. Payment after you approve the site. Access and files are handed over once payment is received. No deposit."),
             ("Which languages do you work in?", "Portuguese, English and German. The studio is based in Lisbon."),
             ("Can I see examples?", "Yes. The demo sites are fictional example businesses and are clearly labelled as demos. This website itself is a live example of the same approach."),
             ("Are the n8n templates really free?", "Yes. You download the workflow.json, import it into your own n8n and add your own credentials. The files only contain placeholders."),
@@ -761,12 +761,12 @@ def faq_section(lang: str) -> str:
 
 PROCESS = {
     "en": {"kicker": "How we work", "title": "From brief to launch",
-           "text": "Clear steps, a written quote first, and payment only after completion.",
+           "text": "Clear steps, a written quote first, and payment after you approve the site.",
            "steps": [
                ("01", "Brief", "You send texts, photos and your logo. We reply with a written quote by email."),
                ("02", "Build", "We design a fast, mobile-first site in Portuguese, English or German."),
                ("03", "Review", "You go through the revision rounds included in the package."),
-               ("04", "Launch", "The site goes live. You pay only after completion, with no deposit."),
+               ("04", "Launch", "The site goes live. Payment after you approve the site. Access and files are handed over once payment is received. No deposit."),
            ]},
     "de": {"kicker": "So arbeiten wir", "title": "Vom Briefing zur fertigen Seite",
            "text": "Klare Schritte, zuerst ein schriftliches Angebot, Zahlung erst nach Fertigstellung.",
@@ -888,13 +888,13 @@ CONTACT_EMAIL = "desire.studio.agency@gmail.com"
 WEBSITES = {
     "en": {
         "title": "Web design in Lisbon — Desire Agency",
-        "description": "Web design in Lisbon: fast, mobile-first websites for small businesses. Written quote in 24 hours, pay after completion. No builder subscription.",
+        "description": "Web design in Lisbon: fast, mobile-first websites for small businesses. Written quote in 24 hours, payment after you approve the site. No builder subscription.",
         "kicker": "Websites", "h1": "Web design in Lisbon for small businesses",
         "lede": "Web design and websites for small businesses in Lisbon: a clean site that works on the phone, brings enquiries and belongs to you. No builder subscription and no tracking unless you want it. Built by the same team that runs this site.",
-        "status": "Send the form or an email and you get a written quote by email first. Payment after completion – no deposit.",
+        "status": "Send the form or an email and you get a written quote by email first. Payment after you approve the site – no deposit.",
         "cta_quote": "Get a written quote",
         "cta_demos": "See demos →",
-        "trust": "Free written quote in 24 hours · Pay after completion, no deposit · Example demos, clearly labelled as fictional · Files and domain in your name",
+        "trust": "Free written quote in 24 hours · Payment after you approve the site, no deposit · Example demos, clearly labelled as fictional · Files and domain in your name",
         "vat": "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal).",
         "from": "from", "per_month": "/ month",
         "delivery": "Delivery", "revisions": "Revisions",
@@ -912,7 +912,7 @@ WEBSITES = {
         "example": "See our demo sites",
         "contact": "Questions first? Write to us",
         "offer_title": "Introductory offer, until 31 December 2026",
-        "offer_body": "A one-page Vitrine site is ready in 5–7 working days after a complete briefing. You pay only after the site is finished, with no deposit. Until 31 December 2026, the first clients get 25% off our public website packages.",
+        "offer_body": "A one-page Vitrine site is ready in 5–7 working days after a complete briefing. Payment after you approve the site. Access and files are handed over once payment is received. No deposit. Until 31 December 2026, the first clients get 25% off our public website packages.",
         "offer_cta": "Get a written quote",
     },
     "de": {
@@ -946,13 +946,13 @@ WEBSITES = {
     },
     "pt": {
         "title": "Criação de sites em Lisboa — Desire Agency",
-        "description": "Criação de sites e web design em Lisboa: sites rápidos, pensados para o telemóvel, para pequenos negócios. Orçamento por escrito em 24 h, pagamento só após conclusão.",
+        "description": "Criação de sites e web design em Lisboa: sites rápidos, pensados para o telemóvel, para pequenos negócios. Orçamento por escrito em 24 h, pagamento após a aceitação do site pelo cliente.",
         "kicker": "Sites", "h1": "Criação de sites em Lisboa para pequenos negócios",
         "lede": "Criação de sites e web design em Lisboa para pequenos negócios: um site claro no telemóvel, que traz contactos e fica a ser vosso. Sem mensalidade de construtor de sites e sem rastreio, a não ser que o queira. Feito pela mesma equipa que gere este site, a partir de Lisboa.",
-        "status": "Basta o formulário ou um e-mail: recebe primeiro um orçamento por escrito, por e-mail. Pagamento só após conclusão – sem sinal.",
+        "status": "Basta o formulário ou um e-mail: recebe primeiro um orçamento por escrito, por e-mail. Pagamento após a aceitação do site pelo cliente – sem sinal.",
         "cta_quote": "Pedir orçamento",
         "cta_demos": "Ver demos →",
-        "trust": "Orçamento gratuito por escrito em 24 horas · Pagamento só após conclusão, sem sinal · Demos de exemplo, claramente assinaladas como fictícias · Ficheiros e domínio em seu nome",
+        "trust": "Orçamento gratuito por escrito em 24 horas · Pagamento após a aceitação do site pelo cliente, sem sinal · Demos de exemplo, claramente assinaladas como fictícias · Ficheiros e domínio em seu nome",
         "vat": "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA.",
         "from": "a partir de", "per_month": "/ mês",
         "delivery": "Prazo", "revisions": "Revisões",
@@ -970,7 +970,7 @@ WEBSITES = {
         "example": "Veja as nossas demos",
         "contact": "Tem dúvidas? Escreva-nos",
         "offer_title": "Oferta de arranque, até 31 de dezembro de 2026",
-        "offer_body": "Um site Vitrine de uma página fica pronto em 5–7 dias úteis após um briefing completo. Só paga quando o site estiver concluído, sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
+        "offer_body": "Um site Vitrine de uma página fica pronto em 5–7 dias úteis após um briefing completo. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
         "offer_cta": "Pedir um orçamento por escrito",
     },
 }
@@ -1009,7 +1009,7 @@ WEB_EXTRA = {
         "subject": "New enquiry (EN) – Websites",
         "faq_h": "Questions owners ask first",
         "faq_items": [
-            ("Do I pay anything upfront?", "No. You get a written quote first and pay only after the site is finished."),
+            ("Do I pay anything upfront?", "No. You get a written quote first. Payment after you approve the site. Access and files are handed over once payment is received."),
             ("What do you need from me?", "Your texts, photos, logo and any access we need. Delivery time starts once we have them."),
             ("Do I own the site?", "Yes. You own the files, and the domain is set up in your name."),
             ("What if I want changes?", "Every package includes revision rounds: 2 for Vitrine and Atelier, 3 for Maison."),
@@ -1019,7 +1019,7 @@ WEB_EXTRA = {
         "next_steps": [
             ("01", "Enquiry", "You send the form."),
             ("02", "Written quote", "We reply by email with questions or a written quote."),
-            ("03", "Completion", "You approve, send your material, and pay only when the site is finished."),
+            ("03", "Completion", "You send your material and approve the site. Payment after you approve the site. Access and files are handed over once payment is received."),
         ],
     },
     "de": {
@@ -1059,7 +1059,7 @@ WEB_EXTRA = {
         "subject": "Novo pedido (PT) – Sites",
         "faq_h": "Perguntas que os donos fazem primeiro",
         "faq_items": [
-            ("Pago alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito e só paga depois do site estar pronto."),
+            ("Pago alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento."),
             ("O que precisam de mim?", "Os seus textos, fotografias, logótipo e os acessos necessários. O prazo começa quando os tivermos."),
             ("O site fica meu?", "Sim. Os ficheiros são seus e o domínio fica registado em seu nome."),
             ("E se quiser alterações?", "Cada pacote inclui rondas de revisão: 2 no Vitrine e no Atelier, 3 no Maison."),
@@ -1069,7 +1069,7 @@ WEB_EXTRA = {
         "next_steps": [
             ("01", "Pedido", "Envia o formulário."),
             ("02", "Orçamento por escrito", "Respondemos por e-mail com perguntas ou um orçamento por escrito."),
-            ("03", "Conclusão", "Aprova, envia o material e só paga quando o site estiver pronto."),
+            ("03", "Conclusão", "Envia o material e aprova o site. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento."),
         ],
     },
 }
@@ -1526,7 +1526,7 @@ CONTACT_BOX = {
     "en": {"h": "How we work with you", "items": [
         ("In writing only", "Everything by email: questions, quote and review rounds. No sales calls."),
         ("Free written quote", "We reply within 24 hours with questions or a quote."),
-        ("€0 deposit", "You pay only after the site is finished."),
+        ("€0 deposit", "Payment after you approve the site. Access and files are handed over once payment is received."),
         ("Final prices", "No VAT charged – exempt under Art. 53 CIVA (Portugal)."),
         ("Introductory offer", "Until 31 December 2026, the first clients get 25% off our public website packages. No conditions attached."),
     ], "mail": "Prefer email? Write to"},
@@ -1540,7 +1540,7 @@ CONTACT_BOX = {
     "pt": {"h": "Como trabalhamos consigo", "items": [
         ("Só por escrito", "Tudo por e-mail: perguntas, orçamento e rondas de revisão. Sem telefonemas."),
         ("Orçamento gratuito por escrito", "Respondemos em 24 horas com perguntas ou um orçamento."),
-        ("0 € de sinal", "Só paga depois de o site estar concluído."),
+        ("0 € de sinal", "Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento."),
         ("Preços finais", "IVA isento ao abrigo do artigo 53.º do CIVA."),
         ("Oferta de arranque", "Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites. Sem condições."),
     ], "mail": "Prefere e-mail? Escreva para"},
@@ -1654,9 +1654,9 @@ HOME2 = {
     "en": {
         "eyebrow": "Desire Agency · Lisbon · PT, EN, DE",
         "h1_a": "Fast, clean websites for small businesses", "h1_b": "in Lisbon.",
-        "lede": "We build mobile-first websites for cafés, restaurants, barbershops and other local businesses in Lisbon, in Portuguese, English or German. Public prices, a written quote first, and you pay only after the site is finished.",
+        "lede": "We build mobile-first websites for cafés, restaurants, barbershops and other local businesses in Lisbon, in Portuguese, English or German. Public prices, a written quote first, and you pay after you approve the site.",
         "cta": "Get a written quote", "cta2": "See demos →",
-        "note": "Free written quote in 24 hours · Pay after completion, no deposit · Demos clearly labelled as fictional",
+        "note": "Free written quote in 24 hours · Payment after you approve the site, no deposit · Demos clearly labelled as fictional",
         "price_kicker": "Prices", "price_h": "Transparent prices, final amounts",
         "price_p": "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing (texts, photos, logo, access).",
         "details": "Package details", "all_pkgs": "Compare all packages",
@@ -1664,7 +1664,7 @@ HOME2 = {
         "faq": [
             ("How much does a website cost?", "Vitrine (one page) from €390, Atelier (3–5 pages) from €750, Maison (up to 8 pages, two languages) from €1,190. Care is optional at €29/month. These are final prices: no VAT is charged, exempt under Art. 53 CIVA. Until 31 December 2026, the first clients get 25% off our public website packages."),
             ("How long does it take?", "Vitrine 5–7 working days, Atelier 10–14, Maison 14–21. Delivery counts from the complete briefing (texts, photos, logo, access), not from the first message."),
-            ("Do I pay anything upfront?", "No. You get a written quote first and pay only after the site is finished. No deposit."),
+            ("Do I pay anything upfront?", "No. You get a written quote first. Payment after you approve the site. Access and files are handed over once payment is received. No deposit."),
             ("How many changes can I ask for?", "Every package includes revision rounds: 2 for Vitrine and Atelier, 3 for Maison."),
             ("Where is the site hosted, and who owns it?", "On GitHub Pages with HTTPS, included in the first year. You own the files, and the domain is set up in your name (registry fee paid by you or passed on at cost). After that, Care at €29/month is optional and can be cancelled with 30 days’ notice."),
             ("Do we need a call or a meeting?", "No. Everything happens in writing, by email: your enquiry, our questions, the quote and the review rounds. No sales calls."),
@@ -1700,9 +1700,9 @@ HOME2 = {
     "pt": {
         "eyebrow": "Desire Agency · Lisboa · PT, EN, DE",
         "h1_a": "Sites rápidos e claros para pequenos negócios", "h1_b": "em Lisboa.",
-        "lede": "Fazemos sites pensados para o telemóvel para cafés, restaurantes, barbearias e outros negócios locais em Lisboa, em português, inglês ou alemão. Preços públicos, orçamento por escrito primeiro, e só paga depois de o site estar concluído.",
+        "lede": "Fazemos sites pensados para o telemóvel para cafés, restaurantes, barbearias e outros negócios locais em Lisboa, em português, inglês ou alemão. Preços públicos, orçamento por escrito primeiro, e só paga depois de aceitar o site.",
         "cta": "Pedir orçamento", "cta2": "Ver demos →",
-        "note": "Orçamento gratuito por escrito em 24 horas · Pagamento só após conclusão, sem sinal · Demos claramente assinaladas como fictícias",
+        "note": "Orçamento gratuito por escrito em 24 horas · Pagamento após a aceitação do site pelo cliente, sem sinal · Demos claramente assinaladas como fictícias",
         "price_kicker": "Preços", "price_h": "Preços transparentes, valores finais",
         "price_p": "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA. Os prazos contam a partir do briefing completo (textos, fotografias, logótipo, acessos).",
         "details": "Detalhes do pacote", "all_pkgs": "Comparar todos os pacotes",
@@ -1710,7 +1710,7 @@ HOME2 = {
         "faq": [
             ("Quanto custa um site?", "Vitrine (uma página) desde 390 €, Atelier (3–5 páginas) desde 750 €, Maison (até 8 páginas, dois idiomas) desde 1190 €. O plano Care é opcional, por 29 €/mês. São preços finais: IVA isento ao abrigo do artigo 53.º do CIVA. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites."),
             ("Quanto tempo demora?", "Vitrine 5–7 dias úteis, Atelier 10–14, Maison 14–21. O prazo conta a partir do briefing completo (textos, fotografias, logótipo, acessos), não da primeira mensagem."),
-            ("Pago alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito e só paga depois de o site estar concluído. Sem sinal."),
+            ("Pago alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal."),
             ("Quantas alterações posso pedir?", "Cada pacote inclui rondas de revisão: 2 no Vitrine e no Atelier, 3 no Maison."),
             ("Onde fica alojado o site e de quem é?", "No GitHub Pages com HTTPS, incluído no primeiro ano. Os ficheiros são seus e o domínio fica registado em seu nome (a taxa de registo é paga por si ou cobrada ao preço de custo). Depois, o plano Care (29 €/mês) é opcional e cancela-se com 30 dias de aviso."),
             ("É preciso uma chamada ou reunião?", "Não. Tudo é feito por escrito, por e-mail: o seu pedido, as nossas perguntas, o orçamento e as rondas de revisão. Sem telefonemas."),
@@ -2691,8 +2691,8 @@ This is a static site with no cookies, tracking or analytics.
 
 ## Pages (EN / DE / PT)
 
-- Home: [EN]({U("en", "home")}) · [DE]({U("de", "home")}) · [PT]({U("pt", "home")}). Desire Agency: fast, mobile-first websites for small businesses in Lisbon, in Portuguese, English or German. Prices Vitrine from €390 (5–7 working days), Atelier from €750 (10–14 working days), Maison from €1,190 (14–21 working days), Care €29/month; final prices, no VAT charged (Art. 53 CIVA, Portugal); free written quote within 24 hours; payment only after completion, no deposit; until 31 December 2026 the first clients get 25% off the public website packages. Six demo sites for fictional businesses, clearly labelled, a 4-step process, FAQ and links to the guides and checklists.
-- Websites: [EN]({U("en", "websites")}) · [DE]({U("de", "websites")}) · [PT]({U("pt", "websites")}). Website service for small businesses in Lisbon: Vitrine (one page) from €390, Atelier (3–5 pages, a good fit if you need more than one page) from €750, Maison (up to 8 pages, two languages) from €1,190, Care €29/month. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing. Enquiries by contact form (delivered via FormSubmit) or email; no online payment. Payment after completion, no deposit. Every website package includes a Google profile check at launch so name, address, hours and phone match the site, and the Website, Call and Directions buttons work. The page answers common questions on payment, ownership, revisions and optional Care, and sets out the steps after an enquiry.
+- Home: [EN]({U("en", "home")}) · [DE]({U("de", "home")}) · [PT]({U("pt", "home")}). Desire Agency: fast, mobile-first websites for small businesses in Lisbon, in Portuguese, English or German. Prices Vitrine from €390 (5–7 working days), Atelier from €750 (10–14 working days), Maison from €1,190 (14–21 working days), Care €29/month; final prices, no VAT charged (Art. 53 CIVA, Portugal); free written quote within 24 hours; payment after you approve the site, no deposit; until 31 December 2026 the first clients get 25% off the public website packages. Six demo sites for fictional businesses, clearly labelled, a 4-step process, FAQ and links to the guides and checklists.
+- Websites: [EN]({U("en", "websites")}) · [DE]({U("de", "websites")}) · [PT]({U("pt", "websites")}). Website service for small businesses in Lisbon: Vitrine (one page) from €390, Atelier (3–5 pages, a good fit if you need more than one page) from €750, Maison (up to 8 pages, two languages) from €1,190, Care €29/month. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing. Enquiries by contact form (delivered via FormSubmit) or email; no online payment. Payment after you approve the site. Access and files are handed over once payment is received. No deposit. Every website package includes a Google profile check at launch so name, address, hours and phone match the site, and the Website, Call and Directions buttons work. The page answers common questions on payment, ownership, revisions and optional Care, and sets out the steps after an enquiry.
 - n8n recommendation: [EN]({U("en", "n8n")}) · [DE]({U("de", "n8n")}) · [PT]({U("pt", "n8n")}). Sourced article on n8n, self-hosting, and a fair comparison with Make. Buttons go to the official n8n site.
 - Tool directory: [EN]({U("en", "directory")}) · [DE]({U("de", "directory")}) · [PT]({U("pt", "directory")}). {N_TOOLS} sourced entries (n8n listed first). Each entry has a short description, official and pricing URLs, and a price field. Where a figure was not reliably readable, it is marked unknown. schema.org JSON-LD (ItemList of SoftwareApplication) is embedded in each page, in that page's language.
 - Free n8n templates: [EN]({U("en", "templates")}) · [DE]({U("de", "templates")}) · [PT]({U("pt", "templates")}). Three free, importable n8n workflows (RSS digest email, form to Google Sheet, website uptime alert with a 60-second retry before the alert). Each section has setup steps and a download link to workflow.json. Credentials in the files are placeholders only. The workflow.json files are shared by all languages.
@@ -2701,7 +2701,7 @@ This is a static site with no cookies, tracking or analytics.
 {verticals.llms_lines(SITE_URL)}
 - [Desire Agency newsletter]({SUBSCRIBE_URL}): Sign-up page for the free “build log” newsletter.
 - Guide (PT): [Site para restaurante em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-restaurante-em-lisboa/). European Portuguese guide for restaurants, tascas and cafés in Lisbon on what a restaurant website needs: opening hours, address and phone at the top, menu in text instead of a photo or PDF, a clear way to reserve or ask, real lightweight photos, map and directions, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days after a complete briefing, plus a short checklist before launch.
-- Guide (EN): [Small business website in Lisbon: what it actually needs]({SITE_URL}/guides/small-business-website-lisbon/). English guide for small businesses in Lisbon on what a local website needs: it must work on a phone first, match the Google Business Profile (name, address, hours, phone), say clearly what you do and what it costs, use the right language(s), give one obvious next step, and stay simple and owned by you. Prices and delivery time: Vitrine one-page site from €390, ready in 5–7 working days after a complete briefing; Atelier from €750, 10–14 working days; final prices, payment after completion, no deposit; plus a pre-launch checklist and links to fictional demo sites.
+- Guide (EN): [Small business website in Lisbon: what it actually needs]({SITE_URL}/guides/small-business-website-lisbon/). English guide for small businesses in Lisbon on what a local website needs: it must work on a phone first, match the Google Business Profile (name, address, hours, phone), say clearly what you do and what it costs, use the right language(s), give one obvious next step, and stay simple and owned by you. Prices and delivery time: Vitrine one-page site from €390, ready in 5–7 working days after a complete briefing; Atelier from €750, 10–14 working days; final prices, payment after you approve the site, no deposit; plus a pre-launch checklist and links to fictional demo sites.
 - Guide (PT): [Site para barbearia em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-barbearia-em-lisboa/). European Portuguese guide for barbershops in Lisbon on what a barbershop website needs: services and prices in text, easy booking by WhatsApp or phone, correct opening hours, address and map, real lightweight photos, a fast mobile page, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days (Vitrine) after a complete briefing, plus a short checklist and a link to the fictional demo Barbearia Navalha d'Ouro.
 - Guide (PT): [Site para clínica dentária em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-clinica-dentaria-em-lisboa/). European Portuguese guide for dental clinics in Lisbon on what a clinic website needs: services and team in plain language, easy booking by phone, WhatsApp or a short request form, correct opening hours, address and access, insurance and price information, trust without exaggeration (advertising rules of the professional bodies), privacy for health-related contact forms, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days (Vitrine) after a complete briefing; fictional demo sites linked, no clinic demo yet.
 - Guide (PT): [Site para oficina automóvel em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-oficina-automovel-em-lisboa/). European Portuguese guide for auto repair shops in Lisbon on what a workshop website needs: services in customer language, quote request by phone, WhatsApp or short form, clear price and timing information, correct hours, address, map and parking, trust without exaggeration, a fast mobile page, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days (Vitrine) after a complete briefing; fictional demo sites linked, no workshop demo yet.
