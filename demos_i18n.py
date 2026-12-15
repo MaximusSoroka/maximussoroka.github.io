@@ -18,7 +18,7 @@ TXT = {
         "h1": "Demos: websites for small businesses",
         "lede": "Six examples, each with its own style, including a Christmas campaign. The businesses are fictional: names, addresses, contacts, prices, opening hours and reviews are invented. They show what your site can look like on your phone — the <strong>Vitrine</strong> package from €390, bilingual with <strong>Maison</strong> from €1,190.",
         "go": "Open demo", "cta": "Get a free written quote →",
-        "note": "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Payment only after completion. Photos CC0 (StockSnap.io) and fonts under the SIL OFL – <a href=\"../credits.txt\">credits</a>.",
+        "note": "Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Payment after you approve the site. Access and files are handed over once payment is received. Photos CC0 (StockSnap.io) and fonts under the SIL OFL – <a href=\"../credits.txt\">credits</a>.",
         "web": "../../websites/#contacto", "nav_label": "Language", "brand": "../../",
     },
     "de": {
