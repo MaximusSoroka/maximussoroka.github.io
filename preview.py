@@ -178,6 +178,7 @@ TEXTS = {
         "closed": "Fechado", "today": "Hoje", "open_now": "Aberto agora", "closed_now": "Fechado agora",
         "hours": "Horário", "hours_h": "Horário e morada", "address": "Morada", "phone": "Telefone", "email": "E-mail",
         "call": "Ligar", "map": "Como chegar", "map_open": "Abrir no Google Maps", "whatsapp": "WhatsApp",
+        "mail_cta": "Enviar e-mail",
         "nav_about": "Sobre", "nav_visit": "Horário", "nav_place": "Morada", "nav_contact": "Contacto",
         "hours_note": "Horário publicado pelo próprio negócio.",
         "photo": "Foto ilustrativa", "photo_credit": "Fotografia ilustrativa (não é do local): {author} / {site}, licença livre.",
@@ -244,8 +245,9 @@ def render(b: dict, site: str) -> str:
     t = TEXTS[lang]
     banner = t["banner"].format(name=name)
     maps = "https://www.google.com/maps/search/?api=1&query=" + _e((name + ", " + b["maps_q"]).replace(" ", "+"), quote=True)
-    phones = b["phones"]
-    wa = b.get("whatsapp")  # only a publicly listed mobile number
+    phones = b.get("phones") or []   # empty/absent = phone omitted (sources conflict or not verified)
+    has_phone = bool(phones)
+    wa = b.get("whatsapp") if has_phone else None  # only a publicly listed mobile number
     photo = b.get("photo")
     hours = b.get("hours")            # None/absent = hours omitted (sources conflict or not verified)
     has_hours = bool(hours)
@@ -256,8 +258,14 @@ def render(b: dict, site: str) -> str:
     if photo and photo.get("focus"):
         style_vars += f";--focus:{photo['focus']}"
 
-    primary = (f'<a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 18)} '
-               f'{_e(b.get("cta_label") or t["call"])}</a>')
+    if has_phone:
+        primary = (f'<a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 18)} '
+                   f'{_e(b.get("cta_label") or t["call"])}</a>')
+    elif b.get("email"):  # phone omitted -> e-mail is the main action
+        primary = (f'<a class="btn btn-p" href="mailto:{_e(b["email"])}">{ico("mail", 18)} '
+                   f'{_e(b.get("cta_label") or t["mail_cta"])}</a>')
+    else:
+        primary = (f'<a class="btn btn-p" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map"]}</a>')
     if wa:
         secondary = f'<a class="btn btn-g" href="{_wa(wa)}" rel="noopener">{ico("chat", 18)} {t["whatsapp"]}</a>'
         secondary_light = f'<a class="btn btn-o" href="{_wa(wa)}" rel="noopener">{ico("chat", 18)} {t["whatsapp"]}</a>'
@@ -280,7 +288,8 @@ def render(b: dict, site: str) -> str:
     if has_hours:
         facts.append(f'<div class="fact">{ico("clock")}<div><small>{t["hours"]}</small>{chip}</div></div>')
     facts.append(f'<div class="fact">{ico("pin")}<div><small>{t["address"]}</small><a href="{maps}" rel="noopener">{_e(b["address_short"])}</a></div></div>')
-    facts.append(f'<div class="fact">{ico("phone")}<div><small>{t["phone"]}</small><a href="tel:{_tel(phones[0])}">{_e(phones[0])}</a></div></div>')
+    if has_phone:
+        facts.append(f'<div class="fact">{ico("phone")}<div><small>{t["phone"]}</small><a href="tel:{_tel(phones[0])}">{_e(phones[0])}</a></div></div>')
     if not has_hours:  # hours omitted -> e-mail (or WhatsApp) takes the strip position; call = sticky bar/header
         if b.get("email"):
             facts.append(f'<div class="fact">{ico("mail")}<div><small>{t["email"]}</small><a href="mailto:{_e(b["email"])}">{email_txt}</a></div></div>')
@@ -319,6 +328,18 @@ def render(b: dict, site: str) -> str:
     sources = ", ".join(f'<a href="{_e(u, quote=True)}" rel="noopener">{_e(l)}</a>' for l, u in b["sources"])
     bar_second = (f'<a class="btn btn-o" href="{_wa(wa)}" rel="noopener">{ico("chat", 18)} {t["whatsapp"]}</a>' if wa
                   else f'<a class="btn btn-o" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map"]}</a>')
+    phone_row = f'<div><dt>{t["phone"]}</dt><dd>{phone_links}</dd></div>' if has_phone else ""
+    if has_phone:
+        header_btn = f'<a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 16)} {_e(phones[0])}</a>'
+        bar_main = f'<a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 18)} {t["call"]}</a>'
+    elif b.get("email"):
+        header_btn = f'<a class="btn btn-p" href="mailto:{_e(b["email"])}">{ico("mail", 16)} {t["mail_cta"]}</a>'
+        bar_main = f'<a class="btn btn-p" href="mailto:{_e(b["email"])}">{ico("mail", 18)} {t["mail_cta"]}</a>'
+    else:
+        header_btn = f'<a class="btn btn-p" href="{maps}" rel="noopener">{ico("pin", 16)} {t["map"]}</a>'
+        bar_main = f'<a class="btn btn-p" href="{maps}" rel="noopener">{ico("pin", 18)} {t["map"]}</a>'
+    if not has_phone and not b.get("email"):
+        bar_second = ""
     preconnect = ""
     if photo:
         host = "https://images.pexels.com" if "pexels.com" in photo["src"] else "https://images.unsplash.com"
@@ -341,7 +362,7 @@ def render(b: dict, site: str) -> str:
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio">{_e(name)}</a>
 <nav aria-label="{_e(name)}"><a href="#sobre">{t["nav_about"]}</a><a href="#{_e(b['menu_id'])}">{_e(b['menu_nav'])}</a>{nav_visit}<a href="#contacto">{t["nav_contact"]}</a></nav>
-<a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 16)} {_e(phones[0])}</a>
+{header_btn}
 </div></header>
 <main{main_cls}>
 <div class="{hero_cls}" id="inicio">{hero_img}
@@ -368,7 +389,7 @@ def render(b: dict, site: str) -> str:
 {visit_left}
 <div class="panel" id="contacto"><dl>
 <div><dt>{t["address"]}</dt><dd>{_e(b['address'])}</dd></div>
-<div><dt>{t["phone"]}</dt><dd>{phone_links}</dd></div>
+{phone_row}
 {email}
 </dl>
 {contact_btns}</div>
@@ -383,7 +404,7 @@ def render(b: dict, site: str) -> str:
 {photo_credit}
 <p>{t["unlisted"]}</p>
 </div></div></footer>
-<nav class="bar" aria-label="{t['nav_contact']}"><a class="btn btn-p" href="tel:{_tel(phones[0])}">{ico("phone", 18)} {t["call"]}</a>{bar_second}</nav>
+<nav class="bar" aria-label="{t['nav_contact']}">{bar_main}{bar_second}</nav>
 {hours_script}
 </body>
 </html>
@@ -1971,6 +1992,127 @@ LEADS = [
         "sources": [("ficha Páginas Amarelas", PAI + "326169-urban-spa-patricia")],
         "theme": {"hero": "#2a1c24", "hero-art": "linear-gradient(135deg,#34222d 0%,#1b1218 100%)", "kicker": "#f3c6d4",
                   "accent": "#e9a4b8", "accent-d": "#8e2f4d", "accent-ink": "#2a0d17"},
+    },
+
+    {
+        "slug": "electro-jau",
+        "name": "Electro Jau",
+        "industry": "Oficina automóvel multimarca",
+        "area": "Lisboa",
+        "lead": "Oficina multimarca na Rua Jau, em Lisboa, com serviços de eletricidade e eletrónica automóvel, diagnóstico, revisões e manutenção.",
+        "about_eyebrow": "A oficina",
+        "about_h": "A sua oficina multimarca",
+        "about": ["A Electro Jau é uma oficina automóvel multimarca na Rua Jau, em Lisboa. A competência técnica da oficina abrange todas as marcas de automóveis, com equipamentos de diagnóstico multimarca.",
+                  "Para marcar um serviço, contacte a oficina por e-mail."],
+        "menu_id": "servicos", "menu_nav": "Serviços", "menu_eyebrow": "Serviços", "menu_h": "O que fazemos",
+        "menu": [("spark", "Eletricidade e eletrónica", "Serviços de eletricidade e eletrónica automóvel, alarmes e afinação de faróis."),
+                 ("check", "Diagnósticos computorizados", "Diagnóstico multimarca com equipamentos de diagnóstico."),
+                 ("check", "Revisões e check-ups", "Revisões, mudança de óleo e mecânica de manutenção."),
+                 ("snow", "Ar condicionado", "Limpeza e carregamento de sistemas de ar condicionado."),
+                 ("check", "Travões", "Teste de travões e mudança de pastilhas."),
+                 ("wifi", "Navegação e multimédia", "Sistemas de navegação e multimédia para o seu automóvel."),
+                 ("check", "Pré-inspeção", "Serviço de pré-inspeção, com deslocação do automóvel ao centro de inspeções.")],
+        "address": "Rua Jau, n.º 7-B, 1300-311 Lisboa",
+        "address_short": "Rua Jau, n.º 7-B, Lisboa",
+        "maps_q": "Rua Jau 7-B, 1300-311 Lisboa",
+        "email": "geral@electrojau.pt",
+        "checked": "16 de dezembro de 2026",
+        "cta_label": "Enviar e-mail",
+        "contact_h": "Marque o seu serviço",
+        "contact_p": "Escreva à oficina por e-mail para marcar o seu serviço ou pedir mais informações.",
+        "cta_h": "Marque o seu serviço",
+        "cta_p": "Escreva à oficina por e-mail para marcar o seu serviço ou pedir mais informações.",
+        "sources": [("ficha Páginas Amarelas", PAI + "290834-electro-jau-lda"),
+                    ("site da oficina (arquivo web de 2024)", "https://web.archive.org/web/2024/http://electrojau.pt/"),
+                    ("Racius", "https://www.racius.com/electro-jau-lda/")],
+        "photo": {"src": "https://images.pexels.com/photos/8986041/pexels-photo-8986041.jpeg", "focus": "60% 50%",
+                  "alt": "Mecânico a trabalhar num motor numa oficina automóvel (fotografia ilustrativa)",
+                  "author": "Artem Podrez", "site": "Pexels",
+                  "page": "https://www.pexels.com/photo/a-mechanic-working-on-a-car-engine-8986041/"},
+        "theme": {"hero": "#10202e", "hero-art": "linear-gradient(135deg,#173047 0%,#0a151e 100%)", "kicker": "#ffd08a",
+                  "accent": "#f0a33c", "accent-d": "#8a4d05", "accent-ink": "#1f1000"},
+    },
+    {
+        "slug": "garagem-manauto",
+        "name": "Garagem Manauto",
+        "industry": "Oficina automóvel multimarca",
+        "area": "Penha de França, Lisboa",
+        "lead": "Oficina automóvel multimarca na Penha de França, em Lisboa, com mecânica, revisões, diagnóstico eletrónico, pneus e pré-inspeção.",
+        "about_eyebrow": "A oficina",
+        "about_h": "Manutenção automóvel com bem-estar",
+        "quote": "O automóvel como meio de mobilidade, de uma forma segura, confortável e com bem-estar.",
+        "about": ["A Manauto é uma oficina automóvel multimarca na Rua Conde de Monsaraz, na Penha de França, com serviços de mecânica, manutenção automóvel, diagnóstico eletrónico, serviços rápidos, pré-inspeção e pneus.",
+                  "A oficina trabalha de forma transparente e apresenta um orçamento antes de qualquer intervenção adicional."],
+        "menu_id": "servicos", "menu_nav": "Serviços", "menu_eyebrow": "Serviços", "menu_h": "O que fazemos",
+        "menu": [("check", "Mecânica", "Reparação de motores e mecânica de manutenção."),
+                 ("check", "Revisões", "Planos de revisão com mudança de óleo e filtro, reposição de níveis e verificação de travões, pneus e iluminação."),
+                 ("spark", "Diagnóstico eletrónico", "Teste de diagnóstico eletrónico da viatura."),
+                 ("check", "Serviços rápidos", "Intervenções rápidas de manutenção."),
+                 ("check", "Pré-inspeção e IPO", "Pré-inspeção com deslocação ao centro de inspeção, análise de gases, alinhamento de direção e focagem de faróis."),
+                 ("check", "Pneus", "Serviço de pneus; peça um orçamento se não encontrar o que procura.")],
+        "address": "Rua Conde de Monsaraz, n.º 14-A, Lisboa (Penha de França)",
+        "address_short": "Rua Conde de Monsaraz, 14-A, Lisboa",
+        "maps_q": "Rua Conde de Monsaraz 14-A, Lisboa",
+        "phones": ["21 814 54 62", "93 350 46 92"],
+        "checked": "16 de dezembro de 2026",
+        "cta_label": "Ligar para marcar",
+        "contact_h": "Marque a sua visita à oficina",
+        "contact_p": "Ligue para a oficina para marcar uma revisão, um serviço ou pedir um orçamento.",
+        "cta_h": "Marque a sua visita à oficina",
+        "cta_p": "Ligue para a oficina para marcar uma revisão, um serviço ou pedir um orçamento.",
+        "sources": [("site da oficina: sobre", "https://gmanauto.pt/manauto/"),
+                    ("site da oficina: contactos", "https://gmanauto.pt/contactos-localizacao-lisboa/"),
+                    ("site da oficina: revisões", "https://gmanauto.pt/revisoes/"),
+                    ("site da oficina: inspeção", "https://gmanauto.pt/inspecao/"),
+                    ("ficha Páginas Amarelas", PAI + "296398-garagem-manauto-lda"),
+                    ("ratings.pt", "https://ratings.pt/lisboa-penha-de-franca/veiculos-e-transporte/reparacao-automovel/garagem-manauto-lda/")],
+        "photo": {"src": "https://images.pexels.com/photos/8478246/pexels-photo-8478246.jpeg", "focus": "50% 50%",
+                  "alt": "Mãos de um mecânico a trabalhar no motor de um automóvel (fotografia ilustrativa)",
+                  "author": "Sergey Meshkov", "site": "Pexels",
+                  "page": "https://www.pexels.com/photo/close-up-of-a-mechanic-working-on-a-car-8478246/"},
+        "theme": {"hero": "#14241f", "hero-art": "linear-gradient(135deg,#1d3830 0%,#0b1512 100%)", "kicker": "#bfe3cf",
+                  "accent": "#7fc4a3", "accent-d": "#1f6a4a", "accent-ink": "#04150d"},
+    },
+    {
+        "slug": "darwins-cafe",
+        "name": "Darwin's Café",
+        "industry": "Restaurante e café",
+        "area": "Belém, Lisboa",
+        "lead": "O restaurante da Fundação Champalimaud, no Champalimaud Centre for the Unknown, em Belém.",
+        "about_eyebrow": "O espaço",
+        "about_h": "Almoço, lanche e jantar em Belém",
+        "about": ["O Darwin's Café é o restaurante da Fundação Champalimaud, projetado pelo departamento de arquitetura da Lanidor, no Champalimaud Centre for the Unknown, na Avenida de Brasília.",
+                  "A carta inclui peixe e carne, petiscos, sobremesas, vinhos e cocktails, além de propostas para o lanche e menus de grupo."],
+        "menu_id": "ementa", "menu_nav": "Ementa", "menu_eyebrow": "Ementa", "menu_h": "O que servimos",
+        "menu": [("fork", "Almoço e jantar", "Pratos de peixe, como lombo de salmão, bacalhau, polvo e atum, e de carne, como pato, porco e novilho."),
+                 ("cup", "Lanche", "Salgados, sandes, scones, pastelaria e gelados; ao domingo, lanche em buffet."),
+                 ("fork", "Petiscos", "Petiscos da carta de petiscos do restaurante."),
+                 ("cup", "Bar e cocktails", "Cocktails e carta de vinhos."),
+                 ("fork", "Sobremesas", "Sobremesas da carta de sobremesas."),
+                 ("fork", "Menus de grupo", "Menus pensados para grupos.")],
+        "features": [],
+        "address": "Champalimaud Centre for the Unknown, Av. de Brasília, Ala B, 1400-038 Lisboa",
+        "address_short": "Champalimaud Centre, Av. de Brasília, Lisboa",
+        "maps_q": "Champalimaud Centre for the Unknown, Av. Brasília, Lisboa",
+        "phones": ["21 048 02 22"],
+        "email": "reservas@darwincafe.com",
+        "checked": "16 de dezembro de 2026",
+        "cta_label": "Ligar para reservar",
+        "contact_h": "Reserve a sua mesa",
+        "contact_p": "Ligue ou escreva por e-mail para reservar ou pedir mais informações.",
+        "cta_h": "Reserve a sua mesa",
+        "cta_p": "Ligue ou escreva por e-mail para reservar ou pedir mais informações.",
+        "sources": [("site do restaurante", "https://darwincafe.com/"),
+                    ("conceito", "https://darwincafe.com/conceito_pt.html"),
+                    ("ementa", "https://darwincafe.com/almoco_pt.html"),
+                    ("contactos", "https://darwincafe.com/contacts_pt.html"),
+                    ("ratings.pt", "https://ratings.pt/lisboa-belem/restaurantes/portugues/darwins-cafe/")],
+        "photo": {"src": "https://images.pexels.com/photos/34759477/pexels-photo-34759477.jpeg", "focus": "50% 55%",
+                  "alt": "Filete de peixe sobre risotto cremoso num prato fundo (fotografia ilustrativa)",
+                  "author": "Valeria Boltneva", "site": "Pexels",
+                  "page": "https://www.pexels.com/photo/gourmet-dish-fish-fillet-on-creamy-risotto-34759477/"},
+        "theme": {"hero": "#1d1a24", "hero-art": "linear-gradient(135deg,#2c2736 0%,#121017 100%)", "kicker": "#e8d3a8",
+                  "accent": "#d8b36a", "accent-d": "#7a5a1c", "accent-ink": "#1d1404"},
     },
 ]
 
