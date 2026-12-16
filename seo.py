@@ -389,6 +389,80 @@ ARTICLES.append({
 })
 
 
+SITE_PARA_ALOJAMENTO_LOCAL_EM_LISBOA_BODY = """
+      <article>
+        <p class="eyebrow">Guia · Lisboa</p>
+        <h1>Site para alojamento local em Lisboa: o que tem mesmo de ter</h1>
+        <p>Muitos hóspedes encontram um alojamento numa plataforma de reservas e, antes de reservar, procuram o nome no Google. Querem ver se existe um site próprio, fotografias que pareçam verdadeiras e uma forma de falar diretamente consigo. Se não encontram nada, ou encontram uma página confusa, parte deles fica na plataforma ou escolhe outro alojamento. Este guia explica o que um site para alojamento local em Lisboa precisa de ter, o que pode ficar para depois e quanto custa fazer um bem feito.</p>
+
+        <h2>Porque ter um site próprio se já está nas plataformas</h2>
+        <p>As plataformas trazem visibilidade, e um site próprio não as substitui de um dia para o outro. Mas o site é o único espaço onde decide tudo: as fotografias, a ordem da informação, o tom e a forma de contacto. Serve também para quem já ficou consigo e quer voltar ou recebeu uma recomendação. E se um dia uma plataforma mudar as regras ou a visibilidade, o seu site continua a ser seu, tal como o domínio.</p>
+
+        <h2>1. Fotografias reais, na ordem certa</h2>
+        <p>A primeira coisa que um hóspede quer ver é o espaço. Comece pela fotografia que melhor mostra o alojamento e siga uma ordem lógica: sala, quarto ou quartos, casa de banho, cozinha, varanda ou terraço, vista. Use fotografias suas, tiradas com luz natural e sem filtros exagerados; uma fotografia bonita que não corresponde à realidade gera más avaliações à chegada.</p>
+        <p>Um alojamento vive de imagens, e vinte fotografias grandes deixam o site lento no telemóvel. Redimensione-as, use poucas mas boas e dê a cada uma um texto alternativo curto que descreva o que se vê.</p>
+
+        <h2>2. O que está incluído, sem letras pequenas</h2>
+        <p>Diga com clareza quantas pessoas cabem, quantas camas há e de que tipo, e o que o hóspede encontra: Wi-Fi, cozinha equipada, máquina de lavar roupa, ar condicionado, aquecimento, berço, espaço para trabalhar. Se aceita animais, diga-o; se não aceita, também. Uma lista curta e honesta evita mensagens repetidas.</p>
+
+        <h2>3. Localização e como chegar</h2>
+        <p>Em Lisboa, a localização pesa muito na escolha. Indique o bairro e o que fica perto: metro, elétrico, paragens de autocarro, supermercado, cafés, miradouros. Não precisa de publicar a morada exata antes da reserva; pode indicar a zona no site e enviar a morada completa depois da confirmação. Se houver escadas sem elevador, ruas íngremes ou estacionamento difícil, diga-o. É melhor que o hóspede saiba antes do que descubra com as malas à porta.</p>
+
+        <h2>4. Uma forma clara de reservar ou pedir informação</h2>
+        <p>Escolha uma ação principal e mantenha-a visível: um pedido de reserva por formulário, uma mensagem por WhatsApp ou email, ou uma ligação para a sua página numa plataforma. Um formulário simples com nome, datas de entrada e saída, número de pessoas e uma mensagem chega para a maioria dos alojamentos pequenos. Diga em quanto tempo costuma responder.</p>
+        <p>Se trabalha com várias plataformas, pode ter no site um calendário de disponibilidade, mas só vale a pena se o mantiver atualizado. Um calendário desatualizado é pior do que nenhum.</p>
+
+        <h2>5. Informação prática: check-in, regras e contacto durante a estadia</h2>
+        <p>Explique como funciona a chegada: horário de check-in e check-out, se há alguém para receber ou se a entrada é autónoma, e o que acontece se o voo atrasar. Indique as regras da casa em poucas linhas, como horários de silêncio ou festas. Uma pequena lista de perguntas frequentes poupa tempo a si e ao hóspede.</p>
+
+        <h2>6. Português, inglês ou os dois</h2>
+        <p>Grande parte de quem procura alojamento em Lisboa vem de fora e pesquisa em inglês. Se é o seu caso, uma versão em inglês escrita com cuidado faz diferença. Mantenha preços, regras e horários iguais nas duas línguas. Um site em dois idiomas com seletor é um projeto diferente de uma página única; falamos disso mais abaixo.</p>
+
+        <h2>7. Confiança e obrigações legais</h2>
+        <p>Mostre quem está por trás do alojamento e uma forma de contacto que funcione. Ligue o site aos seus perfis e às avaliações que já tem, sem copiar avaliações de forma enganosa. O alojamento local tem regras próprias, por exemplo sobre o número de registo e a informação obrigatória no site. Confirme com a entidade competente ou com o seu contabilista o que se aplica ao seu caso e mantenha essa informação atualizada. Se o seu negócio estiver obrigado a ter Livro de Reclamações, ponha a ligação para o Livro de Reclamações Eletrónico no rodapé.</p>
+
+        <h2>8. O que pode ficar para depois</h2>
+        <ul>
+          <li>Um sistema de pagamento e reservas automáticas, se ainda recebe poucas reservas diretas.</li>
+          <li>Um blogue sobre Lisboa que ninguém vai atualizar.</li>
+          <li>Vídeos de fundo e visitas virtuais pesadas, que atrasam a página no telemóvel.</li>
+          <li>Várias línguas ao mesmo tempo, se ainda não sabe quais os seus hóspedes usam.</li>
+        </ul>
+
+        <h2>9. Quanto custa e quanto demora</h2>
+        <p>Para um alojamento com um só espaço, uma página bem feita costuma chegar: fotografias, o que está incluído, localização, informação prática e contacto. Na Desire Agency, em Lisboa, é o pacote Vitrine, <strong>desde 390 €</strong>, num idioma (português, inglês ou alemão), pronto em 5–7 dias úteis depois de recebermos o briefing completo (textos, fotografias, logótipo, acessos). Se tem vários apartamentos ou quer páginas separadas para cada um, o pacote Atelier (até 5 páginas) começa nos 750 € e demora 10–14 dias úteis. Para um site em dois idiomas com seletor, o pacote Maison (até 8 páginas) começa nos 1190 € e demora 14–21 dias úteis. Os preços são finais; estamos isentos de IVA ao abrigo do artigo 53.º do CIVA.</p>
+        <p>Recebe primeiro um orçamento por escrito, em 24 horas. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites. Os ficheiros são seus e o domínio fica registado em seu nome; a taxa do registo é paga por si ou cobrada ao preço de custo. Não há mensalidade de construtor de sites; existe um plano opcional de manutenção (Care, 29 € por mês, cancelável com 30 dias de aviso).</p>
+
+        <h2>10. Veja como pode ficar</h2>
+        <p>Ainda não temos uma demonstração para alojamento local. Temos sites de demonstração para outros negócios locais, todos fictícios, que mostram o estilo e as funções: fotografias, informação prática, mapa e contacto. Veja <a href="{demos}">todos os exemplos</a>, a <a href="{root}pt/guias/checklist-site-lisboa/">checklist de site e SEO local</a> e os <a href="{websites}">pacotes de criação de sites em Lisboa</a>.</p>
+
+        <h2>Lista rápida antes de lançar o site</h2>
+        <ol>
+          <li>Fotografias reais, leves e pela ordem em que o hóspede quer ver o espaço.</li>
+          <li>Capacidade, camas e o que está incluído, escritos com clareza.</li>
+          <li>Bairro, transportes e o que fica perto.</li>
+          <li>Uma ação principal: pedido de reserva, WhatsApp ou email.</li>
+          <li>Check-in, check-out e regras da casa em poucas linhas.</li>
+          <li>Número de registo e informação obrigatória, conforme as regras aplicáveis.</li>
+          <li>Abrir o site no telemóvel, com dados móveis, e ver se as fotografias carregam depressa.</li>
+        </ol>
+
+        <p>Quer um site assim para o seu alojamento? Veja os <a href="{websites}">pacotes e preços</a> ou <a href="{websites}#contacto">peça um orçamento por escrito</a>. Respondemos em 24 horas.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": "pt",
+    "slug": "site-para-alojamento-local-em-lisboa",
+    "path": "/pt/guias/site-para-alojamento-local-em-lisboa/",
+    "date": "2026-12-16",
+    "title": "Site para alojamento local em Lisboa: o que deve ter",
+    "description": "O que um site de alojamento local em Lisboa precisa de ter: fotografias reais, o que está incluído, localização, reservas diretas. Custos e prazos.",
+    "body": SITE_PARA_ALOJAMENTO_LOCAL_EM_LISBOA_BODY,
+    "jsonld": True,
+})
+
+
 # Lead-magnet checklists (PT-PT + EN), content from Marketing; see checklists.py.
 import checklists as _checklists
 ARTICLES.extend(_checklists.articles())
