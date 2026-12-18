@@ -430,7 +430,7 @@ SITE_PARA_ALOJAMENTO_LOCAL_EM_LISBOA_BODY = """
         </ul>
 
         <h2>9. Quanto custa e quanto demora</h2>
-        <p>Para um alojamento com um só espaço, uma página bem feita costuma chegar: fotografias, o que está incluído, localização, informação prática e contacto. Na Desire Agency, em Lisboa, é o pacote Vitrine, <strong>desde 390 €</strong>, num idioma (português, inglês ou alemão), pronto em 5–7 dias úteis depois de recebermos o briefing completo (textos, fotografias, logótipo, acessos). Se tem vários apartamentos ou quer páginas separadas para cada um, o pacote Atelier (até 5 páginas) começa nos 750 € e demora 10–14 dias úteis. Para um site em dois idiomas com seletor, o pacote Maison (até 8 páginas) começa nos 1190 € e demora 14–21 dias úteis. Os preços são finais; estamos isentos de IVA ao abrigo do artigo 53.º do CIVA.</p>
+        <p>Para um alojamento com um só espaço, uma página bem feita costuma chegar: fotografias, o que está incluído, localização, informação prática e contacto. Na Desire Agency, em Lisboa, é o pacote Vitrine, <strong>desde 390 €</strong>, num idioma (português, inglês ou alemão), pronto em 5–7 dias úteis depois de recebermos o briefing completo (textos, fotografias, logótipo, acessos). Se tem vários apartamentos ou quer páginas separadas para cada um, o pacote Atelier (até 5 páginas) começa nos 750 € e demora 10–14 dias úteis. Para um site em dois idiomas com seletor, o pacote Maison (até 8 páginas) começa nos 1190 € e demora 14–21 dias úteis. Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA.</p>
         <p>Recebe primeiro um orçamento por escrito, em 24 horas. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites. Os ficheiros são seus e o domínio fica registado em seu nome; a taxa do registo é paga por si ou cobrada ao preço de custo. Não há mensalidade de construtor de sites; existe um plano opcional de manutenção (Care, 29 € por mês, cancelável com 30 dias de aviso).</p>
 
         <h2>10. Veja como pode ficar</h2>
@@ -459,6 +459,73 @@ ARTICLES.append({
     "title": "Site para alojamento local em Lisboa: o que deve ter",
     "description": "O que um site de alojamento local em Lisboa precisa de ter: fotografias reais, o que está incluído, localização, reservas diretas. Custos e prazos.",
     "body": SITE_PARA_ALOJAMENTO_LOCAL_EM_LISBOA_BODY,
+    "jsonld": True,
+})
+
+
+WEBSITE_FOR_RESTAURANT_LISBON_BODY = """
+      <article>
+        <p class="eyebrow">Guide · Lisbon</p>
+        <h1>Website for a restaurant in Lisbon: what it actually needs</h1>
+        <p>Someone looking for a place to eat in Lisbon usually searches on their phone, often already on the street and hungry. They want to know whether you are open, what is on the menu, roughly what it costs and how to get there. If your restaurant, tasca or café does not show that in a few seconds, they tap the next result. This guide covers what a restaurant website in Lisbon needs, what can wait and what a simple site costs with us.</p>
+
+        <h2>1. Opening hours, address and phone, right at the top</h2>
+        <p>The most common question from someone visiting a restaurant website is simple: are you open now, and how do I get there? Put your opening hours, address and a call button where they are visible without scrolling. If you close one day a week or keep different hours at the weekend, write it out in full. Hours that are out of date are worse than no hours at all.</p>
+        <p>Consistency matters too. The name, address, hours and phone number on your site should match your Google Business Profile exactly. When they differ, guests do not know which one to trust, and some will simply go elsewhere.</p>
+
+        <h2>2. The menu as text, not only as a photo or PDF</h2>
+        <p>A photo of a paper menu is hard to read on a phone, cannot be copied or translated easily, and search engines cannot read it well. Write the menu as text, split into sections such as starters, mains, desserts and drinks, with prices. If you serve a dish of the day, give it its own spot that is easy to update. When prices change, you change the text, and that is it.</p>
+        <p>If you already have a menu PDF, it can stay as an extra link for people who want to download it. It should not be the only way to read the menu, though.</p>
+
+        <h2>3. One clear way to book a table</h2>
+        <p>Pick one main action and make it obvious: call, send a WhatsApp message, or fill in a short table request form. Three buttons with the same weight confuse people. For most small restaurants, a request with name, date, time, number of people and a phone number, arriving in your email or on your phone, is enough. You confirm by message. You do not need a complicated booking system to start. If you usually reply within a certain time, or do not take bookings for small tables at lunch, say so honestly.</p>
+
+        <h2>4. Real photos, kept light</h2>
+        <p>Show the dining room, the terrace and the dishes as they really are. Generic stock photos convince nobody to walk through your door. Size matters as well: heavy images slow the page down on mobile data, and a page that takes long to open loses visitors before they see anything. A few well-sized photos with short alternative text work better than a huge gallery.</p>
+
+        <h2>5. Map and directions</h2>
+        <p>An embedded map and a directions button save phone calls and wrong turns. If parking is difficult, or there is a metro or tram stop nearby, one sentence about it helps a lot, especially for guests who do not know the neighbourhood.</p>
+
+        <h2>6. Think about English-speaking guests</h2>
+        <p>Many people looking for restaurants in Lisbon are visitors or new residents who search in English. If that is part of your guests, an English version of the menu, opening hours and booking information, written with the same care as the Portuguese one, makes a difference. Keep prices and hours identical in both languages. A site in two languages with a language switcher is a different project from a single page; we cover that under costs below.</p>
+
+        <h2>7. What can wait</h2>
+        <ul>
+          <li>Heavy animations and background videos that slow the page down.</li>
+          <li>A blog nobody will update.</li>
+          <li>An online shop, unless you really sell products to ship, such as gift vouchers.</li>
+          <li>Tracking and cookie banners, if you do not need detailed statistics. Fewer things to manage and to explain to guests.</li>
+        </ul>
+
+        <h2>8. What it costs with us</h2>
+        <p>For a small restaurant, one well-made page is usually enough: opening hours, menu, photos, map and contact. At Desire Agency in Lisbon, that is the <strong>Vitrine</strong> package, from <strong>€390</strong>, in one language (Portuguese, English or German), ready in 5–7 working days after we receive a complete briefing (texts, photos, logo, access). If you want separate pages, for example for the menu, events and contact, <strong>Atelier</strong> (up to 5 pages) starts at €750 and takes 10–14 working days. If you need the site in two languages with a switcher, <strong>Maison</strong> (up to 8 pages) starts at €1,190 and takes 14–21 working days. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal).</p>
+        <p>You receive a written quote first. Payment after you approve the site. Access and files are handed over once payment is received. No deposit. There is no builder subscription; an optional Care plan for hosting, monitoring and small changes is €29 per month and can be cancelled with 30 days' notice. You own the files, and the domain is set up in your name (registry fee paid by you or passed on at cost).</p>
+
+        <h2>9. See how it can look</h2>
+        <p>We built demo sites for local businesses. All businesses are fictional and only show style and features. For restaurants, look at the <a href="{root}demos/tasca/en/">Tasca do Pátio Azul</a> demo (dish of the day, full menu in PT/EN/DE, table requests, opening hours and a map) and the <a href="{root}demos/natal/en/">Tasca do Lume Calmo</a> demo (Christmas campaign with festive menus and bookings). You can also <a href="{demos}">browse all demos</a> or run through our <a href="{root}guides/website-checklist-lisbon/">website and local SEO checklist</a>. For the industry overview, see <a href="{root}restaurants/">websites for restaurants and cafés in Lisbon</a>, and for all packages see <a href="{websites}">web design in Lisbon</a>.</p>
+
+        <h2>Checklist before you launch</h2>
+        <ol>
+          <li>Opening hours, address and phone match your Google profile.</li>
+          <li>Menu as text, by section and with current prices.</li>
+          <li>One main button: call, WhatsApp or table request.</li>
+          <li>Real photos of the room and dishes, small files, short alternative text.</li>
+          <li>Map and directions, plus a line on the nearest metro or tram.</li>
+          <li>Open the site on your phone and test everything with one hand.</li>
+        </ol>
+
+        <p>Want a site like this for your restaurant? See the <a href="{websites}">packages and prices</a> or <a href="{websites}#contacto">ask for a written quote</a>. We reply within 24 hours.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": "en",
+    "slug": "website-for-restaurant-lisbon",
+    "path": "/guides/website-for-restaurant-lisbon/",
+    "date": "2026-12-18",
+    "title": "Website for a restaurant in Lisbon: what it actually needs",
+    "description": "What a restaurant website in Lisbon needs: opening hours, menu as text, simple table requests, real photos, map. Costs and timeline.",
+    "body": WEBSITE_FOR_RESTAURANT_LISBON_BODY,
     "jsonld": True,
 })
 
