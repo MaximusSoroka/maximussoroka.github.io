@@ -923,8 +923,8 @@ WEBSITES = {
         "status": "Formular oder E-Mail genügt: Du bekommst zuerst ein schriftliches Angebot per E-Mail. Zahlung erst nach Fertigstellung – keine Anzahlung.",
         "cta_quote": "Schriftliches Angebot anfragen",
         "cta_demos": "Demos ansehen →",
-        "trust": "Kostenloses schriftliches Angebot in 24 Stunden · Zahlung erst nach Fertigstellung, keine Anzahlung · Beispiel-Demos, eindeutig als fiktiv gekennzeichnet",
-        "vat": "Endpreise. Keine MwSt. – Steuerbefreiung nach Art. 53 CIVA (Portugal).",
+        "trust": "Kostenloses schriftliches Angebot in 24 Stunden · Zahlung erst nach deiner Abnahme, keine Anzahlung · Beispiel-Demos, eindeutig als fiktiv gekennzeichnet · Dateien und Domain auf deinen Namen",
+        "vat": "Endpreise. Keine MwSt. – befreit nach Art. 53 CIVA (Portugal).",
         "from": "ab", "per_month": "/ Monat",
         "delivery": "Lieferzeit", "revisions": "Korrekturen",
         "ask": "{name} anfragen", "subject": "Anfrage {name}",
@@ -941,14 +941,14 @@ WEBSITES = {
         "example": "Unsere Demo-Websites ansehen",
         "contact": "Erst Fragen? Schreib uns",
         "offer_title": "Startangebot, bis 31. Dezember 2026",
-        "offer_body": "Eine einseitige Vitrine-Website ist in 5–7 Werktagen nach vollständigem Briefing fertig. Sie zahlen erst, wenn die Website fertig ist, ohne Anzahlung. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.",
+        "offer_body": "Eine einseitige Vitrine-Website ist in 5–7 Werktagen nach vollständigem Briefing fertig. Zahlung erst nach deiner Abnahme, ohne Anzahlung. Zugänge und Dateien erhältst du nach Zahlungseingang. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.",
         "offer_cta": "Schriftliches Angebot anfragen",
     },
     "pt": {
         "title": "Criação de sites em Lisboa — Desire Agency",
         "description": "Criação de sites e web design em Lisboa: sites rápidos, pensados para o telemóvel, para pequenos negócios. Orçamento por escrito em 24 h, pagamento após a aceitação do site pelo cliente.",
         "kicker": "Sites", "h1": "Criação de sites em Lisboa para pequenos negócios",
-        "lede": "Criação de sites e web design em Lisboa para pequenos negócios: um site claro no telemóvel, que traz contactos e fica a ser vosso. Sem mensalidade de construtor de sites e sem rastreio, a não ser que o queira. Feito pela mesma equipa que gere este site, a partir de Lisboa.",
+        "lede": "Criação de sites e web design em Lisboa para pequenos negócios: um site claro no telemóvel, que traz contactos e fica a ser seu. Sem mensalidade de construtor de sites e sem rastreio, a não ser que o queira. Feito pela mesma equipa que gere este site, a partir de Lisboa.",
         "status": "Basta o formulário ou um e-mail: recebe primeiro um orçamento por escrito, por e-mail. Pagamento após a aceitação do site pelo cliente – sem sinal.",
         "cta_quote": "Pedir orçamento",
         "cta_demos": "Ver demos →",
@@ -1034,7 +1034,7 @@ WEB_EXTRA = {
         "subject": "Neue Anfrage (DE) – Websites",
         "faq_h": "Fragen, die Inhaber zuerst stellen",
         "faq_items": [
-            ("Zahle ich etwas im Voraus?", "Nein. Du bekommst zuerst ein schriftliches Angebot und zahlst erst, wenn die Seite fertig ist."),
+            ("Zahle ich etwas im Voraus?", "Nein. Du bekommst zuerst ein schriftliches Angebot. Zahlung erst nach deiner Abnahme der Website, ohne Anzahlung. Zugänge und Dateien erhältst du nach Zahlungseingang."),
             ("Was braucht ihr von mir?", "Deine Texte, Fotos, Logo und die nötigen Zugänge. Die Lieferzeit beginnt, sobald wir sie haben."),
             ("Gehört mir die Website?", "Ja. Die Dateien gehören dir, und die Domain wird auf deinen Namen eingerichtet."),
             ("Was ist, wenn ich Änderungen will?", "Jedes Paket enthält Korrekturrunden: 2 bei Vitrine und Atelier, 3 bei Maison."),
@@ -1044,7 +1044,7 @@ WEB_EXTRA = {
         "next_steps": [
             ("01", "Anfrage", "Du sendest das Formular."),
             ("02", "Schriftliches Angebot", "Wir antworten per E-Mail mit Rückfragen oder einem schriftlichen Angebot."),
-            ("03", "Fertigstellung", "Du sagst zu, schickst dein Material und zahlst erst, wenn die Seite fertig ist."),
+            ("03", "Fertigstellung", "Du schickst dein Material und gibst die Website frei. Zahlung erst nach deiner Abnahme. Zugänge und Dateien erhältst du nach Zahlungseingang."),
         ],
     },
     "pt": {
@@ -1513,6 +1513,7 @@ HERO_OFFER = {
 # Ads landing pages /websites/ + /pt/websites/: offer line states "no conditions" above the fold (Marketing 14.12.2026)
 HERO_OFFER_WEB = {
     "en": HERO_OFFER["en"] + " No conditions attached.",
+    "de": HERO_OFFER["de"] + " Ohne Bedingungen.",
     "pt": HERO_OFFER["pt"] + " Sem condições.",
 }
 
@@ -1526,21 +1527,21 @@ CONTACT_BOX = {
     "en": {"h": "How we work with you", "items": [
         ("In writing only", "Everything by email: questions, quote and review rounds. No sales calls."),
         ("Free written quote", "We reply within 24 hours with questions or a quote."),
-        ("€0 deposit", "Payment after you approve the site. Access and files are handed over once payment is received."),
+        ("No deposit", "Payment after you approve the site. Access and files are handed over once payment is received."),
         ("Final prices", "No VAT charged – exempt under Art. 53 CIVA (Portugal)."),
         ("Introductory offer", "Until 31 December 2026, the first clients get 25% off our public website packages. No conditions attached."),
     ], "mail": "Prefer email? Write to"},
     "de": {"h": "So arbeiten wir mit dir", "items": [
         ("Nur schriftlich", "Alles per E-Mail: Rückfragen, Angebot und Korrekturrunden. Keine Werbeanrufe."),
         ("Kostenloses schriftliches Angebot", "Wir antworten innerhalb von 24 Stunden mit Rückfragen oder einem Angebot."),
-        ("0 € Anzahlung", "Du zahlst erst, wenn die Seite fertig ist."),
+        ("Keine Anzahlung", "Zahlung erst nach deiner Abnahme. Zugänge und Dateien erhältst du nach Zahlungseingang."),
         ("Endpreise", "Keine MwSt. – befreit nach Art. 53 CIVA (Portugal)."),
         ("Startangebot", "Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete. Ohne Bedingungen."),
     ], "mail": "Lieber direkt per E-Mail? Schreib an"},
     "pt": {"h": "Como trabalhamos consigo", "items": [
         ("Só por escrito", "Tudo por e-mail: perguntas, orçamento e rondas de revisão. Sem telefonemas."),
         ("Orçamento gratuito por escrito", "Respondemos em 24 horas com perguntas ou um orçamento."),
-        ("0 € de sinal", "Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento."),
+        ("Sem sinal", "Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento."),
         ("Preços finais", "IVA isento ao abrigo do artigo 53.º do CIVA."),
         ("Oferta de arranque", "Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites. Sem condições."),
     ], "mail": "Prefere e-mail? Escreva para"},
