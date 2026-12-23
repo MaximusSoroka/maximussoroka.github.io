@@ -650,3 +650,79 @@ def build(ns: dict) -> None:
 
 def sitemap_entries():
     return [(a["path"], "0.7", "monthly", a["date"]) for a in ARTICLES]
+
+
+CHOOSING_A_WEB_DESIGN_AGENCY_LISBON_BODY = """
+      <article>
+        <p class="eyebrow">Guide · Lisbon</p>
+        <h1>How to choose a web design agency in Lisbon: what to ask before you pay</h1>
+        <p>If you run a café, a salon, a clinic or a small shop in Lisbon and you are looking for someone to build your website, you will find plenty of options: large agencies, small studios, freelancers, and friends of friends who "do websites". Most of them have a nice homepage. That alone tells you very little. This guide covers what to check before you choose a Lisbon web design agency, the questions worth asking, the warning signs, and how we work at Desire Agency, so you can compare offers on the things that matter later.</p>
+
+        <h2>1. Check the portfolio properly</h2>
+        <p>Screenshots are easy to make and easy to borrow. Ask for links to live sites and open them on your phone, not only on a laptop. Do they load quickly? Can you find the opening hours, the phone number and the address without searching? Does the call button actually call? If an agency shows demo sites, that is fine, as long as they say clearly that the businesses are fictional. What you want to avoid is a portfolio where you cannot tell what is real.</p>
+        <p>If you can, look at a site the agency built more than a year ago. Is it still online, still up to date, still working? That says more about how they work than a fresh launch does.</p>
+
+        <h2>2. Find out who owns the domain, the hosting and the logins</h2>
+        <p>This is the question people forget most often, and the one that causes the most trouble later. Before you sign, ask directly: in whose name will the domain be registered? Who holds the hosting account? Will I get the files and all passwords at the end?</p>
+        <p>The answer you want is simple: the domain is in your name, and you receive the files and access. If the agency registers the domain in its own name, moving away later can become slow or expensive, even if nobody intends it that way.</p>
+
+        <h2>3. Fixed price or hourly rate</h2>
+        <p>Both models are legitimate. With a fixed price you know the total before you start, but you need to know exactly what is included: how many pages, how many languages, how many rounds of changes. With an hourly rate, ask for an estimate in writing and agree what happens if it runs over. Either way, get the quote in writing, with the scope listed, before any work begins. Also check whether the price includes VAT, and whether there are monthly fees after launch for hosting, a website builder or maintenance.</p>
+
+        <h2>4. Language: Portuguese, English, or both</h2>
+        <p>In Lisbon, your customers may search in Portuguese, English or both. Decide early which languages your site needs, and ask whether the agency writes or checks the texts itself or expects you to supply translations. A site in two languages is more work than a site in one, and an honest quote reflects that. It also helps if you can talk to the agency comfortably in a language you both speak well, because most problems in a web project are misunderstandings, not technical issues.</p>
+
+        <h2>5. Your Google Business Profile</h2>
+        <p>For a local business, the website and the Google Business Profile work together. Many people find you on Google Maps first and only then tap through to your site. Ask whether the agency checks that your name, address, opening hours and phone number on the new site match the profile exactly, and whether the Website, Call and Directions buttons work. It is a small thing that is easy to get wrong.</p>
+
+        <h2>6. Mobile and loading speed</h2>
+        <p>Most local searches happen on a phone, often on mobile data. Ask how the agency handles image sizes, fonts and scripts, and whether the site is designed for mobile first. A good test: open one of their live sites on your phone over mobile data and see how long it takes before you can read anything.</p>
+
+        <h2>7. Maintenance after launch</h2>
+        <p>Ask what happens after the site goes live. Who changes the opening hours in August? Who fixes something if it breaks? Is there a monthly plan, what does it include, and can you cancel it? A maintenance plan can be useful, but it should be optional and easy to leave, not something you discover on the first invoice.</p>
+
+        <h2>8. Contract and payment</h2>
+        <p>Read how payment is split. Some agencies ask for a deposit, some for half up front, some for payment on delivery. None of these is automatically wrong, but you should know what you get at each step and what happens if the project stops halfway. Make sure the quote states the delivery time, and from when it counts.</p>
+
+        <h2>Questions to ask before you sign</h2>
+        <ol>
+          <li>Can I see live sites you built, and open them on my phone?</li>
+          <li>Will the domain be registered in my name?</li>
+          <li>Will I receive the files and all logins at the end?</li>
+          <li>What exactly is included in the price, and is VAT included?</li>
+          <li>How many rounds of changes are included?</li>
+          <li>Which languages will the site be in, and who writes the texts?</li>
+          <li>Will you check my Google Business Profile against the new site?</li>
+          <li>Are there monthly costs after launch, and can I cancel them?</li>
+          <li>When do I pay, and how much at each step?</li>
+        </ol>
+
+        <h2>Warning signs</h2>
+        <ul>
+          <li>No written quote, or a quote without a list of what is included.</li>
+          <li>The domain or hosting stays in the agency's name, with no clear way to transfer it.</li>
+          <li>A portfolio you cannot verify, or reviews that seem to have no real business behind them.</li>
+          <li>A large payment up front before you have seen anything.</li>
+          <li>A mandatory monthly subscription that you only hear about late in the conversation.</li>
+          <li>Promises of "first place on Google". Nobody can guarantee rankings.</li>
+        </ul>
+
+        <h2>How we do it at Desire Agency</h2>
+        <p>We are a small web design agency in Lisbon, working in Portuguese, English and German. You receive a written quote first, and you see the site before you pay: payment after you approve the site, with no deposit. Access and files are handed over once payment is received. You own the files, and the domain is set up in your name (registry fee paid by you or passed on at cost). Hosting runs on GitHub Pages with HTTPS in the first year, and your Google profile is checked at launch so that name, address, hours and phone match the new site.</p>
+        <p>Our prices are public: <strong>Vitrine</strong> (one page) from €390, <strong>Atelier</strong> (up to 5 pages) from €750, and <strong>Maison</strong> (two languages) from €1,190. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). There is no builder subscription; an optional Care plan is €29 per month and can be cancelled with 30 days' notice.</p>
+        <p>To see what we build, look at our <a href="{demos}">demo sites</a> (all businesses are fictional and only show style and features), or go through the <a href="{root}guides/website-checklist-lisbon/">website and local SEO checklist</a> and the guide on <a href="{root}guides/small-business-website-lisbon/">what a small business website in Lisbon needs</a>.</p>
+
+        <p>Comparing agencies? Use the questions above with every offer, including ours. See our <a href="{websites}">web design packages and prices in Lisbon</a> or <a href="{websites}#contacto">ask for a written quote</a>.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": "en",
+    "slug": "choosing-a-web-design-agency-lisbon",
+    "path": "/guides/choosing-a-web-design-agency-lisbon/",
+    "date": "2026-12-23",
+    "title": "How to choose a web design agency in Lisbon",
+    "description": "Choosing a web design agency in Lisbon? What to check, who should own the domain, fixed price vs hourly, questions to ask and warning signs.",
+    "body": CHOOSING_A_WEB_DESIGN_AGENCY_LISBON_BODY,
+    "jsonld": True,
+})
