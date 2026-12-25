@@ -726,3 +726,79 @@ ARTICLES.append({
     "body": CHOOSING_A_WEB_DESIGN_AGENCY_LISBON_BODY,
     "jsonld": True,
 })
+
+EMPRESAS_DE_CRIACAO_DE_WEBSITES_BODY = """
+      <article>
+        <p class="eyebrow">Guia · Portugal</p>
+        <h1>Empresas de criação de websites em Portugal: como comparar propostas sem surpresas</h1>
+        <p>Quando um pequeno negócio precisa de um site novo ou quer refazer o atual, procurar empresas de criação de websites em Portugal devolve dezenas de opções: agências grandes em Lisboa ou no Porto, estúdios pequenos, freelancers e plataformas prontas. Quase todas prometem sites modernos e rápidos. Na prática, duas propostas com preços parecidos podem entregar resultados muito diferentes. Este guia explica o que verificar antes de assinar, que perguntas fazer e que sinais justificam cautela.</p>
+
+        <h2>1. Agência grande, estúdio pequeno ou freelancer?</h2>
+        <p>Não existe uma escolha certa para todos os casos. Uma agência grande faz sentido quando precisa de várias especialidades em simultâneo — identidade visual completa, campanhas pagas, integrações complexas e várias reuniões por semana. O custo acompanha essa estrutura.</p>
+        <p>Para a maioria dos negócios locais — restaurantes, barbearias, clínicas, oficinas, alojamento local ou prestadores de serviços —, um estúdio pequeno ou um freelancer dedicado costuma ser mais direto. Fala com quem realmente constrói o site, o processo tem menos camadas e o âmbito fica mais fácil de controlar. O que importa não é o tamanho da equipa, mas se a empresa resolveu problemas parecidos com o seu e explica o trabalho em linguagem clara.</p>
+
+        <h2>2. Como avaliar o portefólio além das capturas de ecrã</h2>
+        <p>Uma captura de ecrã num computador diz pouco sobre a qualidade real de um site. Antes de pedir orçamento, abra três ou quatro projetos da empresa no seu telemóvel, em dados móveis:</p>
+        <ul>
+          <li>A página abre depressa ou fica vários segundos em branco?</li>
+          <li>Consegue ler o texto sem ampliar e carregar nos botões com uma só mão?</li>
+          <li>Encontra logo o essencial do negócio — o que faz, onde fica, horário e contacto?</li>
+          <li>Os formulários, o botão de chamada e o link para o mapa funcionam mesmo?</li>
+        </ul>
+        <p>Se a empresa mostrar sites de demonstração em vez de clientes reais, isso não é um problema, desde que o diga com transparência e assinale os exemplos como fictícios. O sinal de alerta surge quando um portefólio mistura projetos reais, modelos comprados e exemplos sem dizer o que é o quê.</p>
+
+        <h2>3. Propriedade do domínio, do alojamento e dos ficheiros</h2>
+        <p>Este é o ponto que mais dores de cabeça causa ao fim de um ou dois anos. Antes de adjudicar, peça respostas por escrito a três perguntas:</p>
+        <ol>
+          <li><strong>Em nome de quem fica registado o domínio?</strong> Deve ficar em seu nome ou no da sua empresa. Se a agência tratar do registo, a taxa do registo deve ser paga diretamente por si ou debitada ao preço de custo, com acesso total à conta.</li>
+          <li><strong>Onde fica alojado o site e quem tem os acessos?</strong> Precisa de saber onde estão os ficheiros e ter credenciais próprias, para não ficar bloqueado se mudar de fornecedor.</li>
+          <li><strong>Os ficheiros finais são seus?</strong> Confirme se, depois de pagar, recebe o site completo e pode levá-lo para outro alojamento sem pagar uma taxa de saída.</li>
+        </ol>
+        <p>Algumas empresas de criação de websites trabalham em regime de aluguer mensal: paga todos os meses, mas se cancelar perde o site. Esse modelo pode convir a quem não quer pensar em nada, desde que seja explicado logo no início.</p>
+
+        <h2>4. Como ler um orçamento: preço fechado, extras e IVA</h2>
+        <p>Um bom orçamento descreve o âmbito por escrito antes de começar: número de páginas, línguas incluídas, rondas de revisão, prazo de entrega e o que fica de fora. Desconfie de propostas vagas que dizem apenas «criação de website profissional» sem listar entregáveis.</p>
+        <p>Confirme também dois detalhes que mudam o valor real:</p>
+        <ul>
+          <li><strong>Custos depois do lançamento:</strong> renovação anual do domínio, alojamento, licenças de temas ou plugins pagos e eventuais mensalidades de manutenção. Para perceber a estrutura habitual do mercado, veja o nosso guia sobre <a href="{root}pt/guias/quanto-custa-um-site-em-portugal/">quanto custa um site em Portugal</a>.</li>
+          <li><strong>IVA e faturação:</strong> confirme se os valores apresentados já incluem IVA, se acresce IVA à taxa legal em vigor ou se o prestador está isento. Pedir o valor final por escrito evita surpresas na fatura.</li>
+        </ul>
+        <p>Repare ainda no ponto de partida do prazo: na maioria dos projetos, o relógio só começa a contar quando entrega os textos, as fotografias, o logótipo e os acessos necessários.</p>
+
+        <h2>5. O que está incluído na base técnica e no SEO local</h2>
+        <p>Um site para um negócio local não precisa de dezenas de animações, mas precisa de uma base técnica limpa. Pergunte se a proposta inclui adaptação a telemóvel, carregamento rápido, certificado HTTPS, títulos e descrições claros em cada página, sitemap e dados de contacto consistentes com o Perfil de Empresa no Google.</p>
+        <p>Peça também clareza sobre o que acontece após a publicação: quem atualiza um horário ou um preço, quanto custa uma pequena alteração e se o site depende de plugins que exigem atualizações constantes de segurança. Pode verificar os pontos essenciais na nossa <a href="{root}pt/guias/checklist-site-lisboa/">checklist de site e SEO local</a>.</p>
+
+        <h2>6. Sinais de alerta ao escolher uma empresa</h2>
+        <ul>
+          <li>Promessas de «primeiro lugar garantido no Google» — nenhuma empresa controla o algoritmo de pesquisa.</li>
+          <li>Recusa em dar orçamento por escrito ou em definir quantas revisões estão incluídas.</li>
+          <li>Registo do domínio em nome da agência sem justificação clara.</li>
+          <li>Falta de clareza sobre manutenção, cópias de segurança e pequenas alterações após o lançamento.</li>
+          <li>Pressão para fechar no próprio dia sem tempo para ler as condições.</li>
+        </ul>
+
+        <h2>7. Como trabalhamos na Desire Agency</h2>
+        <p>Para que possa comparar a nossa proposta pelos mesmos critérios, eis o que praticamos em Lisboa para pequenos negócios em português, inglês ou alemão:</p>
+        <ul>
+          <li><strong>Preços públicos e fechados:</strong> pacote <strong>Vitrine</strong> (uma página) desde 390 € (5–7 dias úteis, 2 rondas de revisão), <strong>Atelier</strong> (até 5 páginas) desde 750 € (10–14 dias úteis, 2 rondas de revisão) e <strong>Maison</strong> (até 8 páginas em duas línguas com seletor) desde 1190 € (14–21 dias úteis, 3 rondas de revisão). Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA.</li>
+          <li><strong>Sem sinal e sem fidelização escondida:</strong> orçamento por escrito em 24 horas. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Não há mensalidade de construtor; o plano opcional Care custa 29 € por mês e cancela-se com 30 dias de aviso.</li>
+          <li><strong>Propriedade sua:</strong> os ficheiros ficam consigo e o domínio é registado em seu nome (taxa de registo paga por si ou debitada ao preço de custo).</li>
+          <li><strong>Âmbito claro:</strong> construímos sites rápidos e leves para negócios locais; não fazemos lojas online, sistemas de reservas complexos, áreas de cliente nem projetos em WordPress.</li>
+        </ul>
+        <p>Para ver o estilo e a velocidade na prática, consulte os nossos <a href="{demos}">sites de demonstração</a> — os negócios são fictícios, servem apenas para mostrar o estilo e as funções. Depois, use as perguntas deste guia para comparar todas as propostas em igualdade de circunstâncias.</p>
+
+        <p>Quer comparar com um orçamento concreto para o seu negócio? Veja os nossos <a href="{websites}">pacotes de criação de sites em Lisboa</a> ou <a href="{websites}#contacto">peça um orçamento por escrito</a>.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": "pt",
+    "slug": "empresas-de-criacao-de-websites",
+    "path": "/pt/guias/empresas-de-criacao-de-websites/",
+    "date": "2026-12-25",
+    "title": "Empresas de criação de websites em Portugal: como comparar propostas",
+    "description": "Como escolher entre empresas de criação de websites em Portugal e em Lisboa: o que comparar nos orçamentos, domínio, propriedade, IVA e sinais de alerta.",
+    "body": EMPRESAS_DE_CRIACAO_DE_WEBSITES_BODY,
+    "jsonld": True,
+})
