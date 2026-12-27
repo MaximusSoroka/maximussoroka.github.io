@@ -1248,7 +1248,7 @@ def websites_body(lang: str) -> str:
         <div class="hero-copy">
         <p class="kicker">{esc(t["kicker"])}</p>
         <h1 class="page-title">{esc(t["h1"])}</h1>
-        <p class="rotator" aria-label="{esc(rl)} {esc(", ".join(rw))}"><span aria-hidden="true">{esc(rl)} <span class="rot">{rot}</span></span></p>
+        <p class="rotator"><span class="visually-hidden">{esc(rl)} {esc(", ".join(rw))}</span><span aria-hidden="true">{esc(rl)} <span class="rot">{rot}</span></span></p>
         <p class="lede">{esc(t["lede"])}</p>
         <div class="actions">
           <a class="btn btn-primary" href="#contacto">{esc(t["cta_quote"])} <span class="arrow" aria-hidden="true">→</span></a>
