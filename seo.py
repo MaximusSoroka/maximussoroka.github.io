@@ -802,3 +802,73 @@ ARTICLES.append({
     "body": EMPRESAS_DE_CRIACAO_DE_WEBSITES_BODY,
     "jsonld": True,
 })
+
+WEBSITE_DESIGN_PORTUGAL_BODY = """
+      <article>
+        <p class="eyebrow">Guide · Portugal</p>
+        <h1>Website design in Portugal: what a small business site should include</h1>
+        <p>If you run a small business in Portugal and you search in English, "website design portugal" is often what you type when you want a proper site. You might serve international customers, or you might prefer to read a quote in English. This guide covers what a useful website for a local business in Portugal needs, what to settle before anyone starts, and what it costs with us in Lisbon.</p>
+
+        <h2>What this search is usually asking for</h2>
+        <p>Most small businesses are not looking for a portfolio piece. They want a page a customer can open on a phone and use: see what you do, see when you are open, find the address, and call, message or send a request. A design that looks polished but hides the phone number does not do that job.</p>
+        <p>It also helps to separate three jobs that often get mixed together:</p>
+        <ul>
+          <li><strong>A simple business website.</strong> One page, or a few pages, with services, hours, location and a clear way to get in touch.</li>
+          <li><strong>A site in two languages.</strong> Common in Portugal when some customers read Portuguese and others read English. It is more work than one language, because both versions have to say the same thing.</li>
+          <li><strong>A shop, a booking system or a member area.</strong> Those are different projects. A brochure site does not become a shop just because the layout looks finished.</li>
+        </ul>
+
+        <h2>Start with the phone, not the desktop</h2>
+        <p>A customer looking for a nearby business often searches on a phone, sometimes on mobile data. Open any draft on your own phone before you judge it. Can you read the business name and what it offers without zooming? Is the main button easy to tap with one thumb? Large images, heavy scripts and decorative video are common reasons a small site feels slow. A light page that opens quickly is more useful than an effect that only looks impressive on a laptop.</p>
+
+        <h2>Say what you do, where you are, and how to reach you</h2>
+        <p>The first screen should answer four questions: who you are, what you offer, where you are, and what the visitor should do next. For many local businesses that next step is a WhatsApp message, a phone call, or a short form. Pick one main action and make it obvious. Other buttons can sit lower down, but they should not compete with the main one.</p>
+        <p>Put opening hours, the address and the phone number in text, not only inside an image. Text can be read, copied and checked against your Google Business Profile. If the hours on the site and the hours on Google disagree, the customer has to guess which one is right.</p>
+
+        <h2>Match the Google Business Profile</h2>
+        <p>Many people meet a local business on Google Maps before they open the website. The name, address, opening hours and phone number should match in both places. The Website, Call and Directions buttons on the profile should lead somewhere that works. It is a small check, and it is easy to skip when only the design is being reviewed.</p>
+
+        <h2>Languages: Portuguese, English, or both</h2>
+        <p>In Portugal, the right language depends on who walks in and who searches. A neighbourhood business may only need Portuguese. A business with visitors, foreign residents or international bookings often needs English as well. Decide this before the quote. A second language needs its own titles, descriptions and navigation, and someone has to check that the translation is accurate.</p>
+
+        <h2>Keep the domain and the files in your name</h2>
+        <p>Website design is not only the look of the pages. Before you agree to anything, ask in whose name the domain will be registered, and whether you will receive the files and the logins when the site is finished.</p>
+        <p>The answer you want is straightforward: the domain is set up in your name, and you own the files. The domain registry fee is a separate yearly cost. It can be paid by you, or passed on at cost. If the domain sits in someone else's name, changing provider later can become slow, even when nobody meant to lock you in.</p>
+
+        <h2>Know what is included, and what is not</h2>
+        <p>A written quote should list the number of pages, the languages, how many rounds of changes are included, and when the delivery time starts. Delivery time usually depends on a complete briefing: texts, photos, logo and any access you need to hand over. It should not be counted from the first message if those materials are still missing.</p>
+        <p>Ask about costs after launch as well. Hosting, a builder subscription and maintenance are different things. A monthly plan can be useful, but it should be optional and possible to cancel. Also ask whether the price is final, and how VAT is treated, so two quotes can be compared on the same basis.</p>
+
+        <h2>What can wait</h2>
+        <p>A first site does not need every feature you might add later. These can wait until the basics work:</p>
+        <ul>
+          <li>A blog that nobody has time to update.</li>
+          <li>Animations that delay the first screen.</li>
+          <li>A shop or an automatic booking system, unless that is the actual project.</li>
+          <li>Several contact forms that all do the same thing.</li>
+        </ul>
+        <p>Get the phone layout, the facts, the main action and the ownership right first.</p>
+
+        <h2>Our prices and how we work</h2>
+        <p>Desire Agency is based in Lisbon and builds fast, mobile-first websites for small businesses, in Portuguese, English and German. We work in writing, by email. You get a written reply within 24 hours, with questions or a quote.</p>
+        <p>Our public packages are <strong>Vitrine</strong> (one long page, one language) from €390, ready in 5–7 working days after a complete briefing; <strong>Atelier</strong> (up to 5 pages, one language) from €750, 10–14 working days; and <strong>Maison</strong> (up to 8 pages, two languages) from €1,190, 14–21 working days. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal).</p>
+        <p>There is no deposit. Payment after you approve the site. Access and files are handed over once payment is received. There is no builder subscription. An optional Care plan is €29 per month and can be cancelled with 30 days' notice. Every package includes mobile-first design, technical SEO basics, basic legal pages, and hosting on GitHub Pages with HTTPS in the first year. You own the files, and the domain is set up in your name (registry fee paid by you or passed on at cost).</p>
+        <p>We do not build shops, complex booking systems, member areas or WordPress projects, and logo design, photography and ad campaigns are not included. Anything beyond the package is quoted before we start.</p>
+        <p>To see the style, look at our <a href="{demos}">demo sites</a>. The businesses in those demos are fictional and only show style and features.</p>
+
+        <h2>If you are comparing providers</h2>
+        <p>If you are choosing who should build the site, see <a href="{root}guides/choosing-a-web-design-agency-lisbon/">how to choose a web design agency in Lisbon</a>. For more detail on a local business site, see <a href="{root}guides/small-business-website-lisbon/">what a small business website in Lisbon needs</a> or the <a href="{root}guides/website-checklist-lisbon/">website and local SEO checklist</a>.</p>
+        <p>Want a written quote for your own business? See our <a href="{websites}">website design packages and prices</a> or <a href="{websites}#contacto">ask for a written quote</a>.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": "en",
+    "slug": "website-design-portugal",
+    "path": "/guides/website-design-portugal/",
+    "date": "2026-12-28",
+    "title": "Website design in Portugal: what a small business site should include",
+    "description": "Website design in Portugal for small businesses: what the site should include, languages, Google profile, ownership, and our public prices in Lisbon.",
+    "body": WEBSITE_DESIGN_PORTUGAL_BODY,
+    "jsonld": True,
+})
