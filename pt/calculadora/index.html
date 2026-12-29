@@ -265,10 +265,8 @@
         <div class="section-head"><h2>Pedir orçamento</h2><p>O resumo da calculadora já está preenchido abaixo. Acrescente algumas linhas sobre o seu negócio. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas.</p></div>
         <p class="notice notice-info form-thanks" id="obrigado" role="status">Obrigado – a sua mensagem foi enviada. Respondemos por e-mail.</p>
         <div class="contact-grid">
-        <form class="panel contact-form" action="https://formsubmit.co/desire.studio.agency@gmail.com" method="POST" accept-charset="UTF-8">
+        <form class="panel contact-form" action="https://desire-contact.desire-studio-agency.workers.dev/" method="POST" accept-charset="UTF-8">
           <input type="hidden" name="_subject" value="Novo pedido (PT) – Calculadora">
-          <input type="hidden" name="_captcha" value="true">
-          <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" value="https://desire-agency.com/pt/calculadora/?enviado=1#obrigado">
           <input type="hidden" name="origem" value="pt-calculadora" id="origem">
           <input type="hidden" name="simulacao" value="" id="f-sim">
@@ -285,7 +283,7 @@
           <label>Nome do negócio ou site atual (opcional)<input type="text" name="negocio" maxlength="200"></label>
           <label>Pacote<select name="pacote"><option value="Ainda não sei">Ainda não sei</option><option value="Vitrine">Vitrine</option><option value="Atelier">Atelier</option><option value="Maison">Maison</option></select></label>
           <label>Mensagem<textarea name="message" rows="7" required maxlength="3000" placeholder="Clique em “Pedir orçamento por escrito” acima para preencher o resumo, ou escreva aqui a sua mensagem."></textarea></label>
-          <p class="note form-privacy">Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através do serviço FormSubmit. Este site não guarda os seus dados e a calculadora não envia nada até submeter este formulário. Sem newsletter, sem partilha com terceiros.</p>
+          <p class="note form-privacy">Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através da Cloudflare, que trata os dados para enviar o e-mail. Este site não guarda os seus dados e a calculadora não envia nada até submeter este formulário. Sem newsletter, sem partilha com terceiros.</p>
           <div class="actions"><button class="btn btn-primary" type="submit">Enviar pedido <span class="arrow" aria-hidden="true">→</span></button></div>
           <p class="note form-legal-link"><a href="/pt/legal/">Privacidade e dados</a></p>
           <p class="note">Prefere e-mail? Escreva para <a href="mailto:desire.studio.agency@gmail.com?subject=Pedido%20Calculadora">desire.studio.agency@gmail.com</a>.</p>
@@ -361,5 +359,6 @@
   <script src="../../js/affiliate.js"></script>
   <script src="../../js/site.js" defer></script>
   <script src="../../js/calculator.js" defer></script>
+<script src="/js/contact-form.js?v=20261229" defer></script>
 </body>
 </html>

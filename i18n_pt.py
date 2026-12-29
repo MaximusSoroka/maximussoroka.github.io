@@ -300,7 +300,7 @@ def make(N_TOOLS: int, GUIDE_EARLY_URL: str, JOURNAL_URL: str) -> dict:
             "Privacidade: este é um site estático. Não utilizamos cookies, pixéis de rastreio nem serviços de análise, "
             "e não recolhemos dados pessoais através deste site, exceto através do formulário de contacto facultativo descrito abaixo. A pesquisa no diretório corre apenas no seu navegador. "
             "As ligações para sites de fornecedores levam diretamente a esses fornecedores. "
-            "Exceção: se utilizar o formulário de contacto nas páginas de Sites, o seu nome, e-mail e mensagem são entregues na nossa caixa de correio através do FormSubmit (formsubmit.co). "
+            "Exceção: se utilizar o formulário de contacto nas páginas de Sites, o seu nome, e-mail e mensagem são entregues na nossa caixa de correio através da Cloudflare. "
             "Utilizamos esses dados apenas para responder ao seu pedido."
         ),
     }

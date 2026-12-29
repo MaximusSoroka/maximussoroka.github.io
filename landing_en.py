@@ -740,7 +740,7 @@ def render(p):
 <p>{E(p['hint'])}</p>
 </div>
 </div>
-<form class="lp-form" id="enquiry-form" action="https://formsubmit.co/{EMAIL}" method="POST" accept-charset="UTF-8" aria-label="Request a written quote">
+<form class="lp-form" id="enquiry-form" action="https://desire-contact.desire-studio-agency.workers.dev/" method="POST" accept-charset="UTF-8" aria-label="Request a written quote">
 <input type="hidden" name="_subject" value="New enquiry (EN) – Websites">
 <input type="hidden" name="_captcha" value="true">
 <input type="hidden" name="_template" value="table">
@@ -758,7 +758,7 @@ def render(p):
 <label>Package<select name="pacote" id="enquiry-package">{package_options}</select></label>
 </div>
 <label>About your business<textarea name="message" maxlength="3000" rows="4" required placeholder="{E(placeholder)}"></textarea></label>
-<p>For business enquiries only. We use your details only to answer your enquiry. FormSubmit delivers this form to our inbox and will ask you to complete a short spam check. This site stores none of your details. Campaign information from your visit, if any, is sent with the form. <a href="{SITE}/privacy/">Privacy policy</a></p>
+<p>For business enquiries only. We use your details only to answer your enquiry. Cloudflare delivers this form to our inbox. This site stores none of your details. Campaign information from your visit, if any, is sent with the form. <a href="{SITE}/privacy/">Privacy policy</a></p>
 <button type="submit">Send enquiry for a free quote →</button>
 </form>
 <div class="lp-contact-copy lp-contact-extra">

@@ -81,7 +81,7 @@ LANGS = {
   "thanks": "Thank you – your message was sent. We will reply by email.",
   "subject": "New enquiry (EN) – Calculator", "origin": "en-calculator", "next": "/calculator/?enviado=1#obrigado",
   "f_name": "Name", "f_email": "Email", "f_biz": "Business name or current website (optional)", "f_pkg": "Package", "f_notsure": "Not sure yet", "f_msg": "Message", "f_ph": "Click “Request a written quote” above to fill in your summary, or write your own message here.",
-  "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by the service FormSubmit. This site stores none of your details, and the calculator sends nothing anywhere until you submit this form. No newsletter, no sharing.",
+  "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by Cloudflare, which processes the submission to send the email. This site stores none of your details, and the calculator sends nothing anywhere until you submit this form. No newsletter, no sharing.",
   "send": "Send enquiry", "legal": "/legal/", "legal_t": "Privacy", "mail": "Prefer email? Write to", "mailsub": "Enquiry%20Calculator",
   "aside_h": "How we work with you",
   "aside": [("In writing only", "Everything by email: questions, quote and review rounds. No sales calls."), ("Free written quote", "We reply within 24 hours with questions or a quote."), ("€0 deposit", "Payment after you approve the site. Access and files are handed over once payment is received."), ("Final prices", "No VAT charged – exempt under Art. 53 CIVA (Portugal)."), ("Introductory offer", "Until 31 December 2026, the first clients get 25% off Vitrine, Atelier and Maison. No conditions attached.")],
@@ -144,7 +144,7 @@ LANGS = {
   "thanks": "Obrigado – a sua mensagem foi enviada. Respondemos por e-mail.",
   "subject": "Novo pedido (PT) – Calculadora", "origin": "pt-calculadora", "next": "/pt/calculadora/?enviado=1#obrigado",
   "f_name": "Nome", "f_email": "E-mail", "f_biz": "Nome do negócio ou site atual (opcional)", "f_pkg": "Pacote", "f_notsure": "Ainda não sei", "f_msg": "Mensagem", "f_ph": "Clique em “Pedir orçamento por escrito” acima para preencher o resumo, ou escreva aqui a sua mensagem.",
-  "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através do serviço FormSubmit. Este site não guarda os seus dados e a calculadora não envia nada até submeter este formulário. Sem newsletter, sem partilha com terceiros.",
+  "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através da Cloudflare, que trata os dados para enviar o e-mail. Este site não guarda os seus dados e a calculadora não envia nada até submeter este formulário. Sem newsletter, sem partilha com terceiros.",
   "send": "Enviar pedido", "legal": "/pt/legal/", "legal_t": "Privacidade e dados", "mail": "Prefere e-mail? Escreva para", "mailsub": "Pedido%20Calculadora",
   "aside_h": "Como trabalhamos consigo",
   "aside": [("Só por escrito", "Tudo por e-mail: perguntas, orçamento e rondas de revisão. Sem telefonemas."), ("Orçamento gratuito por escrito", "Respondemos em 24 horas com perguntas ou um orçamento."), ("0 € de sinal", "Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento."), ("Preços finais", "IVA isento ao abrigo do art.º 53.º do CIVA."), ("Oferta de arranque", "Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto no Vitrine, no Atelier e no Maison. Sem condições.")],
@@ -347,7 +347,7 @@ def build(lang):
         <div class="section-head"><h2>{E(C['contact_h'])}</h2><p>{E(C['contact_p'])}</p></div>
         <p class="notice notice-info form-thanks" id="obrigado" role="status">{E(C['thanks'])}</p>
         <div class="contact-grid">
-        <form class="panel contact-form" action="https://formsubmit.co/desire.studio.agency@gmail.com" method="POST" accept-charset="UTF-8">
+        <form class="panel contact-form" action="https://desire-contact.desire-studio-agency.workers.dev/" method="POST" accept-charset="UTF-8">
           <input type="hidden" name="_subject" value="{E(C['subject'], quote=True)}">
           <input type="hidden" name="_captcha" value="true">
           <input type="hidden" name="_template" value="table">

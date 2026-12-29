@@ -1006,7 +1006,7 @@ WEB_EXTRA = {
         "form_h": "Send an enquiry", "form_p": "Tell us a little about your business. We reply in writing, by email, with questions or a written quote – no obligation and no sales calls. Until 31 December 2026, the first clients get 25% off our public website packages.",
         "f_name": "Name", "f_email": "Email", "f_biz": "Business name or current website (optional)", "f_pkg": "Package",
         "f_pkg_opts": ["Not sure yet", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Message", "f_send": "Send enquiry",
-        "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by the service FormSubmit. This site stores none of your details. Only where your visit came from stays in this browser tab until you close it and is sent with the form. No newsletter, no sharing.",
+        "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by Cloudflare, which processes the submission to send the email. This site stores none of your details. Only where your visit came from stays in this browser tab until you close it and is sent with the form. No newsletter, no sharing.",
         "legal_link": "Privacy",
         "fallback": "Prefer email? Write to", "thanks": "Thank you – your message was sent. We will reply by email.",
         "subject": "New enquiry (EN) – Websites",
@@ -1031,7 +1031,7 @@ WEB_EXTRA = {
         "form_h": "Anfrage senden", "form_p": "Erzähl uns kurz von deinem Betrieb. Wir antworten schriftlich per E-Mail mit Rückfragen oder einem Angebot – unverbindlich und ohne Werbeanrufe. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.",
         "f_name": "Name", "f_email": "E-Mail", "f_biz": "Name des Betriebs oder aktuelle Website (optional)", "f_pkg": "Paket",
         "f_pkg_opts": ["Noch unsicher", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Nachricht", "f_send": "Anfrage senden",
-        "privacy": "Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über den Dienst FormSubmit an unser Postfach zugestellt. Diese Seite speichert keine Daten von dir. Nur woher dein Besuch kam, bleibt in diesem Browser-Tab, bis du ihn schließt, und wird mit dem Formular gesendet. Kein Newsletter, keine Weitergabe.",
+        "privacy": "Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über Cloudflare an unser Postfach zugestellt, das die Angaben zum Versand der E-Mail verarbeitet. Diese Seite speichert keine Daten von dir. Nur woher dein Besuch kam, bleibt in diesem Browser-Tab, bis du ihn schließt, und wird mit dem Formular gesendet. Kein Newsletter, keine Weitergabe.",
         "legal_link": "Datenschutz",
         "fallback": "Lieber per E-Mail? Schreib an", "thanks": "Danke – deine Nachricht wurde gesendet. Wir antworten per E-Mail.",
         "subject": "Neue Anfrage (DE) – Websites",
@@ -1056,7 +1056,7 @@ WEB_EXTRA = {
         "form_h": "Pedir orçamento", "form_p": "Conte-nos um pouco sobre o seu negócio. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
         "f_name": "Nome", "f_email": "E-mail", "f_biz": "Nome do negócio ou site atual (opcional)", "f_pkg": "Pacote",
         "f_pkg_opts": ["Ainda não sei", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Mensagem", "f_send": "Enviar pedido",
-        "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através do serviço FormSubmit. Este site não guarda os seus dados. Só a indicação de onde veio a visita fica neste separador do navegador até o fechar e segue com o formulário. Sem newsletter, sem partilha com terceiros.",
+        "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através da Cloudflare, que trata os dados para enviar o e-mail. Este site não guarda os seus dados. Só a indicação de onde veio a visita fica neste separador do navegador até o fechar e segue com o formulário. Sem newsletter, sem partilha com terceiros.",
         "legal_link": "Privacidade e dados",
         "fallback": "Prefere e-mail? Escreva para", "thanks": "Obrigado – a sua mensagem foi enviada. Respondemos por e-mail.",
         "subject": "Novo pedido (PT) – Sites",
@@ -1077,7 +1077,7 @@ WEB_EXTRA = {
     },
 }
 
-FORM_ACTION = "https://formsubmit.co/" + "desire.studio.agency@gmail.com"
+FORM_ACTION = "https://desire-contact.desire-studio-agency.workers.dev/"
 
 
 def demos_href(lang: str) -> str:
@@ -2240,7 +2240,7 @@ LEGAL = {
             "Privacy: this is a static website. We do not use cookies, tracking pixels or analytics, "
             "and we do not collect personal data through this site, except the optional contact form described below. The directory search runs only in your browser. "
             "Links to vendor sites lead directly to those providers. "
-            "Exception: if you use the contact form on the Websites pages or the English landing pages under /en/, your name, email and message are delivered to our inbox by FormSubmit (formsubmit.co). "
+            "Exception: if you use the contact form on the Websites pages or the English landing pages under /en/, your name, email and message are delivered to our inbox by Cloudflare. "
             "We use them only to answer your enquiry."
         ),
     },
@@ -2268,7 +2268,7 @@ LEGAL = {
             "Datenschutz: Dies ist eine statische Website. Wir verwenden keine Cookies, Tracking-Pixel oder Analysedienste "
             "und erheben über diese Seite keine personenbezogenen Daten, außer über das unten beschriebene freiwillige Kontaktformular. Die Suche im Verzeichnis läuft nur in Ihrem Browser. "
             "Links zu Anbieterseiten führen unmittelbar dorthin. "
-            "Ausnahme: Wenn Sie das Kontaktformular auf den Websites-Seiten nutzen, werden Name, E-Mail und Nachricht über FormSubmit (formsubmit.co) an unser Postfach zugestellt. "
+            "Ausnahme: Wenn Sie das Kontaktformular auf den Websites-Seiten nutzen, werden Name, E-Mail und Nachricht über Cloudflare an unser Postfach zugestellt. "
             "Wir nutzen diese Angaben nur zur Beantwortung Ihrer Anfrage."
         ),
     },
@@ -2702,7 +2702,7 @@ This is a static site with no cookies, tracking or analytics.
 ## Pages (EN / DE / PT)
 
 - Home: [EN]({U("en", "home")}) · [DE]({U("de", "home")}) · [PT]({U("pt", "home")}). Desire Agency: fast, mobile-first websites for small businesses in Lisbon, in Portuguese, English or German. Prices Vitrine from €390 (5–7 working days), Atelier from €750 (10–14 working days), Maison from €1,190 (14–21 working days), Care €29/month; final prices, no VAT charged (Art. 53 CIVA, Portugal); free written quote within 24 hours; payment after you approve the site, no deposit; until 31 December 2026 the first clients get 25% off the public website packages. Six demo sites for fictional businesses, clearly labelled, a 4-step process, FAQ and links to the guides and checklists.
-- Websites: [EN]({U("en", "websites")}) · [DE]({U("de", "websites")}) · [PT]({U("pt", "websites")}). Website service for small businesses in Lisbon: Vitrine (one page) from €390, Atelier (3–5 pages, a good fit if you need more than one page) from €750, Maison (up to 8 pages, two languages) from €1,190, Care €29/month. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing. Enquiries by contact form (delivered via FormSubmit) or email; no online payment. Payment after you approve the site. Access and files are handed over once payment is received. No deposit. Every website package includes a Google profile check at launch so name, address, hours and phone match the site, and the Website, Call and Directions buttons work. The page answers common questions on payment, ownership, revisions and optional Care, and sets out the steps after an enquiry.
+- Websites: [EN]({U("en", "websites")}) · [DE]({U("de", "websites")}) · [PT]({U("pt", "websites")}). Website service for small businesses in Lisbon: Vitrine (one page) from €390, Atelier (3–5 pages, a good fit if you need more than one page) from €750, Maison (up to 8 pages, two languages) from €1,190, Care €29/month. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing. Enquiries by contact form (delivered via Cloudflare) or email; no online payment. Payment after you approve the site. Access and files are handed over once payment is received. No deposit. Every website package includes a Google profile check at launch so name, address, hours and phone match the site, and the Website, Call and Directions buttons work. The page answers common questions on payment, ownership, revisions and optional Care, and sets out the steps after an enquiry.
 - n8n recommendation: [EN]({U("en", "n8n")}) · [DE]({U("de", "n8n")}) · [PT]({U("pt", "n8n")}). Sourced article on n8n, self-hosting, and a fair comparison with Make. Buttons go to the official n8n site.
 - Tool directory: [EN]({U("en", "directory")}) · [DE]({U("de", "directory")}) · [PT]({U("pt", "directory")}). {N_TOOLS} sourced entries (n8n listed first). Each entry has a short description, official and pricing URLs, and a price field. Where a figure was not reliably readable, it is marked unknown. schema.org JSON-LD (ItemList of SoftwareApplication) is embedded in each page, in that page's language.
 - Free n8n templates: [EN]({U("en", "templates")}) · [DE]({U("de", "templates")}) · [PT]({U("pt", "templates")}). Three free, importable n8n workflows (RSS digest email, form to Google Sheet, website uptime alert with a 60-second retry before the alert). Each section has setup steps and a download link to workflow.json. Credentials in the files are placeholders only. The workflow.json files are shared by all languages.
@@ -2867,6 +2867,8 @@ def build() -> None:
     write_llms_txt()
     write_sitemap()
     write_robots()
+    import contact_forms
+    contact_forms.apply()
     print(f"done. {N_TOOLS} tools, languages en+de+pt-PT, 6 pages each. Wrote llms.txt, tools.json, sitemap.xml, robots.txt.")
 
 

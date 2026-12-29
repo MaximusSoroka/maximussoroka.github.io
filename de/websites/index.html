@@ -292,10 +292,8 @@
         <div class="section-head"><h2>Anfrage senden</h2><p>Erzähl uns kurz von deinem Betrieb. Wir antworten schriftlich per E-Mail mit Rückfragen oder einem Angebot – unverbindlich und ohne Werbeanrufe. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.</p></div>
         <p class="notice notice-info form-thanks" id="obrigado" role="status">Danke – deine Nachricht wurde gesendet. Wir antworten per E-Mail.</p>
         <div class="contact-grid">
-        <form class="panel contact-form" action="https://formsubmit.co/desire.studio.agency@gmail.com" method="POST" accept-charset="UTF-8">
+        <form class="panel contact-form" action="https://desire-contact.desire-studio-agency.workers.dev/" method="POST" accept-charset="UTF-8">
           <input type="hidden" name="_subject" value="Neue Anfrage (DE) – Websites">
-          <input type="hidden" name="_captcha" value="true">
-          <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" value="https://desire-agency.com/de/websites/?enviado=1#obrigado">
           <input type="hidden" name="origem" value="de" id="origem">
           <input type="hidden" name="utm_source" value="">
@@ -311,7 +309,7 @@
           <label>Name des Betriebs oder aktuelle Website (optional)<input type="text" name="negocio" maxlength="200"></label>
           <label>Paket<select name="pacote"><option value="Noch unsicher">Noch unsicher</option><option value="Vitrine">Vitrine</option><option value="Atelier">Atelier</option><option value="Maison">Maison</option><option value="Care">Care</option></select></label>
           <label>Nachricht<textarea name="message" rows="5" required maxlength="3000" placeholder="Z. B.: Ich habe einen Barbershop in Arroios und hätte gern eine Website mit Leistungen, Öffnungszeiten und Terminanfrage per WhatsApp."></textarea></label>
-          <p class="note form-privacy">Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über den Dienst FormSubmit an unser Postfach zugestellt. Diese Seite speichert keine Daten von dir. Nur woher dein Besuch kam, bleibt in diesem Browser-Tab, bis du ihn schließt, und wird mit dem Formular gesendet. Kein Newsletter, keine Weitergabe.</p>
+          <p class="note form-privacy">Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über Cloudflare an unser Postfach zugestellt, das die Angaben zum Versand der E-Mail verarbeitet. Diese Seite speichert keine Daten von dir. Nur woher dein Besuch kam, bleibt in diesem Browser-Tab, bis du ihn schließt, und wird mit dem Formular gesendet. Kein Newsletter, keine Weitergabe.</p>
           <div class="actions"><button class="btn btn-primary" type="submit">Anfrage senden <span class="arrow" aria-hidden="true">→</span></button></div>
           <p class="note form-legal-link"><a href="/de/legal/">Datenschutz</a></p>
           <p class="note">Lieber per E-Mail? Schreib an <a href="mailto:desire.studio.agency@gmail.com?subject=Anfrage%20Website">desire.studio.agency@gmail.com</a>.</p>
@@ -395,5 +393,6 @@
   <script src="../../config.js"></script>
   <script src="../../js/affiliate.js"></script>
   <script src="../../js/site.js" defer></script>
+<script src="/js/contact-form.js?v=20261229" defer></script>
 </body>
 </html>
