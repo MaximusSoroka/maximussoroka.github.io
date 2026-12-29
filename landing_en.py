@@ -475,10 +475,10 @@ def image(slug, eager=False):
 
 
 CONCEPTS = {
- "ned": ("Ned Kavanagh's Garage Ltd", "Garage · Enniscorthy, Ireland", "ned-kavanaghs-garage", "An English-language concept with servicing and recovery details, location and a call button."),
- "joy": ("Joy Foods Ltd", "Gluten-free bakery · Ardee, Ireland", "joy-foods", "An English-language concept introducing a bakery, its location and ways to get in touch."),
- "beautify": ("Beautify Salon", "Beauty salon · Stillorgan, Ireland", "beautify-salon", "An English-language concept presenting treatments, location and booking enquiries."),
- "solar": ("Solar Supply Limited", "Solar and electrical installation · Dublin, Ireland", "solar-supply", "An English-language concept explaining installation services and how to request information."),
+ 'ned': ('Example Garage', 'Garage · Fictional business', 'concept-garage', 'An English-language concept with servicing and recovery details, location and a call button.'),
+ 'joy': ('Example Bakery', 'Gluten-free bakery · Fictional business', 'concept-bakery', 'An English-language concept introducing a bakery, its location and ways to get in touch.'),
+ 'beautify': ('Example Beauty', 'Beauty salon · Fictional business', 'concept-beauty', 'An English-language concept presenting treatments, location and booking enquiries.'),
+ 'solar': ('Example Solar', 'Solar and electrical installation · Fictional business', 'concept-solar', 'An English-language concept explaining installation services and how to request information.'),
 }
 PAGE_CONCEPT = {"global":"ned","uk":"beautify","ireland":"ned","food":"joy","trades":"solar","salons":"beautify"}
 
@@ -498,10 +498,10 @@ def asset(path):
 
 def concept(p):
     name, kind, slug, desc = CONCEPTS[PAGE_CONCEPT[p["key"]]]
-    return (f'<a class="lp-card lp-concept" rel="nofollow" href="{SITE}/preview/{slug}/">'
+    return (f'<a class="lp-card lp-concept" rel="nofollow" href="{SITE}/demos/{slug}/">'
             f'<img src="{asset("img/landing-en/"+slug+".svg")}" width="800" height="500" loading="lazy" decoding="async" alt="Concept website sketch for {E(name)}">'
             f'<div class="lp-concept-body"><p class="lp-tag">Concept – not a client project · {E(kind)}</p>'
-            f'<h3>{E(name)}</h3><p>{E(desc)} This is an uncommissioned sketch, not the business\'s official website.</p>'
+            f'<h3>{E(name)}</h3><p>{E(desc)} This is a demo for a fictional business.</p>'
             f'<span class="lp-more">View concept →</span></div></a>')
 
 def contact(pkg=None):
