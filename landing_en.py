@@ -67,7 +67,7 @@ dict(slug="", key="global", label="Worldwide", nav="International", lang="en", l
  title=f"Fast Websites for Small Businesses Worldwide | Desire Agency",
  desc=f"Remote web design for small businesses worldwide. One-page websites from {V}, no deposit and no compulsory monthly fee. Pay after you approve your site.",
  eyebrow="For businesses worldwide · Remote web design",
- h1="Fast, modern websites for small businesses, wherever you work",
+ h1="Fast, modern websites for small businesses worldwide",
  lede=f"We build mobile-first websites that tell your customers what you do and make it easy to contact you. Start with a one-page site from {V}. You get a written quote first, and you pay only after you approve the finished website.",
  hero="cafe", demos=["cafe","handyman","barbearia"], featured="Vitrine",
  section_h="A business website you own, built entirely by email",
@@ -210,7 +210,7 @@ dict(slug="salons", key="salons", label="Salons & barbershops", nav="Salons", la
  title="Hair Salon & Barbershop Website Design | Desire Agency",
  desc=f"Websites for hair salons, beauty salons and barbershops, from {V}. Show services and prices and link to your existing booking tool. No deposit.",
  eyebrow="Salons & barbershops · Worldwide",
- h1="Hair salon and barbershop websites that make the next step clear",
+ h1="Websites for hair salons and barbershops",
  lede=f"Show your services, prices and opening hours on a fast website built for phones, and send clients to the booking tool you already use. Websites for salons and barbershops start at {V}.",
  hero="barbearia", demos=["barbearia","cafe"], featured="Vitrine",
  section_h="What clients want to know before choosing a salon",
@@ -353,6 +353,103 @@ a.lp-demo:hover{transform:translateY(-3px);border-color:var(--accent)}
  .lp-actions .lp-btn{width:100%;box-sizing:border-box}
  .lp-brand{font-size:1rem}
 }
+
+/* Conversion improvements */
+.lp main [id],.lp main section{scroll-margin-top:1rem}
+html:has(body.lp){scroll-padding-bottom:5rem}
+.lp a.lp-textlink{color:var(--ink-2);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:.3rem .4rem;font-weight:550}
+.lp .lp-hero-note{font-size:.86rem;margin-top:.65rem!important}
+.lp-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0 0 3rem;padding:1.2rem 1.4rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2)}
+.lp-quick div{min-width:0}.lp-quick strong{display:block;color:var(--ink);font-size:1rem}.lp-quick span{display:block;color:var(--ink-2);font-size:.88rem;line-height:1.5;margin-top:.2rem}
+.lp a.lp-concept{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:1.4rem;align-items:center;margin-top:1.5rem;padding:0;overflow:hidden;text-decoration:none;color:var(--ink)}
+.lp-concept img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;aspect-ratio:8/5}
+.lp-concept-body{padding:1.2rem 1.2rem 1.2rem 0}
+.lp-demo-actions{display:flex;gap:1rem 1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:1.5rem}
+.lp-demo-actions>*{margin:0}
+.lp-swipe{display:none}
+.lp a.lp-package{display:flex;margin-top:1rem;text-align:center}
+.lp-contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.lp-form{display:grid;gap:1rem;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:var(--radius);padding:clamp(1.1rem,3vw,1.8rem);position:relative}
+.lp-form label{display:grid;gap:.35rem;font-size:.92rem;font-weight:600;color:var(--ink)}
+.lp-form input,.lp-form select,.lp-form textarea{box-sizing:border-box;width:100%;min-width:0;min-height:48px;padding:.7rem .85rem;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.lp-form textarea{resize:vertical;min-height:120px}
+.lp-form input:focus-visible,.lp-form select:focus-visible,.lp-form textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.lp-form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lp .lp-form p{margin:0;color:var(--ink-2);font-size:.84rem;max-width:none}
+.lp .lp-form a{color:var(--accent);text-underline-offset:3px}
+.lp-form button[type=submit]{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;cursor:pointer;padding:.75rem 1rem}
+.lp-form button[type=submit]:hover{background:var(--accent-2)}
+.lp-hp{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important}
+.lp .lp-cta .lp-contact-copy ul{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:.6rem;color:#e5e1f2}
+.lp-cta .lp-contact-copy li:before{content:"✓";color:#ff9cf0;margin-right:.55rem;font-weight:700}
+.lp .lp-cta a.lp-email{color:#fff;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;font-weight:650}
+.lp-email-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.lp-copy{background:transparent;color:#fff;border:1px solid #77718f;border-radius:10px;min-height:40px;padding:.35rem .75rem;font:inherit;font-size:.82rem;cursor:pointer}
+.lp-copy[hidden]{display:none}
+.lp .lp-cta .lp-thanks{display:none;margin-bottom:1rem;padding:1rem;border-radius:12px;background:#fff;color:#120f1c;font-weight:650}
+.lp .lp-cta .lp-thanks:target,.lp .lp-cta .lp-thanks.is-visible{display:block}
+.lp-about{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.lp-about address{font-style:normal;color:var(--ink-2);line-height:1.7}
+.lp-about address a{color:var(--accent);overflow-wrap:anywhere}
+.lp-sticky{display:none}
+.lp-faq-more{margin-top:1rem}
+.lp .lp-faq-more>summary{border:1px dashed var(--line-2);border-radius:12px;padding:1rem 1.2rem;color:var(--ink)}
+.lp-faq-more[open]>summary{margin-bottom:.65rem}
+@media(max-width:900px){
+ .lp-contact-grid,.lp-about{grid-template-columns:1fr}
+ .lp-header .lp-wrap{padding-block:.65rem;gap:.25rem 1rem}
+ .lp-nav{gap:0 1.2rem}
+ .lp-nav a{display:inline-flex;align-items:center;min-height:40px}
+ .lp .lp-nav a.lp-btn,.lp-header .lp-nav a.lp-btn{display:none}
+}
+@media(max-width:600px){
+ .lp-crumb{padding-top:.7rem;font-size:.76rem}
+ .lp-hero{padding:1.15rem 0 1.8rem;gap:1.5rem}
+ .lp-eyebrow{margin-bottom:.65rem;font-size:.72rem;line-height:1.4}
+ .lp h1{font-size:clamp(2rem,9vw,2.65rem);line-height:1.08;margin-bottom:1rem;text-wrap:balance}
+ .lp .lp-lede{font-size:1rem;line-height:1.5;margin-bottom:1.15rem}
+ .lp-hero .lp-actions{gap:.35rem .5rem;justify-content:center}
+ .lp-hero .lp-actions a.lp-textlink{font-size:.92rem;text-align:center;justify-content:center}
+ .lp-trust{margin-top:.85rem;gap:.25rem .9rem;font-size:.8rem}
+ .lp-quick{grid-template-columns:1fr;gap:.7rem;margin-bottom:1.8rem;padding:1rem}
+ .lp-quick div{display:grid;grid-template-columns:6.6rem 1fr;gap:.6rem}
+ .lp-quick strong,.lp-quick span{font-size:.85rem;margin:0;line-height:1.4}
+ .lp-section{padding:2.3rem 0}
+ .lp-head{margin-bottom:1.3rem}
+ .lp a.lp-concept{grid-template-columns:1fr;gap:0}
+ .lp-concept-body{padding:1.1rem}
+ .lp-form-row{grid-template-columns:1fr}
+ .lp-cta{padding:1.25rem;margin-block:1.8rem}
+ #demos .lp-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:.15rem .15rem .7rem;gap:.8rem;overscroll-behavior-x:contain}
+ #demos .lp-demo{flex:0 0 88%;scroll-snap-align:start}
+ .lp .lp-swipe{display:block;margin:0 0 .7rem;color:var(--muted);font-size:.82rem}
+ .lp-sticky{display:flex;align-items:center;gap:.65rem;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line-2);box-shadow:0 -8px 24px rgba(0,0,0,.15);transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+ .lp-sticky.is-visible{transform:translateY(0);visibility:visible}
+ .lp-sticky a{flex:1;width:100%;box-sizing:border-box}
+}
+@media(prefers-reduced-motion:reduce){.lp-sticky{transition:none}}
+@media print{.lp-sticky{display:none!important}}
+
+@media(max-width:900px){
+ .lp-contact-grid{display:flex;flex-direction:column;gap:1.25rem}
+ .lp-contact-copy{display:contents}
+ .lp-contact-intro{order:1}
+ .lp-form{order:2;width:100%;box-sizing:border-box}
+ .lp-contact-extra{order:3}
+ .lp-contact-intro h2{font-size:1.8rem}
+}
+@media(max-width:600px){
+ .lp a.lp-concept{grid-template-columns:1fr}
+ .lp-concept img{aspect-ratio:2/1}
+}
+
+@media(min-width:901px){
+ .lp-contact-intro{grid-column:1;grid-row:1;align-self:start}
+ .lp-contact-extra{grid-column:1;grid-row:2;align-self:start}
+ .lp-contact-grid>.lp-form{grid-column:2;grid-row:1 / span 2}
+ .lp-contact-grid{row-gap:0;align-content:start;grid-template-rows:auto 1fr}
+ .lp-contact-grid::after{content:"";grid-column:1;grid-row:3}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 """
 
@@ -376,15 +473,67 @@ def image(slug, eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<img src="{src}" width="800" height="500" alt="Demo website for {E(d[0])}, a fictional business" {load} decoding="async">'
 
+
+CONCEPTS = {
+ "ned": ("Ned Kavanagh's Garage Ltd", "Garage · Enniscorthy, Ireland", "ned-kavanaghs-garage", "An English-language concept with servicing and recovery details, location and a call button."),
+ "joy": ("Joy Foods Ltd", "Gluten-free bakery · Ardee, Ireland", "joy-foods", "An English-language concept introducing a bakery, its location and ways to get in touch."),
+ "beautify": ("Beautify Salon", "Beauty salon · Stillorgan, Ireland", "beautify-salon", "An English-language concept presenting treatments, location and booking enquiries."),
+ "solar": ("Solar Supply Limited", "Solar and electrical installation · Dublin, Ireland", "solar-supply", "An English-language concept explaining installation services and how to request information."),
+}
+PAGE_CONCEPT = {"global":"ned","uk":"beautify","ireland":"ned","food":"joy","trades":"solar","salons":"beautify"}
+
+HERO_COPY = {
+ "global": f"We build mobile-first websites that show what your business does and make it easy to get in touch. From {V}, with a free written quote before any work starts.",
+ "uk": f"New websites and replacements for outdated ones, for businesses across the UK. From {V}, built remotely by email, with a free written quote first.",
+ "ireland": f"A mobile-first website for your café, salon, shop or service business in Ireland. From {V}, with a free written quote and no compulsory subscription.",
+ "food": f"Show guests your menu, opening hours and directions on a website made for their phone. For independent restaurants and cafés, from {V}, with a free written quote first.",
+ "trades": f"Show customers what you do, where you work and how to reach you. Mobile-first websites for trade businesses from {V}, with a free written quote first.",
+ "salons": f"Show your services, prices and opening hours on a website made for phones, and link to the booking tool you already use. From {V}, with a free written quote first.",
+}
+
+def asset(path):
+    if args.publish:
+        return "/" + path
+    return datauri(path, "image/svg+xml" if path.endswith(".svg") else "image/jpeg")
+
+def concept(p):
+    name, kind, slug, desc = CONCEPTS[PAGE_CONCEPT[p["key"]]]
+    return (f'<a class="lp-card lp-concept" rel="nofollow" href="{SITE}/preview/{slug}/">'
+            f'<img src="{asset("img/landing-en/"+slug+".svg")}" width="800" height="500" loading="lazy" decoding="async" alt="Concept website sketch for {E(name)}">'
+            f'<div class="lp-concept-body"><p class="lp-tag">Concept – not a client project · {E(kind)}</p>'
+            f'<h3>{E(name)}</h3><p>{E(desc)} This is an uncommissioned sketch, not the business\'s official website.</p>'
+            f'<span class="lp-more">View concept →</span></div></a>')
+
 def contact(pkg=None):
-    return SITE + "/websites/" + (f"?pacote={pkg}" if pkg else "") + "#contacto"
+    return "#contact"
 
 def render(p):
     url = SITE + path_of(p)
     d = DEMOS[p["hero"]]
     subject = "Website enquiry – " + p["label"]
+    included = (
+        "What is included in the price?",
+        f"Every website package includes a mobile-first design, one main contact action, technical SEO, basic legal pages, a check of your Google profile details and hosting with HTTPS for the first year. "
+        f"Vitrine is a one-page site with two revision rounds; Atelier has up to five pages and two revision rounds; Maison has up to eight pages in two languages and three revision rounds. "
+        f"Domain registry fees are separate. Shops, booking systems, member areas and other extras are not included and are quoted before work starts. Care at {C} per month is optional."
+    )
+    original = list(p["faqs"])
+    timeline = next(x for x in original if x[0].startswith("How long"))
+    payment_combined = (
+        "When and how do I pay?",
+        "You receive a written quote first and pay after you approve the website. There is no deposit. We hand over access and files once payment is received. "
+        + PAY + (" UK businesses should check with their bank about conversion or transfer fees." if p["key"] == "uk" else "")
+    )
+    visible_faqs = [original[0], included, timeline, payment_combined]
+    used = {q for q, _ in original[:1]} | {timeline[0], COMMON["pay"][0], "How do I pay?", "Which currency will I be quoted in, and how do I pay?"}
+    more_faqs = [x for x in original if x[0] not in used]
+    if not any(q == COMMON["b2b"][0] for q, _ in more_faqs):
+        more_faqs.append(COMMON["b2b"])
+    p = dict(p, faqs=visible_faqs + more_faqs)
     from urllib.parse import quote
-    mailto = f"mailto:{EMAIL}?subject={quote(subject)}"
+    email_country = {"uk":"United Kingdom","ireland":"Ireland"}.get(p["key"], "")
+    email_body = "Hello Desire Agency,\n\nI'd like a written quote for my business.\n\nBusiness name and what you do:\nCountry and town: " + email_country + "\nCurrent website (if any):\nWhat I need:\n"
+    mailto = f"mailto:{EMAIL}?subject={quote(subject)}&body={quote(email_body)}"
     faq_schema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
         {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p["faqs"]]}
     crumbs = [(PAGES[0]["label"], SITE + "/en/")]
@@ -395,7 +544,7 @@ def render(p):
     area = {"uk":{"@type":"Country","name":"United Kingdom"},"ireland":{"@type":"Country","name":"Ireland"}}.get(p["key"])
     service = {"@context":"https://schema.org","@type":"Service","name":p["h1"],"serviceType":"Website design for businesses",
                "description":p["desc"],"url":url,
-               "provider":{"@type":"Organization","name":"Desire Agency","url":SITE+"/"},
+               "provider":{"@type":"Organization","name":"Desire Agency","url":SITE+"/","email":EMAIL,"founder":{"@type":"Person","name":"Saveliy Soroka"},"address":{"@type":"PostalAddress","addressLocality":"Lisbon","addressCountry":"PT"}},
                "audience":{"@type":"BusinessAudience","audienceType":"Small businesses"},
                "offers":[{"@type":"Offer","name":n,"url":url+"#pricing",
                           "priceSpecification":{"@type":"PriceSpecification","minPrice":num(n),"priceCurrency":"EUR"}}
@@ -435,15 +584,33 @@ def render(p):
         badge = "A good starting point" if featured else typ
         amount = f'{E(price(n))}<small> / month</small>' if monthly else f'<small>from </small>{E(price(n))}'
         meta = "Cancel with 30 days’ notice" if monthly else f'{E(delivery)} · {E(revisions)} of revisions'.replace(" rounds of revisions"," revision rounds")
-        pricing += f'<article class="lp-card lp-price{" featured" if featured else ""}" id="pkg-{n.lower()}"><div class="lp-badge">{E(badge)}</div><h3>{E(n)}</h3><p class="lp-amount">{amount}</p><p>{E(typ if featured else summary)}</p><ul style="margin-top:1rem">' + "".join(f"<li>{E(f)}</li>" for f in features) + f'</ul><p class="lp-meta">{meta}</p><a class="lp-more" href="{contact(n)}">Ask about {E(n)} →</a></article>'
+        pricing += f'<article class="lp-card lp-price{" featured" if featured else ""}" id="pkg-{n.lower()}"><div class="lp-badge">{E(badge)}</div><h3>{E(n)}</h3><p class="lp-amount">{amount}</p><p>{E(typ if featured else summary)}</p><ul style="margin-top:1rem">' + "".join(f"<li>{E(f)}</li>" for f in features) + f'</ul><p class="lp-meta">{meta}</p><a class="lp-btn lp-secondary lp-package" data-package="{E(n)}" href="{contact(n)}">Ask about {E(n)} →</a></article>'
 
     related = "".join(f'<a class="lp-card" style="text-decoration:none" href="{link(p,t)}"><h3>{E(t["h1"])}</h3><span class="lp-more" style="margin-top:0">{E(t["label"])} →</span></a>' for t in PAGES if t is not p)
     footlinks = "".join(f'<li><a href="{link(p,t)}">{E(t["label"])}</a></li>' for t in PAGES)
-    faqs = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in p["faqs"])
+    faqs = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in visible_faqs)
+    faqs += '<details class="lp-faq-more"><summary>More questions</summary><div>' + "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in more_faqs) + '</div></details>'
     crumb = f'<nav class="lp-wrap lp-crumb" aria-label="Breadcrumb"><ol><li><a href="{SITE}/">Desire Agency</a></li>' + (f'<li><a href="{link(p,PAGES[0])}">International</a></li><li aria-current="page">{E(p["label"])}</li>' if p["slug"] else '<li aria-current="page">International</li>') + '</ol></nav>'
     robots = "index, follow" if args.publish else "noindex, nofollow"
     draft = "" if args.publish else '<div class="lp-draft">Draft for review — not published</div>'
     footer_logo = logo.replace('id="ng"','id="ng-footer"').replace('url(#ng)','url(#ng-footer)')
+
+    og_url = SITE + "/img/landing-en/og-" + (p['slug'] or 'worldwide') + ".svg"
+    og_alt = "Desire Agency – " + p['h1'] + ". Websites from " + V + ", no deposit."
+    package_options = '<option value="Not sure yet">Not sure yet</option>' + "".join(
+        '<option value="' + n + '">' + n + ' – ' + (price(n) + ' / month' if n == 'Care' else 'from ' + price(n)) + '</option>'
+        for n in ("Vitrine","Atelier","Maison","Care"))
+    utm_fields = "".join(
+        '<input type="hidden" name="' + k + '" value="' + (E("landing_"+p["market_slug"]) if k == "utm_content" else "") + '">'
+        for k in ("utm_source","utm_medium","utm_campaign","utm_content","utm_term"))
+    placeholder = {
+        "uk":"For example: I run a café in Bristol and need a website with our menu and opening hours.",
+        "ireland":"For example: I run a salon in Cork and would like to replace my outdated website.",
+        "food":"For example: We run a café and need our menu, opening hours and directions online.",
+        "trades":"For example: I'm a plumber and want customers to see my services and request quotes.",
+        "salons":"For example: I run a hair salon and need a website with prices and a link to my booking tool.",
+        "global":"For example: I run a small shop and need a new website. My business is based in…"
+    }[p["key"]]
 
     return f"""<!DOCTYPE html>
 <html lang="{p['lang']}" data-theme="dark">
@@ -462,12 +629,19 @@ def render(p):
 <meta property="og:title" content="{E(p['title'])}">
 <meta property="og:description" content="{E(p['desc'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/img/og.png">
+<meta property="og:image" content="{og_url}">
+<meta property="og:image:secure_url" content="{og_url}">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{E(og_alt)}">
 <meta property="og:locale" content="{p['locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(p['title'])}">
 <meta name="twitter:description" content="{E(p['desc'])}">
-<meta name="twitter:image" content="{SITE}/img/og.png">
+<meta name="twitter:image" content="{og_url}">
+<meta name="twitter:image:alt" content="{E(og_alt)}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 {styles}
 {schemas}
@@ -477,7 +651,7 @@ def render(p):
 {draft}
 <header class="lp-header"><div class="lp-wrap">
 <a class="lp-brand" href="{link(p,PAGES[0])}">{logo}<span>Desire Agency<small>Websites for small businesses</small></span></a>
-<nav class="lp-nav" aria-label="Main">{nav}<a class="lp-btn lp-primary" href="{contact()}">Get a written quote</a></nav>
+<nav class="lp-nav" aria-label="Main">{nav}<a class="lp-btn lp-primary" href="{contact()}">Get a free written quote</a></nav>
 <button class="lp-toggle" type="button" aria-label="Toggle light and dark theme">◐</button>
 </div></header>
 <main id="content">
@@ -487,10 +661,10 @@ def render(p):
 <div>
 <p class="lp-eyebrow">{E(p['eyebrow'])}</p>
 <h1 id="hero-title">{E(p['h1'])}</h1>
-<p class="lp-lede">{E(p['lede'])}</p>
-<div class="lp-actions"><a class="lp-btn lp-primary" href="{contact()}">Get a written quote →</a><a class="lp-btn lp-secondary" href="#demos">See demo websites</a></div>
+<p class="lp-lede">{E(HERO_COPY[p['key']])}</p>
+<div class="lp-actions"><a class="lp-btn lp-primary" id="hero-cta" href="{contact()}">Get a free written quote →</a><a class="lp-textlink" href="#demos">See demo websites</a></div>
 <ul class="lp-trust"><li>No deposit</li><li>You own your website</li><li>For businesses only</li></ul>
-<p class="lp-note">Desire Agency is a sole-proprietor web agency based in Portugal, working remotely with businesses.</p>
+<p class="lp-note lp-hero-note">Built by Saveliy Soroka, an independent web designer in Lisbon, Portugal. Everything by email. <a href="#about">Who is behind it</a></p>
 </div>
 <figure class="lp-visual" style="margin:0">
 <div class="lp-browser"><i></i><i></i><i></i><span>Demo – fictional business</span></div>
@@ -498,14 +672,22 @@ def render(p):
 <figcaption><span>{E(d[0])} · {E(d[1])}</span><a href="{SITE+d[2]}">Open demo →</a></figcaption>
 </figure>
 </section>
+<div class="lp-quick" aria-label="The offer at a glance">
+<div><strong>From {V}</strong><span>One-off price. No compulsory monthly subscription.</span></div>
+<div><strong>5–7 working days</strong><span>For a one-page website, starting with your complete briefing.</span></div>
+<div><strong>Pay after approval</strong><span>No deposit. Payment by SEPA bank transfer in euros.</span></div>
 </div>
+</div></div>
 
-<section class="lp-section" id="services"><div class="lp-wrap">
-<div class="lp-head"><p class="lp-eyebrow">What we build</p><h2>{E(p['section_h'])}</h2><p>{E(p['section_p'])}</p></div>
-<div class="lp-grid">{cards}</div>
+<section class="lp-section lp-alt" id="demos"><div class="lp-wrap">
+<div class="lp-head"><p class="lp-eyebrow">Explore the work</p><h2>Open a demo and try it on your phone</h2><p>These are clickable demonstration websites. Every business shown is fictional; the demos are not client projects.</p></div>
+<p class="lp-swipe">Swipe to see {len(p['demos'])} demo websites →</p>
+<div class="lp-grid{' lp-two' if len(p['demos'])==2 else ''}">{demo_cards}</div>
+{concept(p)}
+<div class="lp-demo-actions"><a class="lp-more" href="{SITE}/demos/en/">See all demo websites →</a><a class="lp-btn lp-primary" href="#contact">Request a quote for my business →</a></div>
 </div></section>
 
-<section class="lp-section lp-alt" id="pricing"><div class="lp-wrap">
+<section class="lp-section" id="pricing"><div class="lp-wrap">
 <div class="lp-head"><p class="lp-eyebrow">Packages and prices</p><h2>Business websites from {V}</h2><p>{E(p['pkg_p'])}</p></div>
 <div class="lp-grid lp-four">{pricing}</div>
 <p class="lp-note">All prices in euros. Prices are final. We are a Portuguese sole trader under the VAT exemption scheme (Art. 53 CIVA); for business clients outside Portugal, VAT is reverse-charged where applicable. Delivery times count from the complete briefing (texts, photos, logo and access), not from the first message.</p>
@@ -521,22 +703,12 @@ def render(p):
 </div>
 </div></section>
 
-<section class="lp-section" id="proof"><div class="lp-wrap">
-<div class="lp-head"><p class="lp-eyebrow">Measured on mobile</p><h2>The same shop content, two very different speed results</h2><p>On 6 December 2026, we compared two drafts for the same small shop using a local mobile Lighthouse test: a draft generated by Google Stitch and our own demo. Both drafts used the same shop content.</p></div>
-<div class="lp-proof">
-<article class="lp-card lp-score"><h3>Google Stitch draft</h3><div class="big">58<span style="font-size:1.3rem;letter-spacing:0">/100</span></div><p>Lighthouse mobile performance</p><div class="lp-bar" aria-hidden="true"><span style="width:58%"></span></div><dl><dt>Largest Contentful Paint (LCP)</dt><dd>8.4 s</dd></dl></article>
-<article class="lp-card lp-score ours"><h3>Our Desire Agency demo</h3><div class="big">98<span style="font-size:1.3rem;letter-spacing:0">/100</span></div><p>Lighthouse mobile performance</p><div class="lp-bar" aria-hidden="true"><span style="width:98%"></span></div><dl><dt>Largest Contentful Paint (LCP)</dt><dd>2.3 s</dd></dl></article>
-</div>
-<p class="lp-note">Lighthouse 12.8.2, mobile emulation, local test server. LCP measures when the largest visible content appears. This was an internal test of two drafts, not a before-and-after comparison of a live client website. Results vary by device, content and connection and are not a guarantee for every project.</p>
+<section class="lp-section lp-alt" id="services"><div class="lp-wrap">
+<div class="lp-head"><p class="lp-eyebrow">What we build</p><h2>{E(p['section_h'])}</h2><p>{E(p['section_p'])}</p></div>
+<div class="lp-grid">{cards}</div>
 </div></section>
 
-<section class="lp-section" id="demos"><div class="lp-wrap">
-<div class="lp-head"><p class="lp-eyebrow">Explore the work</p><h2>Open a demo and try it on your phone</h2><p>These are clickable demonstration websites. Every business shown is fictional; the demos are not client projects.</p></div>
-<div class="lp-grid{' lp-two' if len(p['demos'])==2 else ''}">{demo_cards}</div>
-<a class="lp-more" href="{SITE}/demos/en/">See all demo websites →</a>
-</div></section>
-
-<section class="lp-section lp-alt" id="process"><div class="lp-wrap">
+<section class="lp-section" id="process"><div class="lp-wrap">
 <div class="lp-head"><p class="lp-eyebrow">How it works</p><h2>From your first email to launch</h2><p>Everything happens in writing. No sales calls.</p></div>
 <ol class="lp-grid lp-four lp-steps">
 <li class="lp-card"><h3>Send your enquiry</h3><p>Tell us about your business through the contact form or by email. We reply with questions or a free written quote.</p></li>
@@ -546,27 +718,77 @@ def render(p):
 </ol>
 </div></section>
 
+<section class="lp-section lp-alt" id="about"><div class="lp-wrap lp-about">
+<div><p class="lp-eyebrow">Who you work with</p><h2>One person builds your website</h2>
+<p>I'm Saveliy Soroka. Desire Agency is my one-person business in Lisbon, Portugal. I design websites exclusively for businesses and work with you remotely, in writing, from the first enquiry to launch.</p></div>
+<article class="lp-card"><h3>Desire Agency</h3><address>Saveliy Soroka, sole proprietor<br>Av. Dom João II 36, 1998-017 Lisboa, Portugal<br><a href="{mailto}">{EMAIL}</a></address>
+<p class="lp-note"><a href="{SITE}/legal/">Legal notice</a> · <a href="{SITE}/privacy/">Privacy policy</a></p></article>
+</div></section>
+
 <section class="lp-section" id="faq"><div class="lp-wrap">
 <div class="lp-head"><p class="lp-eyebrow">FAQ</p><h2>Questions from business owners</h2></div>
 <div class="lp-faq">{faqs}</div>
 </div></section>
 
-<section class="lp-section lp-alt" id="related"><div class="lp-wrap">
+<div class="lp-wrap"><section class="lp-cta" id="contact" aria-labelledby="contact-title">
+<p class="lp-thanks" id="obrigado" role="status">Thank you – your enquiry was sent. We will reply by email.</p>
+<div class="lp-contact-grid">
+<div class="lp-contact-copy">
+<div class="lp-contact-intro">
+<p class="lp-eyebrow" style="color:#ff9cf0">Free written quote · Businesses only</p>
+<h2 id="contact-title">{E(p['cta'])}</h2>
+<p>{E(p['hint'])}</p>
+</div>
+</div>
+<form class="lp-form" id="enquiry-form" action="https://formsubmit.co/{EMAIL}" method="POST" accept-charset="UTF-8" aria-label="Request a written quote">
+<input type="hidden" name="_subject" value="New enquiry (EN) – Websites">
+<input type="hidden" name="_captcha" value="true">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="{url}?enviado=1#obrigado">
+<input type="hidden" id="origem" name="origem" value="en">
+<input type="hidden" name="landing_page" value="{url}">
+{utm_fields}
+<div class="lp-hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<div class="lp-form-row">
+<label>Your name<input type="text" name="name" autocomplete="name" maxlength="120" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="160" required></label>
+</div>
+<div class="lp-form-row">
+<label><span>Business name or website <small style="font-weight:400;color:var(--muted)">(optional)</small></span><input type="text" name="negocio" autocomplete="organization" maxlength="200"></label>
+<label>Package<select name="pacote" id="enquiry-package">{package_options}</select></label>
+</div>
+<label>About your business<textarea name="message" maxlength="3000" rows="4" required placeholder="{E(placeholder)}"></textarea></label>
+<p>For business enquiries only. We use your details only to answer your enquiry. FormSubmit delivers this form to our inbox and will ask you to complete a short spam check. This site stores none of your details. Campaign information from your visit, if any, is sent with the form. <a href="{SITE}/privacy/">Privacy policy</a></p>
+<button type="submit">Send enquiry for a free quote →</button>
+</form>
+<div class="lp-contact-copy lp-contact-extra">
+<ul><li>No obligation and no sales calls</li><li>Written quote before any work starts</li><li>No deposit – pay after you approve the website</li></ul>
+<p style="margin-bottom:.4rem">Prefer email? Write to us directly:</p>
+<div class="lp-email-row"><a class="lp-email" href="{mailto}">{EMAIL}</a><button class="lp-copy" type="button" hidden>Copy email</button></div>
+<p class="lp-copy-status" role="status" aria-live="polite" style="font-size:.82rem;margin:.4rem 0 0"></p>
+<p style="margin-top:1.2rem;font-size:.9rem">If you received an email from us, you can also reply directly to that email.</p>
+</div>
+
+</div>
+</section></div>
+
+<section class="lp-section lp-alt" id="proof"><div class="lp-wrap">
+<div class="lp-head"><p class="lp-eyebrow">Measured on mobile</p><h2>The same shop content, two very different speed results</h2><p>On 6 December 2026, we compared two drafts for the same small shop using a local mobile Lighthouse test: a draft generated by Google Stitch and our own demo. Both drafts used the same shop content.</p></div>
+<div class="lp-proof">
+<article class="lp-card lp-score"><h3>Google Stitch draft</h3><div class="big">58<span style="font-size:1.3rem;letter-spacing:0">/100</span></div><p>Lighthouse mobile performance</p><div class="lp-bar" aria-hidden="true"><span style="width:58%"></span></div><dl><dt>Largest Contentful Paint (LCP)</dt><dd>8.4 s</dd></dl></article>
+<article class="lp-card lp-score ours"><h3>Our Desire Agency demo</h3><div class="big">98<span style="font-size:1.3rem;letter-spacing:0">/100</span></div><p>Lighthouse mobile performance</p><div class="lp-bar" aria-hidden="true"><span style="width:98%"></span></div><dl><dt>Largest Contentful Paint (LCP)</dt><dd>2.3 s</dd></dl></article>
+</div>
+<p class="lp-note">Lighthouse 12.8.2, mobile emulation, local test server. LCP measures when the largest visible content appears. This was an internal test of two drafts, not a before-and-after comparison of a live client website. Results vary by device, content and connection and are not a guarantee for every project.</p>
+</div></section>
+
+<section class="lp-section" id="related"><div class="lp-wrap">
 <div class="lp-head"><p class="lp-eyebrow">Markets and industries</p><h2>Find the website that fits your business</h2></div>
 <div class="lp-grid">{related}</div>
 </div></section>
-
-<div class="lp-wrap"><section class="lp-cta" id="contact" aria-labelledby="contact-title">
-<p class="lp-eyebrow" style="color:#ff9cf0">Free written quote · Businesses only</p>
-<h2 id="contact-title">{E(p['cta'])}</h2>
-<p>{E(p['hint'])} We reply by email with questions or a written quote. No obligation and no sales calls.</p>
-<div class="lp-actions"><a class="lp-btn lp-primary" href="{contact()}">Use the enquiry form →</a><a class="lp-btn lp-secondary" href="{mailto}">Email us</a></div>
-<p style="margin-top:1.2rem;font-size:.9rem">{EMAIL} · <a style="color:#fff" href="{SITE}/privacy/">Privacy policy</a></p>
-</section></div>
 </main>
 <footer class="lp-foot"><div class="lp-wrap">
 <div class="lp-foot-grid">
-<div><a class="lp-brand" href="{link(p,PAGES[0])}">{footer_logo}<span>Desire Agency</span></a><p>Websites exclusively for businesses. Run by Saveliy Soroka, sole proprietor based in Portugal.</p></div>
+<div><a class="lp-brand" href="{link(p,PAGES[0])}">{footer_logo}<span>Desire Agency</span></a><p>Websites exclusively for businesses. Run by Saveliy Soroka, sole proprietor.</p><p>Av. Dom João II 36, 1998-017 Lisboa, Portugal<br><a href="{mailto}">{EMAIL}</a></p></div>
 <div><h3>International websites</h3><ul>{footlinks}</ul></div>
 <div><h3>Desire Agency</h3><ul>
 <li><a href="{SITE}/websites/">All website packages</a></li>
@@ -577,6 +799,51 @@ def render(p):
 </div>
 <div class="lp-bottom"><span>© {__import__('datetime').date.today().year} Desire Agency</span><a href="{SITE}/legal/">Legal notice</a><a href="{SITE}/privacy/">Privacy policy</a><span>No cookies, no tracking.</span></div>
 </div></footer>
+<nav class="lp-sticky" id="mobile-cta" aria-label="Quick enquiry"><a class="lp-btn lp-primary" href="#contact">Get a free written quote →</a></nav>
+<script>
+(function(){{
+ var form=document.getElementById('enquiry-form');
+ var select=document.getElementById('enquiry-package');
+ var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+ var q=new URLSearchParams(location.search), vals={{}};
+ keys.forEach(function(k){{
+   var v=q.has(k)?q.get(k):'';
+   if(!v){{try{{v=sessionStorage.getItem(k)||''}}catch(e){{v=''}}}}
+   v=String(v||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,100);
+   if(v&&q.has(k)){{try{{sessionStorage.setItem(k,v)}}catch(e){{}}}}
+   vals[k]=v;
+ }});
+ if(!vals.utm_content)vals.utm_content='landing_{p['market_slug']}';
+ keys.forEach(function(k){{var el=form.querySelector('input[name="'+k+'"]');if(el)el.value=vals[k];}});
+ var origin=keys.slice(0,4).filter(function(k){{return vals[k]}}).map(function(k){{return k+'='+vals[k]}}).join('&');
+ form.querySelector('#origem').value='en'+(origin?' | '+origin:'');
+ function choose(v){{for(var i=0;i<select.options.length;i++){{if(select.options[i].value===v)select.selectedIndex=i;}}}}
+ choose(q.get('pacote'));
+ document.querySelectorAll('[data-package]').forEach(function(a){{a.addEventListener('click',function(){{choose(a.getAttribute('data-package'));}});}});
+ if(q.get('enviado')==='1')document.getElementById('obrigado').classList.add('is-visible');
+ var copy=document.querySelector('.lp-copy');
+ if(copy&&navigator.clipboard&&window.isSecureContext){{
+   copy.hidden=false;
+   copy.addEventListener('click',function(){{
+     navigator.clipboard.writeText('{EMAIL}').then(function(){{document.querySelector('.lp-copy-status').textContent='Email address copied.';}},function(){{document.querySelector('.lp-copy-status').textContent='Select the email address above to copy it.';}});
+   }});
+ }}
+ var bar=document.getElementById('mobile-cta'), hero=document.getElementById('hero-cta'), contact=document.getElementById('contact');
+ function updateBar(){{
+   var h=hero.getBoundingClientRect(), c=contact.getBoundingClientRect();
+   var atContact=c.bottom>0&&c.top<window.innerHeight;
+   var below=c.bottom<=0;
+   var editing=document.activeElement&&form.contains(document.activeElement);
+   bar.classList.toggle('is-visible',h.bottom<0&&!atContact&&!below&&!editing);
+ }}
+ window.addEventListener('scroll',updateBar,{{passive:true}});
+ window.addEventListener('resize',updateBar);
+ document.addEventListener('focusin',updateBar);
+ document.addEventListener('focusout',function(){{setTimeout(updateBar,0)}});
+ updateBar();
+}})();
+</script>
+
 <script>
 document.querySelector('.lp-toggle').addEventListener('click',function(){{
  var root=document.documentElement, t=root.getAttribute('data-theme')==='dark'?'light':'dark';

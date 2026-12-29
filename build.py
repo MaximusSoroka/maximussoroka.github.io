@@ -2240,7 +2240,7 @@ LEGAL = {
             "Privacy: this is a static website. We do not use cookies, tracking pixels or analytics, "
             "and we do not collect personal data through this site, except the optional contact form described below. The directory search runs only in your browser. "
             "Links to vendor sites lead directly to those providers. "
-            "Exception: if you use the contact form on the Websites pages, your name, email and message are delivered to our inbox by FormSubmit (formsubmit.co). "
+            "Exception: if you use the contact form on the Websites pages or the English landing pages under /en/, your name, email and message are delivered to our inbox by FormSubmit (formsubmit.co). "
             "We use them only to answer your enquiry."
         ),
     },
