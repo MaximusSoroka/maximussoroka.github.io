@@ -211,3 +211,8 @@ html:has(body.lp){scroll-padding-bottom:5rem}
  .lp-contact-grid::after{content:"";grid-column:1;grid-row:3}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.lp-featured{margin-top:1.5rem}
+@media(max-width:600px){
+ #demos .lp-featured{margin-top:0}
+ .lp .lp-featured-swipe{margin-top:1.5rem}
+}

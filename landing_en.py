@@ -451,6 +451,11 @@ html:has(body.lp){scroll-padding-bottom:5rem}
  .lp-contact-grid::after{content:"";grid-column:1;grid-row:3}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.lp-featured{margin-top:1.5rem}
+@media(max-width:600px){
+ #demos .lp-featured{margin-top:0}
+ .lp .lp-featured-swipe{margin-top:1.5rem}
+}
 """
 
 source = (REPO / "index.html").read_text(encoding="utf-8")
@@ -474,13 +479,18 @@ def image(slug, eager=False):
     return f'<img src="{src}" width="800" height="500" alt="Demo website for {E(d[0])}, a fictional business" {load} decoding="async">'
 
 
-CONCEPTS = {
- 'ned': ('Example Garage', 'Garage · Fictional business', 'concept-garage', 'An English-language concept with servicing and recovery details, location and a call button.'),
- 'joy': ('Example Bakery', 'Gluten-free bakery · Fictional business', 'concept-bakery', 'An English-language concept introducing a bakery, its location and ways to get in touch.'),
- 'beautify': ('Example Beauty', 'Beauty salon · Fictional business', 'concept-beauty', 'An English-language concept presenting treatments, location and booking enquiries.'),
- 'solar': ('Example Solar', 'Solar and electrical installation · Fictional business', 'concept-solar', 'An English-language concept explaining installation services and how to request information.'),
-}
-PAGE_CONCEPT = {"global":"ned","uk":"beautify","ireland":"ned","food":"joy","trades":"solar","salons":"beautify"}
+CONCEPTS = {'cafe-dublin-demo': ('Sorrel & Steam', 'Café · Dublin', 'Menu highlights, opening hours, directions and a demonstration contact form.'),
+ 'plumber-manchester-demo': ('Gable & Gasket Plumbing',
+                             'Plumbing · Manchester',
+                             'Emergency information, plumbing services, service areas and a demonstration call-back form.'),
+ 'hair-salon-cork-demo': ('Thistle & Shear', 'Hair salon · Cork', 'Hair services with prices, opening hours and a demonstration booking request.'),
+ 'restaurant-london-demo': ('Hearth & Juniper', 'Restaurant · London', 'Seasonal menu, private dining, opening hours and a demonstration table request.')}
+PAGE_CONCEPT = {'global': ['cafe-dublin-demo', 'plumber-manchester-demo', 'hair-salon-cork-demo', 'restaurant-london-demo'],
+ 'uk': ['restaurant-london-demo', 'plumber-manchester-demo'],
+ 'ireland': ['cafe-dublin-demo', 'hair-salon-cork-demo'],
+ 'food': ['cafe-dublin-demo', 'restaurant-london-demo'],
+ 'trades': ['plumber-manchester-demo'],
+ 'salons': ['hair-salon-cork-demo']}
 
 HERO_COPY = {
  "global": f"We build mobile-first websites that show what your business does and make it easy to get in touch. From {V}, with a free written quote before any work starts.",
@@ -497,12 +507,19 @@ def asset(path):
     return datauri(path, "image/svg+xml" if path.endswith(".svg") else "image/jpeg")
 
 def concept(p):
-    name, kind, slug, desc = CONCEPTS[PAGE_CONCEPT[p["key"]]]
-    return (f'<a class="lp-card lp-concept" rel="nofollow" href="{SITE}/demos/{slug}/">'
-            f'<img src="{asset("img/landing-en/"+slug+".svg")}" width="800" height="500" loading="lazy" decoding="async" alt="Concept website sketch for {E(name)}">'
-            f'<div class="lp-concept-body"><p class="lp-tag">Concept – not a client project · {E(kind)}</p>'
-            f'<h3>{E(name)}</h3><p>{E(desc)} This is a demo for a fictional business.</p>'
-            f'<span class="lp-more">View concept →</span></div></a>')
+    selected = PAGE_CONCEPT[p["key"]]
+    cards = []
+    for slug in selected:
+        name, kind, desc = CONCEPTS[slug]
+        img = (f'<img src="{asset("img/landing-en/"+slug+".svg")}" width="800" height="500" loading="lazy" decoding="async" '
+               f'alt="Demo website for {E(name)}, a fictional business">')
+        info = (f'<p class="lp-tag">Demo – fictional business · {E(kind)}</p>'
+                f'<h3>{E(name)}</h3><p>{E(desc)}</p><span class="lp-more">Open demo →</span>')
+        if len(selected) == 1:
+            return f'<a class="lp-card lp-concept" rel="nofollow" href="{SITE}/demo/{slug}/">{img}<div class="lp-concept-body">{info}</div></a>'
+        cards.append(f'<a class="lp-card lp-demo" rel="nofollow" href="{SITE}/demo/{slug}/">{img}<div class="lp-demo-body">{info}</div></a>')
+    cls = "lp-two" if len(selected) == 2 else "lp-four"
+    return f'<p class="lp-swipe lp-featured-swipe">Swipe to see {len(selected)} more demo websites →</p><div class="lp-grid {cls} lp-featured">{"".join(cards)}</div>'
 
 def contact(pkg=None):
     return "#contact"
