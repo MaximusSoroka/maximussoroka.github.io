@@ -291,6 +291,8 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
                 frm = T3(lang, "from €390", "ab 390 €", "desde 390 €")
                 nav.append(f'<a class="nav-hot" href="{href}"{cur}>{esc(label)} <small>{frm}</small></a>')
             nav.append(f'<a href="{paths["demos"]}">{esc(SHOWCASE[lang]["nav"])}</a>')
+            if lang == "en":
+                nav.append('<a href="/en/">International</a>')
             continue
         nav.append(f'<a href="{href}"{cur}>{esc(label)}</a>')
     wrap = "wrap-narrow" if page in ("n8n", "legal", "templates") else "wrap"
@@ -400,6 +402,7 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
             <li><a href="{paths['templates']}">{esc(NAV[lang][3][1])}</a></li>
             <li><a href="{paths['directory']}">{esc(NAV[lang][4][1])}</a></li>
             <li><a href="{paths['legal']}">{T3(lang, "Legal notice / Impressum", "Impressum / Kontakt", "Aviso legal / Impressum")}</a></li>{foot_langs}
+            {"".join(f'<li><a href="{p}" lang="en">{t}</a></li>' for p, t in [("/en/", "International websites (EN)"), ("/en/uk/", "UK businesses (EN)"), ("/en/ireland/", "Ireland (EN)"), ("/en/restaurants-cafes/", "Restaurants & cafés worldwide (EN)"), ("/en/tradesmen/", "Tradespeople worldwide (EN)"), ("/en/salons/", "Salons worldwide (EN)")])}
             <li><a href="{root}{"pt/privacidade/" if lang == "pt" else "privacy/"}">{T3(lang, "Privacy policy", "Datenschutz", "Política de privacidade")}</a></li>
           </ul>
         </div>
@@ -2706,6 +2709,7 @@ This is a static site with no cookies, tracking or analytics.
 - Legal notice / Impressum: [EN]({U("en", "legal")}) · [DE]({U("de", "legal")}) · [PT]({U("pt", "legal")}). Operator, address, contact, advertising note, and privacy (static site, no cookies or tracking).
 - Demos: [PT]({SITE_URL}/demos/) · [EN]({SITE_URL}/demos/en/) · [DE]({SITE_URL}/demos/de/). Six example sites for fictional small businesses (Lisbon barbearia, bilingual tasca, Christmas campaign tasca, sapateiro; Dublin café; Bristol handyman), clearly labelled as demos.
 {verticals.llms_lines(SITE_URL)}
+- International websites (EN): [Worldwide]({SITE_URL}/en/) · [UK]({SITE_URL}/en/uk/) · [Ireland]({SITE_URL}/en/ireland/) · [Restaurants & cafés]({SITE_URL}/en/restaurants-cafes/) · [Tradespeople]({SITE_URL}/en/tradesmen/) · [Salons]({SITE_URL}/en/salons/).
 - [Desire Agency newsletter]({SUBSCRIBE_URL}): Sign-up page for the free “build log” newsletter.
 - Guide (PT): [Site para restaurante em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-restaurante-em-lisboa/). European Portuguese guide for restaurants, tascas and cafés in Lisbon on what a restaurant website needs: opening hours, address and phone at the top, menu in text instead of a photo or PDF, a clear way to reserve or ask, real lightweight photos, map and directions, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, ready in 5–7 working days after a complete briefing, plus a short checklist before launch.
 - Guide (EN): [Small business website in Lisbon: what it actually needs]({SITE_URL}/guides/small-business-website-lisbon/). English guide for small businesses in Lisbon on what a local website needs: it must work on a phone first, match the Google Business Profile (name, address, hours, phone), say clearly what you do and what it costs, use the right language(s), give one obvious next step, and stay simple and owned by you. Prices and delivery time: Vitrine one-page site from €390, ready in 5–7 working days after a complete briefing; Atelier from €750, 10–14 working days; final prices, payment after you approve the site, no deposit; plus a pre-launch checklist and links to fictional demo sites.
@@ -2738,6 +2742,29 @@ This is a static site with no cookies, tracking or analytics.
     write(ROOT / "llms.txt", text_out)
 
 
+
+def add_landing_en_context_links() -> None:
+    """Add idempotent links from existing English pages to the international pages."""
+    additions = {
+        "index.html": [("/en/", "Websites for businesses worldwide"), ("/en/uk/", "UK small businesses"), ("/en/ireland/", "Irish small businesses")],
+        "websites/index.html": [("/en/", "Remote website design for businesses worldwide"), ("/en/tradesmen/", "Websites for tradespeople")],
+        "restaurants/index.html": [("/en/restaurants-cafes/", "Restaurant and café websites outside Lisbon")],
+        "barbershops/index.html": [("/en/salons/", "Salon and barbershop websites outside Lisbon")],
+    }
+    for filename, links in additions.items():
+        p = ROOT / filename
+        if not p.exists():
+            continue
+        doc = p.read_text(encoding="utf-8")
+        if "<!-- landing-en-links -->" in doc:
+            continue
+        block = '<!-- landing-en-links --><nav class="wrap" aria-label="International websites" style="padding-block:1.5rem"><p>' + " · ".join(
+            f'<a href="{href}">{label}</a>' for href, label in links
+        ) + '</p></nav>\n'
+        if "</main>" in doc:
+            doc = doc.replace("</main>", block + "</main>", 1)
+            write(p, doc)
+
 def write_sitemap() -> None:
     prio = {"home": ("1.0", "weekly"), "websites": ("0.9", "weekly"), "n8n": ("0.8", "weekly"),
             "templates": ("0.7", "weekly"), "directory": ("0.8", "weekly"), "legal": ("0.5", "yearly")}
@@ -2757,6 +2784,9 @@ def write_sitemap() -> None:
     lm = {p: d for p, _pr, _fr, d in seo.sitemap_entries()}
     lm.update({p: d for p, _pr, _fr, d in verticals.sitemap_entries()})
     paths += [(p, pr, fr) for p, pr, fr, _d in seo.sitemap_entries() + verticals.sitemap_entries()]
+    for landing_path in ("/en/", "/en/uk/", "/en/ireland/", "/en/restaurants-cafes/", "/en/tradesmen/", "/en/salons/"):
+        paths.append((landing_path, "0.8", "monthly"))
+        lm[landing_path] = __import__("datetime").date.today().isoformat()
     urls = []
     for path, pr, freq in paths:
         urls.append(
@@ -2829,6 +2859,10 @@ def build() -> None:
     import preview as _preview  # noindex lead drafts; deliberately not in sitemap/llms/nav
     for rel_path, html_doc in _preview.pages(SITE_URL).items():
         write(ROOT / rel_path, html_doc)
+    # LANDING_EN_INTEGRATION
+    import subprocess, sys
+    subprocess.run([sys.executable, str(ROOT / "landing_en.py"), "--repo", str(ROOT), "--publish"], check=True)
+    add_landing_en_context_links()
     write_public_tools_json()
     write_llms_txt()
     write_sitemap()
