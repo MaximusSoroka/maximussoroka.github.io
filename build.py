@@ -408,7 +408,7 @@ def shell(lang: str, page: str, depth: int, title: str, description: str, body: 
         </div>
         <div class="footer-col">
           <h3>{T3(lang, "Guides", "Ratgeber", "Guias")}</h3>
-          <ul>{footer_guides(root)}
+          <ul>{footer_guides(root, page)}
           </ul>{verticals.footer_industry(lang, root)}
         </div>
         <div class="footer-col">
@@ -1644,6 +1644,7 @@ GUIDES = [
     ("pt", "/pt/guias/site-para-alojamento-local-em-lisboa/", "Site para alojamento local em Lisboa: o que deve ter"),
     ("pt", "/pt/guias/quanto-custa-um-site-em-portugal/", "Quanto custa um site em Portugal: preços em 2026"),
     ("pt", "/pt/guias/empresas-de-criacao-de-websites/", "Empresas de criação de websites: como comparar propostas"),
+    ("pt", "/pt/guias/criacao-de-websites/", "Criação de websites: do briefing ao lançamento"),
     ("en", "/guides/small-business-website-lisbon/", "Small business website in Lisbon: what it actually needs"),
     ("en", "/guides/website-for-florist-lisbon/", "Website for a florist in Lisbon: what it actually needs"),
     ("en", "/guides/website-for-hair-salon-lisbon/", "Website for a hair salon in Lisbon: what it actually needs"),
@@ -1655,9 +1656,10 @@ GUIDES = [
 ]
 
 
-def footer_guides(root: str) -> str:
+def footer_guides(root: str, page: str = "") -> str:
     return "".join(f'\n            <li><a href="{root}{p.lstrip("/")}" hreflang="{"pt-PT" if l == "pt" else "en"}">{esc(title.split(":")[0])} ({l.upper()})</a></li>'
-                   for l, p, title in GUIDES)
+                   for l, p, title in GUIDES
+                   if not (page == "websites" and p == "/pt/guias/criacao-de-websites/"))
 
 
 HOME2 = {
@@ -2721,6 +2723,7 @@ This is a static site with no cookies, tracking or analytics.
 - Guide (PT): [Site para alojamento local em Lisboa: o que deve ter]({SITE_URL}/pt/guias/site-para-alojamento-local-em-lisboa/). European Portuguese guide for short-term rental (alojamento local) hosts in Lisbon on why a direct website helps alongside booking platforms, real light photos in a logical order, what is included, neighbourhood and transport, one clear way to request a booking, check-in and house rules, Portuguese and English, trust and legal information to confirm with the competent authority, what can wait, and prices and delivery time (Vitrine from €390, Atelier from €750, Maison from €1,190; final prices, no VAT charged under Art. 53 CIVA).
 - Guide (PT): [Quanto custa um site em Portugal em 2026]({SITE_URL}/pt/guias/quanto-custa-um-site-em-portugal/). European Portuguese guide on what a website costs in Portugal and Lisbon in 2026: price ranges published by Portuguese freelancers and agencies (self-reported), what makes the price go up or down, costs after launch (domain, hosting, maintenance), buying versus renting a site, VAT, questions to ask before accepting a quote, and our own prices (Vitrine from €390, Atelier from €750, Maison from €1,190; final prices, no VAT charged under Art. 53 CIVA).
 - Guide (PT): [Empresas de criação de websites em Portugal: como comparar propostas]({SITE_URL}/pt/guias/empresas-de-criacao-de-websites/). European Portuguese guide on how to compare web design agencies and freelancers in Portugal and Lisbon: portfolio mobile checks, domain and file ownership, fixed quotes and VAT, technical and local SEO basics, warning signs, and Desire Agency's public packages.
+- Guide (PT): [Criação de websites em Portugal: do briefing ao lançamento]({SITE_URL}/pt/guias/criacao-de-websites/). European Portuguese guide for small businesses in Portugal on the stages of creating a website: preparing content, domain and access, reviewing, launching and maintaining the site.
 - Guide (EN): [Website for a restaurant in Lisbon: what it actually needs]({SITE_URL}/guides/website-for-restaurant-lisbon/). English guide for restaurants, tascas and cafés in Lisbon on what a restaurant website needs: opening hours, address and phone at the top matching the Google Business Profile, the menu as text with prices, one clear way to book a table, real light photos, map and directions, an English version for international guests, and what can wait. Prices and delivery time: Vitrine one-page site from €390, Atelier from €750, Maison (two languages) from €1,190; final prices, no VAT charged under Art. 53 CIVA. Fictional demo sites linked.
 - Guide (EN): [How to choose a web design agency in Lisbon]({SITE_URL}/guides/choosing-a-web-design-agency-lisbon/). English guide for small business owners in Lisbon on choosing a web design agency: checking live portfolios on a phone, who owns the domain, hosting and logins, fixed price vs hourly rate, languages, Google Business Profile, mobile speed, maintenance and payment terms, plus questions to ask and warning signs. Desire Agency prices: Vitrine from €390, Atelier from €750, Maison from €1,190; final prices, no VAT charged under Art. 53 CIVA; payment after you approve the site.
 - Guide (EN): [Website design in Portugal: what a small business site should include]({SITE_URL}/guides/website-design-portugal/). English guide for small business owners in Portugal who search in English: what a local business website should include, phone-first layout, matching the Google Business Profile, languages, domain and file ownership, what can wait, and Desire Agency prices (Vitrine from €390, Atelier from €750, Maison from €1,190; final prices, no VAT charged under Art. 53 CIVA; payment after you approve the site). Fictional demo sites linked.

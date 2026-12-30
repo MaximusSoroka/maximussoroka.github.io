@@ -872,3 +872,73 @@ ARTICLES.append({
     "body": WEBSITE_DESIGN_PORTUGAL_BODY,
     "jsonld": True,
 })
+
+CRIACAO_DE_WEBSITES_BODY = """
+      <article>
+        <p class="eyebrow">Guia · Portugal</p>
+        <h1>Criação de websites para pequenos negócios em Portugal: do briefing ao lançamento</h1>
+        <p>Na criação de websites para um pequeno negócio, nem sempre é claro o que acontece depois da primeira conversa. Entre essa conversa e o dia em que o site fica online há várias decisões, e algumas delas cabem a si. Este guia percorre essas etapas pela ordem habitual, para um restaurante, uma loja, uma oficina ou um prestador de serviços em qualquer cidade de Portugal.</p>
+        <p>Se ainda está a escolher quem faz o trabalho, leia o nosso guia sobre <a href="{root}pt/guias/empresas-de-criacao-de-websites/">como comparar empresas de criação de websites</a>. Aqui, o tema é o próprio projeto: o que preparar, o que rever e o que confirmar antes e depois da publicação.</p>
+
+        <h2>1. Defina para que serve o site</h2>
+        <p>Comece por escrever uma frase que complete isto: «Quem visita o meu site deve…». Por exemplo: telefonar para marcar uma reparação, consultar a ementa antes de ir almoçar ou pedir um orçamento. Um site pode fazer várias coisas, mas ajuda ter uma ação principal.</p>
+        <p>Aproveite para anotar as perguntas que os clientes lhe fazem todas as semanas. «Estão abertos à segunda-feira?», «Deslocam-se a Cascais?», «Quanto custa este serviço?». Cada uma dessas perguntas é conteúdo para o site. As respostas que já dá ao telefone costumam ser melhores do que qualquer texto publicitário genérico.</p>
+
+        <h2>2. Reúna os materiais antes de começar</h2>
+        <p>Um projeto pode ficar à espera porque falta uma fotografia ou porque ninguém encontra os acessos ao domínio. Antes do arranque, junte numa só pasta:</p>
+        <ul>
+          <li>o nome do negócio, a morada, o telefone, o e-mail e o horário, exatamente como quer que apareçam;</li>
+          <li>a lista de serviços ou produtos, com preços ou com uma explicação de como o cliente pode pedir um preço;</li>
+          <li>fotografias reais do espaço, da equipa ou do trabalho, para as quais tenha autorização de utilização;</li>
+          <li>o logótipo, se existir, de preferência no ficheiro original;</li>
+          <li>a informação sobre o domínio e o perfil de empresa no Google, caso já existam.</li>
+        </ul>
+        <p>Não precisa de ser escritor. Umas notas simples, na sua maneira de falar, chegam para começar. Se enviar fotografias de pessoas, confirme antes que elas concordam com a publicação.</p>
+
+        <h2>3. Combine o âmbito por escrito</h2>
+        <p>Antes de se desenhar a primeira página, deve ficar escrito quantas páginas vão ser feitas, em que idiomas, que funções estão incluídas e quantas rondas de revisão existem. Registe também o que fica de fora. Uma loja online, um sistema de reservas ou uma área de cliente mudam bastante o trabalho.</p>
+        <p>Pergunte a partir de que momento começa a contar o prazo. Na Desire Agency, por exemplo, os prazos contam a partir do briefing completo, com textos, fotografias, logótipo e acessos, e não da primeira mensagem. Para comparar valores, consulte o guia <a href="{root}pt/guias/quanto-custa-um-site-em-portugal/">quanto custa um site em Portugal</a>.</p>
+
+        <h2>4. Escolha o domínio e organize os acessos</h2>
+        <p>Se ainda não tem domínio, escolha um nome fácil de dizer em voz alta e de escrever sem erros, próximo do nome do negócio. Registe-o em seu nome ou no da sua empresa e guarde os dados de acesso num local seguro. Se já tem um, confirme em que empresa está registado e quando tem de ser renovado.</p>
+        <p>Tenha especial cuidado se já utiliza um e-mail com esse domínio. Ao ligar o domínio a um site novo, as definições de e-mail têm de continuar intactas, caso contrário pode deixar de receber mensagens. Avise quem cria o site de que esse e-mail existe e teste o envio e a receção depois da alteração. Sempre que possível, dê a cada pessoa o seu próprio acesso em vez de partilhar palavras-passe pessoais.</p>
+
+        <h2>5. Organize a revisão da primeira versão</h2>
+        <p>Quando receber a primeira versão, abra-a primeiro no telemóvel. Leia a página como se nunca tivesse ouvido falar do negócio: percebe o que é oferecido, onde fica e como entrar em contacto?</p>
+        <p>Depois, verifique os factos linha a linha. Um horário errado ou um dígito trocado no telefone causa mais problemas do que uma cor de que não gosta muito. Se houver outras pessoas a participar na decisão, peça-lhes que enviem os comentários a uma só pessoa, que junta tudo numa lista. Assim evita mensagens contraditórias e aproveita melhor as rondas de revisão.</p>
+        <p>Comentários concretos são mais fáceis de aplicar. «O botão para telefonar devia aparecer logo no início» ajuda mais do que «não está bem». E, se estiver a substituir um site antigo, faça uma lista das páginas anteriores que ainda são partilhadas ou aparecem no Google, para combinar como tratar esses endereços.</p>
+
+        <h2>6. Faça o teste final antes de aprovar</h2>
+        <p>Antes de dar o site por concluído, experimente-o:</p>
+        <ul>
+          <li>carregue no número de telefone e no botão de WhatsApp e confirme o destino;</li>
+          <li>envie uma mensagem de teste pelo formulário e veja se chega à caixa de correio certa;</li>
+          <li>abra o mapa e confirme que a localização está correta;</li>
+          <li>veja se o endereço começa por https e se a ligação para o Google está atualizada;</li>
+          <li>confirme que existem as páginas legais e a informação sobre privacidade;</li>
+          <li>partilhe a ligação numa conversa privada para ver o título e a imagem que aparecem.</li>
+        </ul>
+        <p>O perfil de empresa no Google merece uma verificação própria. O nome, a morada, o horário e o telefone devem ser iguais aos do site. Encontra mais verificações na <a href="{root}pt/guias/checklist-site-lisboa/">checklist de site e SEO local</a>.</p>
+
+        <h2>7. Planeie o que acontece depois do lançamento</h2>
+        <p>Coloque a ligação para o site no perfil do Google, nas redes sociais e na assinatura de e-mail. Submeta o mapa do site (sitemap) na Google Search Console para ajudar o Google a encontrar as páginas. Isso não garante uma posição nos resultados, e pode demorar algum tempo até o site aparecer nas pesquisas.</p>
+        <p>Defina também quem atualiza o site quando muda um horário, quando fecha para férias ou quando acrescenta um serviço. Anote as datas de renovação do domínio e guarde uma cópia dos ficheiros.</p>
+
+        <h2>Como decorre a criação de websites na Desire Agency</h2>
+        <p>Trabalhamos por e-mail, a partir de Lisboa, e começamos por enviar um orçamento por escrito. O pacote Vitrine, de uma página num idioma, começa em 390 € e demora 5 a 7 dias úteis. O Atelier, até 5 páginas, começa em 750 € (10 a 14 dias úteis). O Maison, até 8 páginas em dois idiomas, começa em 1190 € (14 a 21 dias úteis).</p>
+        <p>Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA.</p>
+        <p>Não pedimos sinal: vê primeiro o site e o pagamento é feito após a aceitação pelo cliente. Os acessos e os ficheiros são entregues após a receção do pagamento. O domínio fica registado em seu nome; a taxa de registo é paga por si ou cobrada ao preço de custo.</p>
+        <p>Pode ver exemplos nos nossos <a href="{demos}">sites de demonstração</a>, que apresentam negócios fictícios. Para conhecer os pacotes ou pedir um orçamento, visite a nossa página de <a href="{websites}">criação de sites para pequenos negócios</a>.</p>
+      </article>
+"""
+
+ARTICLES.append({
+    "lang": "pt",
+    "slug": "criacao-de-websites",
+    "path": "/pt/guias/criacao-de-websites/",
+    "date": "2026-12-30",
+    "title": "Criação de websites em Portugal: do briefing ao lançamento",
+    "description": "Criação de websites para pequenos negócios em Portugal: que materiais preparar, como rever a primeira versão e o que verificar antes e depois do lançamento.",
+    "body": CRIACAO_DE_WEBSITES_BODY,
+    "jsonld": True,
+})
