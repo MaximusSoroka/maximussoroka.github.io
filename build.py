@@ -914,8 +914,8 @@ WEBSITES = {
         "not": "Not included: shops, booking systems, member areas, WordPress, logo design, photography, ad campaigns. Anything beyond the package is quoted before we start.",
         "example": "See our demo sites",
         "contact": "Questions first? Write to us",
-        "offer_title": "Introductory offer, until 31 December 2026",
-        "offer_body": "A one-page Vitrine site is ready in 5–7 working days after a complete briefing. Payment after you approve the site. Access and files are handed over once payment is received. No deposit. Until 31 December 2026, the first clients get 25% off our public website packages.",
+        "offer_title": "See it first, pay after approval",
+        "offer_body": "A one-page Vitrine site is ready in 5–7 working days after a complete briefing. You see the finished site first and pay only after you approve it. No deposit, no mandatory subscription. Access and files are handed over once payment is received; the files are yours and the domain is set up in your name.",
         "offer_cta": "Get a written quote",
     },
     "de": {
@@ -943,8 +943,8 @@ WEBSITES = {
         "not": "Nicht enthalten: Shops, Buchungssysteme, Mitgliederbereiche, WordPress, Logo-Design, Fotos, Werbekampagnen. Alles darüber hinaus bekommst du vorher als Angebot.",
         "example": "Unsere Demo-Websites ansehen",
         "contact": "Erst Fragen? Schreib uns",
-        "offer_title": "Startangebot, bis 31. Dezember 2026",
-        "offer_body": "Eine einseitige Vitrine-Website ist in 5–7 Werktagen nach vollständigem Briefing fertig. Zahlung erst nach deiner Abnahme, ohne Anzahlung. Zugänge und Dateien erhältst du nach Zahlungseingang. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.",
+        "offer_title": "Erst sehen, nach Abnahme zahlen",
+        "offer_body": "Eine einseitige Vitrine-Website ist in 5–7 Werktagen nach vollständigem Briefing fertig. Du siehst die fertige Website zuerst und zahlst erst nach deiner Abnahme. Keine Anzahlung, kein Pflicht-Abo. Zugänge und Dateien erhältst du nach Zahlungseingang; die Dateien gehören dir, die Domain läuft auf deinen Namen.",
         "offer_cta": "Schriftliches Angebot anfragen",
     },
     "pt": {
@@ -972,8 +972,8 @@ WEBSITES = {
         "not": "Não inclui: lojas online, sistemas de reservas, áreas de cliente, WordPress, design de logótipo, fotografia, campanhas de publicidade. Tudo o que vá além do pacote é orçamentado antes de começarmos.",
         "example": "Veja as nossas demos",
         "contact": "Tem dúvidas? Escreva-nos",
-        "offer_title": "Oferta de arranque, até 31 de dezembro de 2026",
-        "offer_body": "Um site Vitrine de uma página fica pronto em 5–7 dias úteis após um briefing completo. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
+        "offer_title": "Veja primeiro, pague após a aceitação",
+        "offer_body": "Um site Vitrine de uma página fica pronto em 5–7 dias úteis após um briefing completo. Vê primeiro o site acabado e só paga após a sua aceitação. Sem sinal e sem mensalidade obrigatória. Os acessos e ficheiros são entregues após a receção do pagamento; os ficheiros são seus e o domínio fica em seu nome.",
         "offer_cta": "Pedir um orçamento por escrito",
     },
 }
@@ -1003,7 +1003,7 @@ WEB_EXTRA = {
     "en": {
         "demos_h": "See our demo sites", "demos_p": "Six clickable demo sites, each with its own look. The businesses are fictional — this is how your site can look on a phone.",
         "demo_label": "Demo", "demo_open": "Open demo",
-        "form_h": "Send an enquiry", "form_p": "Tell us a little about your business. We reply in writing, by email, with questions or a written quote – no obligation and no sales calls. Until 31 December 2026, the first clients get 25% off our public website packages.",
+        "form_h": "Send an enquiry", "form_p": "Tell us a little about your business. We reply in writing, by email, with questions or a written quote – no obligation and no sales calls. Payment only after you approve the finished site, no deposit.",
         "f_name": "Name", "f_email": "Email", "f_biz": "Business name or current website (optional)", "f_pkg": "Package",
         "f_pkg_opts": ["Not sure yet", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Message", "f_send": "Send enquiry",
         "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by Cloudflare, which processes the submission to send the email. This site stores none of your details. Only where your visit came from stays in this browser tab until you close it and is sent with the form. No newsletter, no sharing.",
@@ -1028,7 +1028,7 @@ WEB_EXTRA = {
     "de": {
         "demos_h": "Unsere Demo-Websites ansehen", "demos_p": "Sechs klickbare Demo-Websites, jede mit eigenem Stil. Die Betriebe sind fiktiv — so kann deine Seite auf dem Handy aussehen.",
         "demo_label": "Demo", "demo_open": "Demo öffnen",
-        "form_h": "Anfrage senden", "form_p": "Erzähl uns kurz von deinem Betrieb. Wir antworten schriftlich per E-Mail mit Rückfragen oder einem Angebot – unverbindlich und ohne Werbeanrufe. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete.",
+        "form_h": "Anfrage senden", "form_p": "Erzähl uns kurz von deinem Betrieb. Wir antworten schriftlich per E-Mail mit Rückfragen oder einem Angebot – unverbindlich und ohne Werbeanrufe. Zahlung erst nach deiner Abnahme der fertigen Website, keine Anzahlung.",
         "f_name": "Name", "f_email": "E-Mail", "f_biz": "Name des Betriebs oder aktuelle Website (optional)", "f_pkg": "Paket",
         "f_pkg_opts": ["Noch unsicher", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Nachricht", "f_send": "Anfrage senden",
         "privacy": "Datenschutz: Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Das Formular wird über Cloudflare an unser Postfach zugestellt, das die Angaben zum Versand der E-Mail verarbeitet. Diese Seite speichert keine Daten von dir. Nur woher dein Besuch kam, bleibt in diesem Browser-Tab, bis du ihn schließt, und wird mit dem Formular gesendet. Kein Newsletter, keine Weitergabe.",
@@ -1053,7 +1053,7 @@ WEB_EXTRA = {
     "pt": {
         "demos_h": "Veja as nossas demos", "demos_p": "Seis sites de demonstração, cada um com o seu estilo. Os negócios são fictícios — assim pode ficar o seu site no telemóvel.",
         "demo_label": "Demo", "demo_open": "Ver demo",
-        "form_h": "Pedir orçamento", "form_p": "Conte-nos um pouco sobre o seu negócio. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
+        "form_h": "Pedir orçamento", "form_p": "Conte-nos um pouco sobre o seu negócio. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas. Pagamento apenas após a sua aceitação do site acabado, sem sinal.",
         "f_name": "Nome", "f_email": "E-mail", "f_biz": "Nome do negócio ou site atual (opcional)", "f_pkg": "Pacote",
         "f_pkg_opts": ["Ainda não sei", "Vitrine", "Atelier", "Maison", "Care"], "f_msg": "Mensagem", "f_send": "Enviar pedido",
         "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através da Cloudflare, que trata os dados para enviar o e-mail. Este site não guarda os seus dados. Só a indicação de onde veio a visita fica neste separador do navegador até o fechar e segue com o formulário. Sem newsletter, sem partilha com terceiros.",
@@ -1300,7 +1300,7 @@ def gbp_section(lang: str) -> str:
             "Cartão QR pronto a imprimir para pedir avaliações reais na loja (sem incentivos) + 5 modelos de resposta a avaliações.",
             "<strong>Pagamento na confirmação:</strong> pagamento único de 149 € na confirmação por escrito, antes da execução. Entrega em 5 dias úteis após pagamento e acesso de gestor. Se o perfil ainda não estiver verificado, o prazo conta a partir da verificação.",
         ]
-        c1_note = "Não acumulável com a oferta de lançamento de 25 %."
+        c1_note = ""
         c2_pill = "Opcional"
         c2_title = "Care Plus"
         c2_price = "49 €"
@@ -1327,7 +1327,7 @@ def gbp_section(lang: str) -> str:
             "Print-ready QR review card for genuine in-store reviews (no incentives) + 5 reply templates.",
             "<strong>Payment on confirmation:</strong> one-off €149 payment upon written confirmation, before implementation. Delivery within 5 working days after payment and manager access. If the profile isn't verified yet, the time starts once it is verified.",
         ]
-        c1_note = "Excluded from the 25% launch offer."
+        c1_note = ""
         c2_pill = "Optional"
         c2_title = "Care Plus"
         c2_price = "€49"
@@ -1353,7 +1353,7 @@ def gbp_section(lang: str) -> str:
             <h3>{esc(c1_title)}</h3>
             <div class="price-line"><span class="price-big">{esc(c1_price)}</span></div>
             <ul class="checks checks-sm">{li1}</ul>
-            <p class="note"><em>{esc(c1_note)}</em></p>
+            {('<p class="note"><em>' + esc(c1_note) + '</em></p>') if c1_note else ''}
           </article>
           <article class="product pkg">
             <span class="pill">{esc(c2_pill)}</span>
@@ -1515,9 +1515,9 @@ HERO_OFFER = {
 
 # Ads landing pages /websites/ + /pt/websites/: offer line states "no conditions" above the fold (Marketing 14.12.2026)
 HERO_OFFER_WEB = {
-    "en": HERO_OFFER["en"] + " No conditions attached.",
-    "de": HERO_OFFER["de"] + " Ohne Bedingungen.",
-    "pt": HERO_OFFER["pt"] + " Sem condições.",
+    "en": "Fixed package prices. Written quote in 24 business hours — pay only after you approve the site, no deposit.",
+    "de": "Klare Paketpreise. Schriftliches Angebot in 24 h werktags — Zahlung erst nach deiner Abnahme, keine Anzahlung.",
+    "pt": "Preços públicos fixos. Orçamento por escrito em 24 h úteis — pagamento apenas após a sua aceitação do site, sem sinal.",
 }
 
 FORM_PH = {
@@ -1532,21 +1532,21 @@ CONTACT_BOX = {
         ("Free written quote", "We reply within 24 hours with questions or a quote."),
         ("No deposit", "Payment after you approve the site. Access and files are handed over once payment is received."),
         ("Final prices", "No VAT charged – exempt under Art. 53 CIVA (Portugal)."),
-        ("Introductory offer", "Until 31 December 2026, the first clients get 25% off our public website packages. No conditions attached."),
+        ("Files and domain", "Your files and domain belong to you. No mandatory subscription."),
     ], "mail": "Prefer email? Write to"},
     "de": {"h": "So arbeiten wir mit dir", "items": [
         ("Nur schriftlich", "Alles per E-Mail: Rückfragen, Angebot und Korrekturrunden. Keine Werbeanrufe."),
         ("Kostenloses schriftliches Angebot", "Wir antworten innerhalb von 24 Stunden mit Rückfragen oder einem Angebot."),
         ("Keine Anzahlung", "Zahlung erst nach deiner Abnahme. Zugänge und Dateien erhältst du nach Zahlungseingang."),
         ("Endpreise", "Keine MwSt. – befreit nach Art. 53 CIVA (Portugal)."),
-        ("Startangebot", "Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete. Ohne Bedingungen."),
+        ("Dateien und Domain", "Dateien und Domain gehören dir. Kein Pflicht-Abo."),
     ], "mail": "Lieber direkt per E-Mail? Schreib an"},
     "pt": {"h": "Como trabalhamos consigo", "items": [
         ("Só por escrito", "Tudo por e-mail: perguntas, orçamento e rondas de revisão. Sem telefonemas."),
         ("Orçamento gratuito por escrito", "Respondemos em 24 horas com perguntas ou um orçamento."),
         ("Sem sinal", "Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento."),
         ("Preços finais", "IVA isento ao abrigo do artigo 53.º do CIVA."),
-        ("Oferta de arranque", "Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites. Sem condições."),
+        ("Ficheiros e domínio", "Os ficheiros e o domínio são seus. Sem mensalidade obrigatória."),
     ], "mail": "Prefere e-mail? Escreva para"},
 }
 
