@@ -10,7 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://desire-agency.com"
-OFFER_END_TXT = {"en": "31 December 2026", "pt": "31 de dezembro de 2026"}
 PRICES = {"vitrine": 390, "atelier": 750, "maison": 1190}
 
 
@@ -31,11 +30,11 @@ LANGS = {
   "src": "websites/index.html", "out": "calculator/index.html", "code": "en", "locale": "en-US", "htmllang": "en",
   "canonical": "/calculator/", "alt_other": ("pt-PT", "/pt/calculadora/"), "og_locale": "en_US",
   "title": "Website ROI & package calculator for small businesses in Lisbon — Desire Agency",
-  "desc": "Interactive calculator: find the right Desire Agency website package (Vitrine €390, Atelier €750, Maison €1,190), see the 25% introductory offer until 31 Dec 2026 and an example estimate of what missed enquiries could be worth. Final prices, VAT-exempt under Art. 53 CIVA.",
+  "desc": "Interactive calculator: find the right Desire Agency website package (Vitrine €390, Atelier €750, Maison €1,190) and an example estimate of what missed enquiries could be worth. Final prices, VAT-exempt under Art. 53 CIVA.",
   "skip": "Skip to content",
   "kicker": "Calculator",
   "h1": "Find your website package and see what it could be worth",
-  "lede": "Answer a few questions and get a package recommendation with the real price, including the introductory offer. The ROI figures are an example estimate based on your own numbers, never a promise.",
+  "lede": "Answer a few questions and get a package recommendation with the real price. The ROI figures are an example estimate based on your own numbers, never a promise.",
   "notice": "Example estimate only — a website does not guarantee enquiries or revenue.",
   "hero_links": [("#result", "Jump to your recommendation"), ("#pacotes", "Compare the packages"), ("#contacto", "Ask for a written quote")],
   "steps": ["Your business", "Your numbers (example estimate)", "What the site needs", "Optional extras"],
@@ -49,14 +48,14 @@ LANGS = {
   "langs_legend": "Languages on the site", "l1": "1 language", "l2": "2 or more languages",
   "menu": "Full menu, price list or booking requests", "menu_h": "A short list fits on one page. A full menu, a price list or a booking-request form gets its own page. Booking requests arrive by form or WhatsApp; a full booking system is not included and is quoted separately.",
   "pages": "More than one page", "pages_h": "For example About, gallery, several services or a map page.",
-  "extras_intro": "Not part of the introductory offer. Prices are final, no VAT charged.",
+  "extras_intro": "Prices are final, no VAT charged.",
   "gpp": "Google Profile Plus — €149 one-time", "gpp_h": "Your Google profile set up properly: categories, services, description in PT and EN, photos. No promises about ranking.",
   "care_legend": "Monthly care (optional)", "care_none": "No monthly care", "care_c": "Care — €29/month", "care_c_h": "Hosting, uptime check, small changes up to 30 min a month. Cancel with 30 days’ notice.",
   "care_p": "Care Plus — €49/month", "care_p_h": "More room for changes by email, such as prices, photos or holiday hours. Details in the written quote. Cancel with 30 days’ notice.",
-  "res_h": "Your recommendation", "from": "from", "offer_badge": "Introductory offer: −25% until 31 Dec 2026",
-  "offer_note": "The 25% applies to the website package only, with no conditions attached. Extras and monthly care are not discounted.",
-  "offer_over": "The 25% introductory offer ended on 31 December 2026, so the regular price applies.",
-  "l_pkg": "{n} (package)", "l_save": "Introductory offer −25%", "l_gpp": "Google Profile Plus", "l_once": "One-time total", "l_care": "Care", "l_careplus": "Care Plus", "l_year": "First year in total", "per_month": "/month",
+  "res_h": "Your recommendation", "from": "from", "offer_badge": "",
+  "offer_note": "",
+  "offer_over": "",
+  "l_pkg": "{n} (package)", "l_gpp": "Google Profile Plus", "l_once": "One-time total", "l_care": "Care", "l_careplus": "Care Plus", "l_year": "First year in total", "per_month": "/month",
   "cta": "Request a written quote with this summary", "cta_h": "Opens the enquiry form below with your summary filled in. You can edit it. No obligation, payment after you approve the site. Access and files are handed over once payment is received.",
   "vat": "Final prices. No VAT charged: VAT-exempt under Art. 53 CIVA (Portugal). Isento de IVA ao abrigo do art.º 53.º do CIVA.",
   "roi_h": "What your numbers add up to", "roi_calc": "{m} missed enquiries × {c}% × {v} ≈ {t} per month. This is the value of enquiries that currently go elsewhere, not a forecast.",
@@ -70,12 +69,11 @@ LANGS = {
     "atelier": {"pill": "Business site, 3–5 pages", "tag": "Up to 5 pages, one language", "p": "A good fit if you need more than one page.", "checks": ["Everything in Vitrine", "Up to 5 pages, one language", "Navigation, 404 page, shared footer", "Optional embedded map and links to your profiles"], "meta": [("Delivery", "10–14 working days"), ("Revisions", "2 rounds")]},
     "maison": {"pill": "Up to 8 pages, two languages", "tag": "Up to 8 pages, two languages", "p": "For international or tourist audiences.", "checks": ["Everything in Atelier", "Up to 8 pages, two languages with switcher", "SEO per language with hreflang"], "meta": [("Delivery", "14–21 working days"), ("Revisions", "3 rounds")]},
   },
-  "reco_flag": "Recommended for you", "offer_line": "With the introductory offer:", "ask": "Ask about {n}",
+  "reco_flag": "Recommended for you", "ask": "Ask about {n}",
   "why": {"langs": "You need two or more languages, which is what Maison is built for (two languages with switcher and SEO per language).", "menu": "A full menu, price list or booking-request page needs more than one page.", "pages": "You want more than one page.", "oneLang": "Atelier covers up to 5 pages in one language.", "one": "One clear page is enough for your needs, so Vitrine is the fastest and cheapest fit."},
   "faq_h": "Questions about the calculator",
   "faq": [("Is the recommended price final?", "The packages are “from” prices and are final prices without VAT. We confirm the exact amount in a written quote before you commit. Payment after you approve the site. Access and files are handed over once payment is received. No deposit."),
           ("Is the ROI figure a promise?", "No. It multiplies the numbers you enter and shows what the package price would be worth in customers. It is an example estimate. A website can make you easier to find and contact, but nobody can promise enquiries or revenue."),
-          ("Which parts are covered by the 25% introductory offer?", "Until 31 December 2026 the first clients get 25% off Vitrine, Atelier and Maison, with no conditions attached. Care, Care Plus and Google Profile Plus are not discounted."),
           ("Why is there no VAT on the prices?", "Desire Agency is VAT-exempt under Art. 53 CIVA (Portugal), so the prices you see are the prices you pay.")],
   "contact_h": "Send an enquiry", "contact_p": "Your calculator summary is filled in below. Add a few lines about your business. We reply in writing, by email, with questions or a written quote, with no obligation and no sales calls.",
   "thanks": "Thank you – your message was sent. We will reply by email.",
@@ -84,9 +82,9 @@ LANGS = {
   "privacy": "Privacy: we use your details only to answer your enquiry. The form is delivered to our inbox by Cloudflare, which processes the submission to send the email. This site stores none of your details, and the calculator sends nothing anywhere until you submit this form. No newsletter, no sharing.",
   "send": "Send enquiry", "legal": "/legal/", "legal_t": "Privacy", "mail": "Prefer email? Write to", "mailsub": "Enquiry%20Calculator",
   "aside_h": "How we work with you",
-  "aside": [("In writing only", "Everything by email: questions, quote and review rounds. No sales calls."), ("Free written quote", "We reply within 24 hours with questions or a quote."), ("€0 deposit", "Payment after you approve the site. Access and files are handed over once payment is received."), ("Final prices", "No VAT charged – exempt under Art. 53 CIVA (Portugal)."), ("Introductory offer", "Until 31 December 2026, the first clients get 25% off Vitrine, Atelier and Maison. No conditions attached.")],
+  "aside": [("In writing only", "Everything by email: questions, quote and review rounds. No sales calls."), ("Free written quote", "We reply within 24 hours with questions or a quote."), ("€0 deposit", "Payment after you approve the site. Access and files are handed over once payment is received."), ("Final prices", "No VAT charged – exempt under Art. 53 CIVA (Portugal)."), ("Files and domain", "Your files and domain belong to you. No mandatory subscription.")],
   "noscript": "The calculator needs JavaScript. Without it, you can still see the packages below or write to us in the form.",
-  "sum": {"head": "Calculator summary (indicative, from desire-agency.com/calculator/)", "ind": "Industry", "pkg": "Recommended package", "offer": "introductory offer until 31 Dec 2026", "langs": "Languages", "l1": "1", "l2": "2 or more", "needs": "Needs", "menu": "full menu / price list / booking requests", "pages": "more than one page", "add": "Extras", "once": "one-time", "noOffer": "not part of the offer", "none": "none", "est": "Example estimate (not a forecast)", "tail": "About my business:"},
+  "sum": {"head": "Calculator summary (indicative, from desire-agency.com/calculator/)", "ind": "Industry", "pkg": "Recommended package", "offer": "", "langs": "Languages", "l1": "1", "l2": "2 or more", "needs": "Needs", "menu": "full menu / price list / booking requests", "pages": "more than one page", "add": "Extras", "once": "one-time", "noOffer": "", "none": "none", "est": "Example estimate (not a forecast)", "tail": "About my business:"},
   "l": {"pkg": "{n} (package)", "care": "Care", "carePlus": "Care Plus", "gpp": "Google Profile Plus", "perMonth": "/month", "from": "from"},
   "nav_calc": "Calculator", "path_websites": "../websites/", "app_name": "Website ROI & package calculator",
 },
@@ -94,11 +92,11 @@ LANGS = {
   "src": "pt/websites/index.html", "out": "pt/calculadora/index.html", "code": "pt", "locale": "pt-PT", "htmllang": "pt-PT",
   "canonical": "/pt/calculadora/", "alt_other": ("en", "/calculator/"), "og_locale": "pt_PT",
   "title": "Calculadora de site e ROI para pequenos negócios em Lisboa — Desire Agency",
-  "desc": "Calculadora interativa: descubra o pacote de site da Desire Agency que serve o seu negócio (Vitrine 390 €, Atelier 750 €, Maison 1190 €), veja a oferta de arranque de 25% até 31/12/2026 e uma estimativa indicativa do valor das solicitações que perde. Preços finais, IVA isento (art.º 53.º do CIVA).",
+  "desc": "Calculadora interativa: descubra o pacote de site da Desire Agency que serve o seu negócio (Vitrine 390 €, Atelier 750 €, Maison 1190 €) e uma estimativa indicativa do valor das solicitações que perde. Preços finais, IVA isento (art.º 53.º do CIVA).",
   "skip": "Saltar para o conteúdo",
   "kicker": "Calculadora",
   "h1": "Descubra o pacote de site certo e o que pode valer",
-  "lede": "Responda a algumas perguntas e receba uma recomendação de pacote com o preço real, incluindo a oferta de arranque. Os valores de retorno são uma estimativa indicativa com base nos seus próprios números, nunca uma promessa.",
+  "lede": "Responda a algumas perguntas e receba uma recomendação de pacote com o preço real. Os valores de retorno são uma estimativa indicativa com base nos seus próprios números, nunca uma promessa.",
   "notice": "Apenas uma estimativa indicativa — um site não garante pedidos nem faturação.",
   "hero_links": [("#result", "Ir para a recomendação"), ("#pacotes", "Comparar os pacotes"), ("#contacto", "Pedir orçamento por escrito")],
   "steps": ["O seu negócio", "Os seus números (estimativa indicativa)", "O que o site precisa", "Extras opcionais"],
@@ -112,14 +110,14 @@ LANGS = {
   "langs_legend": "Idiomas do site", "l1": "1 idioma", "l2": "2 ou mais idiomas",
   "menu": "Ementa completa, lista de preços ou pedidos de marcação", "menu_h": "Uma lista curta cabe numa página. Uma ementa completa, uma lista de preços ou um formulário de pedido de marcação tem página própria. Os pedidos chegam por formulário ou WhatsApp; um sistema de marcações completo não está incluído e é orçamentado à parte.",
   "pages": "Mais do que uma página", "pages_h": "Por exemplo Sobre nós, galeria, vários serviços ou uma página com mapa.",
-  "extras_intro": "Fora da oferta de arranque. Preços finais, IVA isento.",
+  "extras_intro": "Preços finais, IVA isento.",
   "gpp": "Perfil Google Plus — 149 € (valor único)", "gpp_h": "O seu perfil Google bem configurado: categorias, serviços, descrição em PT e EN, fotografias. Sem promessas de posição.",
   "care_legend": "Manutenção mensal (opcional)", "care_none": "Sem manutenção mensal", "care_c": "Care — 29 €/mês", "care_c_h": "Alojamento, monitorização e pequenas alterações até 30 minutos por mês. Cancela com 30 dias de aviso prévio.",
   "care_p": "Care Plus — 49 €/mês", "care_p_h": "Mais margem para alterações por e-mail, como preços, fotografias ou horário de feriados. Detalhes no orçamento por escrito. Cancela com 30 dias de aviso prévio.",
-  "res_h": "A sua recomendação", "from": "a partir de", "offer_badge": "Oferta de arranque: −25% até 31/12/2026",
-  "offer_note": "Os 25% aplicam-se apenas ao pacote do site, sem condições. Extras e manutenção mensal não têm desconto.",
-  "offer_over": "A oferta de arranque de 25% terminou a 31 de dezembro de 2026, por isso aplica-se o preço normal.",
-  "l_pkg": "{n} (pacote)", "l_save": "Oferta de arranque −25%", "l_gpp": "Perfil Google Plus", "l_once": "Total único", "l_care": "Care", "l_careplus": "Care Plus", "l_year": "Total no primeiro ano", "per_month": "/mês",
+  "res_h": "A sua recomendação", "from": "a partir de", "offer_badge": "",
+  "offer_note": "",
+  "offer_over": "",
+  "l_pkg": "{n} (pacote)", "l_gpp": "Perfil Google Plus", "l_once": "Total único", "l_care": "Care", "l_careplus": "Care Plus", "l_year": "Total no primeiro ano", "per_month": "/mês",
   "cta": "Pedir orçamento por escrito com este resumo", "cta_h": "Abre o formulário abaixo com o seu resumo preenchido. Pode editá-lo. Sem compromisso, pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento.",
   "vat": "Preços finais. IVA isento ao abrigo do art.º 53.º do CIVA (Portugal). Isento de IVA ao abrigo do art.º 53.º do CIVA.",
   "roi_h": "O que os seus números dão", "roi_calc": "{m} pedidos perdidos × {c}% × {v} ≈ {t} por mês. É o valor dos pedidos que hoje vão para outro lado, não uma previsão.",
@@ -133,12 +131,11 @@ LANGS = {
     "atelier": {"pill": "Site de empresa, 3–5 páginas", "tag": "Até 5 páginas, um idioma", "p": "Indicado se precisa de mais do que uma página.", "checks": ["Tudo o que o Vitrine inclui", "Até 5 páginas, num idioma", "Navegação, página 404 e rodapé comum", "Mapa incorporado e ligações aos seus perfis (opcional)"], "meta": [("Prazo", "10–14 dias úteis"), ("Revisões", "2 rondas")]},
     "maison": {"pill": "Até 8 páginas, dois idiomas", "tag": "Até 8 páginas, dois idiomas", "p": "Para público internacional ou turístico.", "checks": ["Tudo o que o Atelier inclui", "Até 8 páginas, dois idiomas com seletor", "SEO por idioma com hreflang"], "meta": [("Prazo", "14–21 dias úteis"), ("Revisões", "3 rondas")]},
   },
-  "reco_flag": "Recomendado para si", "offer_line": "Com a oferta de arranque:", "ask": "Pedir o {n}",
+  "reco_flag": "Recomendado para si", "ask": "Pedir o {n}",
   "why": {"langs": "Precisa de dois ou mais idiomas, para o que o Maison foi pensado (dois idiomas com seletor e SEO por idioma).", "menu": "Uma ementa completa, lista de preços ou pedido de marcação precisa de mais do que uma página.", "pages": "Quer mais do que uma página.", "oneLang": "O Atelier cobre até 5 páginas num idioma.", "one": "Uma página clara chega para o que precisa, por isso o Vitrine é a opção mais rápida e mais acessível."},
   "faq_h": "Perguntas sobre a calculadora",
   "faq": [("O preço recomendado é final?", "Os pacotes têm preços “a partir de” e são preços finais, sem IVA. Confirmamos o valor exato num orçamento por escrito antes de se comprometer. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal."),
           ("O valor de retorno é uma promessa?", "Não. Multiplica os números que introduz e mostra quantos clientes equivalem ao preço do pacote. É uma estimativa indicativa. Um site pode tornar mais fácil encontrá-lo e contactá-lo, mas ninguém pode prometer pedidos nem faturação."),
-          ("O que está coberto pela oferta de arranque de 25%?", "Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto no Vitrine, no Atelier e no Maison, sem condições. O Care, o Care Plus e o Perfil Google Plus não têm desconto."),
           ("Porque é que os preços não têm IVA?", "A Desire Agency está isenta de IVA ao abrigo do art.º 53.º do CIVA (Portugal), por isso o preço que vê é o preço que paga.")],
   "contact_h": "Pedir orçamento", "contact_p": "O resumo da calculadora já está preenchido abaixo. Acrescente algumas linhas sobre o seu negócio. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas.",
   "thanks": "Obrigado – a sua mensagem foi enviada. Respondemos por e-mail.",
@@ -147,9 +144,9 @@ LANGS = {
   "privacy": "Privacidade: usamos os seus dados apenas para responder ao seu pedido. O formulário é entregue na nossa caixa de correio através da Cloudflare, que trata os dados para enviar o e-mail. Este site não guarda os seus dados e a calculadora não envia nada até submeter este formulário. Sem newsletter, sem partilha com terceiros.",
   "send": "Enviar pedido", "legal": "/pt/legal/", "legal_t": "Privacidade e dados", "mail": "Prefere e-mail? Escreva para", "mailsub": "Pedido%20Calculadora",
   "aside_h": "Como trabalhamos consigo",
-  "aside": [("Só por escrito", "Tudo por e-mail: perguntas, orçamento e rondas de revisão. Sem telefonemas."), ("Orçamento gratuito por escrito", "Respondemos em 24 horas com perguntas ou um orçamento."), ("0 € de sinal", "Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento."), ("Preços finais", "IVA isento ao abrigo do art.º 53.º do CIVA."), ("Oferta de arranque", "Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto no Vitrine, no Atelier e no Maison. Sem condições.")],
+  "aside": [("Só por escrito", "Tudo por e-mail: perguntas, orçamento e rondas de revisão. Sem telefonemas."), ("Orçamento gratuito por escrito", "Respondemos em 24 horas com perguntas ou um orçamento."), ("0 € de sinal", "Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento."), ("Preços finais", "IVA isento ao abrigo do art.º 53.º do CIVA."), ("Ficheiros e domínio", "Os ficheiros e o domínio são seus. Sem mensalidade obrigatória.")],
   "noscript": "A calculadora precisa de JavaScript. Sem ele, pode ver os pacotes abaixo ou escrever-nos no formulário.",
-  "sum": {"head": "Resumo da calculadora (indicativo, de desire-agency.com/pt/calculadora/)", "ind": "Setor", "pkg": "Pacote recomendado", "offer": "oferta de arranque até 31/12/2026", "langs": "Idiomas", "l1": "1", "l2": "2 ou mais", "needs": "Necessidades", "menu": "ementa completa / lista de preços / pedidos de marcação", "pages": "mais do que uma página", "add": "Extras", "once": "valor único", "noOffer": "fora da oferta", "none": "nenhum", "est": "Estimativa indicativa (não é uma previsão)", "tail": "Sobre o meu negócio:"},
+  "sum": {"head": "Resumo da calculadora (indicativo, de desire-agency.com/pt/calculadora/)", "ind": "Setor", "pkg": "Pacote recomendado", "offer": "", "langs": "Idiomas", "l1": "1", "l2": "2 ou mais", "needs": "Necessidades", "menu": "ementa completa / lista de preços / pedidos de marcação", "pages": "mais do que uma página", "add": "Extras", "once": "valor único", "noOffer": "", "none": "nenhum", "est": "Estimativa indicativa (não é uma previsão)", "tail": "Sobre o meu negócio:"},
   "l": {"pkg": "{n} (pacote)", "care": "Care", "carePlus": "Care Plus", "gpp": "Perfil Google Plus", "perMonth": "/mês", "from": "a partir de"},
   "nav_calc": "Calculadora", "path_websites": "../websites/", "app_name": "Calculadora de site e ROI",
 },
@@ -207,13 +204,12 @@ def build(lang):
         foot = rep1(foot, '<li><a href="./">Sites</a></li>', '<li><a href="../websites/">Sites</a></li>\n            <li><a href="./">Calculadora</a></li>')
         head = head.replace('href="../../websites/"', 'href="../../calculator/"'); foot = foot.replace('href="../../websites/"', 'href="../../calculator/"')
     pre = "../" if lang == "en" else "../../"
-    foot = rep1(foot, '<script src="%sjs/site.js" defer></script>' % pre, '<script src="%sjs/site.js" defer></script>\n  <script src="%sjs/calculator.js" defer></script>' % (pre, pre))
+    foot = rep1(foot, '<script src="%sjs/site.js" defer></script>' % pre, '<script src="%sjs/site.js" defer></script>\n  <script src="%sjs/calculator.js?v=20261231" defer></script>' % (pre, pre))
 
     # --- body
     orig = "https://desire-agency.com" + C["canonical"]
     def pk_card(key, featured=False):
         p = C["pk"][key]; price = PRICES[key]
-        offer_price = money(price * 0.75, lang)
         lis = "".join(f"<li>{E(x)}</li>" for x in p["checks"])
         meta = "".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a, b in p["meta"])
         name = key.capitalize()
@@ -224,7 +220,6 @@ def build(lang):
             <h3>{name}</h3>
             <p>{E(p['p'])}</p>
             <div class="price-line"><span class="price-from">{E(C['from'])}</span><span class="price-big">{money(price, lang)}</span></div>
-            <p class="note offer-line">{E(C['offer_line'])} <b>{offer_price}</b></p>
             <ul class="checks checks-sm">{lis}</ul>
             <dl class="pkg-meta">{meta}</dl>
           </article>"""
@@ -303,13 +298,11 @@ def build(lang):
             <div aria-live="polite">
               <p class="res-name" id="r-name">Atelier</p>
               <p class="res-tagline" id="r-tag"></p>
-              <p class="res-price"><span class="from">{E(C['from'])}</span><span class="now" id="r-now"></span><span class="old" id="r-old"></span></p>
-              <p class="res-offer" id="r-offer">{E(C['offer_badge'])}</p>
+              <p class="res-price"><span class="from">{E(C['from'])}</span><span class="now" id="r-now"></span></p>
               <ul class="res-why" id="r-why"></ul>
             </div>
             <dl class="res-lines">
               <div><dt id="l-pkg-n"></dt><dd id="l-pkg-v"></dd></div>
-              <div id="l-save"><dt>{E(C['l_save'])}</dt><dd id="l-save-v"></dd></div>
               <div id="l-gpp"><dt>{E(C['l_gpp'])}</dt><dd>{money(149, lang)}</dd></div>
               <div class="tot"><dt>{E(C['l_once'])}</dt><dd id="l-once-v"></dd></div>
               <div id="l-care"><dt id="l-care-n"></dt><dd id="l-care-v"></dd></div>
@@ -318,7 +311,6 @@ def build(lang):
             <a class="btn btn-primary" id="calc-cta" href="#contacto">{E(C['cta'])} <span class="arrow" aria-hidden="true">→</span></a>
             <p class="res-fine">{E(C['cta_h'])}</p>
             <p class="res-fine">{E(C['vat'])}</p>
-            <p class="res-fine">{E(C['offer_note'])}</p>
           </section>
           <section class="roi-card" aria-label="{E(C['roi_h'])}">
             <h3>{E(C['roi_h'])} <span class="calc-tag">{E(C['est_tag'])}</span></h3>
