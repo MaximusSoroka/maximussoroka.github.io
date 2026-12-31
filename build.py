@@ -1503,14 +1503,14 @@ def _old_home_body(lang: str, paths: dict) -> str:
 # ---------------------------------------------------------------------------
 # Focused home page + shared conversion blocks (overhaul 11.12.2026)
 # Only verified facts: public package prices, delivery times, revision rounds,
-# Art. 53 CIVA, payment after completion, Startangebot until 31.12.2026 without
-# conditions, six fictional demo sites. No invented clients, revenue or reviews.
+# Art. 53 CIVA, payment after completion,
+# six fictional demo sites. No invented clients, revenue or reviews.
 # ---------------------------------------------------------------------------
 
 HERO_OFFER = {
-    "en": "Until 31 December 2026: 25% off Vitrine, Atelier and Maison for the first clients.",
-    "de": "Bis 31. Dezember 2026: 25 % auf Vitrine, Atelier und Maison für die ersten Kunden.",
-    "pt": "Até 31 de dezembro de 2026: 25% de desconto nos pacotes Vitrine, Atelier e Maison para os primeiros clientes.",
+    "en": "Fixed package prices. Written quote in 24 business hours — pay only after you approve the site, no deposit.",
+    "de": "Klare Paketpreise. Schriftliches Angebot in 24 h werktags — Zahlung erst nach deiner Abnahme, keine Anzahlung.",
+    "pt": "Preços públicos fixos. Orçamento por escrito em 24 h úteis — pagamento apenas após a sua aceitação do site, sem sinal.",
 }
 
 # Ads landing pages /websites/ + /pt/websites/: offer line states "no conditions" above the fold (Marketing 14.12.2026)
@@ -1674,7 +1674,7 @@ HOME2 = {
         "details": "Package details", "all_pkgs": "Compare all packages",
         "faq_kicker": "FAQ", "faq_h": "Questions owners ask first",
         "faq": [
-            ("How much does a website cost?", "Vitrine (one page) from €390, Atelier (3–5 pages) from €750, Maison (up to 8 pages, two languages) from €1,190. Care is optional at €29/month. These are final prices: no VAT is charged, exempt under Art. 53 CIVA. Until 31 December 2026, the first clients get 25% off our public website packages."),
+            ("How much does a website cost?", "Vitrine (one page) from €390, Atelier (3–5 pages) from €750, Maison (up to 8 pages, two languages) from €1,190. Care is optional at €29/month. These are final prices: no VAT is charged, exempt under Art. 53 CIVA."),
             ("How long does it take?", "Vitrine 5–7 working days, Atelier 10–14, Maison 14–21. Delivery counts from the complete briefing (texts, photos, logo, access), not from the first message."),
             ("Do I pay anything upfront?", "No. You get a written quote first. Payment after you approve the site. Access and files are handed over once payment is received. No deposit."),
             ("How many changes can I ask for?", "Every package includes revision rounds: 2 for Vitrine and Atelier, 3 for Maison."),
@@ -1697,7 +1697,7 @@ HOME2 = {
         "details": "Paket-Details", "all_pkgs": "Alle Pakete vergleichen",
         "faq_kicker": "FAQ", "faq_h": "Fragen, die Inhaber zuerst stellen",
         "faq": [
-            ("Was kostet eine Website?", "Vitrine (eine Seite) ab 390 €, Atelier (3–5 Seiten) ab 750 €, Maison (bis 8 Seiten, zwei Sprachen) ab 1.190 €. Care ist optional für 29 €/Monat. Das sind Endpreise: keine MwSt., befreit nach Art. 53 CIVA. Bis 31. Dezember 2026 erhalten die ersten Kunden 25 % auf die öffentlichen Preise der Website-Pakete."),
+            ("Was kostet eine Website?", "Vitrine (eine Seite) ab 390 €, Atelier (3–5 Seiten) ab 750 €, Maison (bis 8 Seiten, zwei Sprachen) ab 1.190 €. Care ist optional für 29 €/Monat. Das sind Endpreise: keine MwSt., befreit nach Art. 53 CIVA."),
             ("Wie lange dauert es?", "Vitrine 5–7 Werktage, Atelier 10–14, Maison 14–21. Die Lieferzeit zählt ab vollständigem Briefing (Texte, Fotos, Logo, Zugänge), nicht ab der ersten Nachricht."),
             ("Zahle ich etwas im Voraus?", "Nein. Du bekommst zuerst ein schriftliches Angebot und zahlst erst, wenn die Seite fertig ist. Keine Anzahlung."),
             ("Wie viele Änderungen sind drin?", "Jedes Paket enthält Korrekturrunden: 2 bei Vitrine und Atelier, 3 bei Maison."),
@@ -1720,7 +1720,7 @@ HOME2 = {
         "details": "Detalhes do pacote", "all_pkgs": "Comparar todos os pacotes",
         "faq_kicker": "Perguntas", "faq_h": "Perguntas que os donos fazem primeiro",
         "faq": [
-            ("Quanto custa um site?", "Vitrine (uma página) desde 390 €, Atelier (3–5 páginas) desde 750 €, Maison (até 8 páginas, dois idiomas) desde 1190 €. O plano Care é opcional, por 29 €/mês. São preços finais: IVA isento ao abrigo do artigo 53.º do CIVA. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites."),
+            ("Quanto custa um site?", "Vitrine (uma página) desde 390 €, Atelier (3–5 páginas) desde 750 €, Maison (até 8 páginas, dois idiomas) desde 1190 €. O plano Care é opcional, por 29 €/mês. São preços finais: IVA isento ao abrigo do artigo 53.º do CIVA."),
             ("Quanto tempo demora?", "Vitrine 5–7 dias úteis, Atelier 10–14, Maison 14–21. O prazo conta a partir do briefing completo (textos, fotografias, logótipo, acessos), não da primeira mensagem."),
             ("Pago alguma coisa antes?", "Não. Recebe primeiro um orçamento por escrito. Pagamento após a aceitação do site pelo cliente. Os acessos e ficheiros são entregues após a receção do pagamento. Sem sinal."),
             ("Quantas alterações posso pedir?", "Cada pacote inclui rondas de revisão: 2 no Vitrine e no Atelier, 3 no Maison."),
@@ -2703,7 +2703,7 @@ This is a static site with no cookies, tracking or analytics.
 
 ## Pages (EN / DE / PT)
 
-- Home: [EN]({U("en", "home")}) · [DE]({U("de", "home")}) · [PT]({U("pt", "home")}). Desire Agency: fast, mobile-first websites for small businesses in Lisbon, in Portuguese, English or German. Prices Vitrine from €390 (5–7 working days), Atelier from €750 (10–14 working days), Maison from €1,190 (14–21 working days), Care €29/month; final prices, no VAT charged (Art. 53 CIVA, Portugal); free written quote within 24 hours; payment after you approve the site, no deposit; until 31 December 2026 the first clients get 25% off the public website packages. Six demo sites for fictional businesses, clearly labelled, a 4-step process, FAQ and links to the guides and checklists.
+- Home: [EN]({U("en", "home")}) · [DE]({U("de", "home")}) · [PT]({U("pt", "home")}). Desire Agency: fast, mobile-first websites for small businesses in Lisbon, in Portuguese, English or German. Prices Vitrine from €390 (5–7 working days), Atelier from €750 (10–14 working days), Maison from €1,190 (14–21 working days), Care €29/month; final prices, no VAT charged (Art. 53 CIVA, Portugal); free written quote within 24 hours; payment after you approve the site, no deposit. Six demo sites for fictional businesses, clearly labelled, a 4-step process, FAQ and links to the guides and checklists.
 - Websites: [EN]({U("en", "websites")}) · [DE]({U("de", "websites")}) · [PT]({U("pt", "websites")}). Website service for small businesses in Lisbon: Vitrine (one page) from €390, Atelier (3–5 pages, a good fit if you need more than one page) from €750, Maison (up to 8 pages, two languages) from €1,190, Care €29/month. Final prices. No VAT charged – exempt under Art. 53 CIVA (Portugal). Delivery times count from the complete briefing. Enquiries by contact form (delivered via Cloudflare) or email; no online payment. Payment after you approve the site. Access and files are handed over once payment is received. No deposit. Every website package includes a Google profile check at launch so name, address, hours and phone match the site, and the Website, Call and Directions buttons work. The page answers common questions on payment, ownership, revisions and optional Care, and sets out the steps after an enquiry.
 - n8n recommendation: [EN]({U("en", "n8n")}) · [DE]({U("de", "n8n")}) · [PT]({U("pt", "n8n")}). Sourced article on n8n, self-hosting, and a fair comparison with Make. Buttons go to the official n8n site.
 - Tool directory: [EN]({U("en", "directory")}) · [DE]({U("de", "directory")}) · [PT]({U("pt", "directory")}). {N_TOOLS} sourced entries (n8n listed first). Each entry has a short description, official and pricing URLs, and a price field. Where a figure was not reliably readable, it is marked unknown. schema.org JSON-LD (ItemList of SoftwareApplication) is embedded in each page, in that page's language.
@@ -2732,7 +2732,7 @@ This is a static site with no cookies, tracking or analytics.
 
 ## Machine-readable
 
-- Calculator: [EN]({SITE_URL}/calculator/) · [PT]({SITE_URL}/pt/calculadora/). Interactive website package calculator: pick industry, languages and extras, get the matching package (Vitrine from €390, Atelier from €750, Maison from €1,190) with the 25% introductory offer until 31 December 2026 on the website packages only, and an example ROI estimate that is explicitly not a promise. Final prices, no VAT charged (Art. 53 CIVA).
+- Calculator: [EN]({SITE_URL}/calculator/) · [PT]({SITE_URL}/pt/calculadora/). Interactive website package calculator: pick industry, languages and extras, get the matching package (Vitrine from €390, Atelier from €750, Maison from €1,190) and an example ROI estimate that is explicitly not a promise. Final prices, no VAT charged (Art. 53 CIVA).
 - [tools.json]({SITE_URL}/tools.json): JSON copy of all {N_TOOLS} directory entries in English, German and Portuguese, including official URLs, pricing URLs, sourced price text, and price-status. No affiliate links.
 - [sitemap.xml]({SITE_URL}/sitemap.xml): URL list for this site.
 - [robots.txt]({SITE_URL}/robots.txt): Allows indexing and points to the sitemap.

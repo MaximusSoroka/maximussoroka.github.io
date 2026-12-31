@@ -6,11 +6,11 @@ import json
 import re
 
 DATE = "2026-12-13"
-OFFER_PT = "Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites. Sem condições."
-OFFER_EN = "Until 31 December 2026, the first clients get 25% off our public website packages. No conditions attached."
+OFFER_PT = "Um site Vitrine de uma página fica pronto em 5–7 dias úteis após um briefing completo. Vê primeiro o site acabado e só paga após a sua aceitação. Sem sinal e sem mensalidade obrigatória. Os acessos e ficheiros são entregues após a receção do pagamento; os ficheiros são seus e o domínio fica em seu nome."
+OFFER_EN = "A one-page Vitrine site is ready in 5–7 working days after a complete briefing. You see the finished site first and pay only after you approve it. No deposit, no mandatory subscription. Access and files are handed over once payment is received; the files are yours and the domain is set up in your name."
 OFFER_HERO = {
-    "pt": "Até 31 de dezembro de 2026: 25% de desconto nos pacotes Vitrine, Atelier e Maison para os primeiros clientes. Sem condições.",
-    "en": "Until 31 December 2026: 25% off Vitrine, Atelier and Maison for the first clients. No conditions attached.",
+    "pt": "Preços públicos fixos. Orçamento por escrito em 24 h úteis — pagamento apenas após a sua aceitação do site, sem sinal.",
+    "en": "Fixed package prices. Written quote in 24 business hours — pay only after you approve the site, no deposit.",
 }
 VAT_NOTE = {
     "pt": "Preços finais. IVA isento ao abrigo do artigo 53.º do CIVA. Os prazos contam a partir do briefing completo (textos, fotografias, logótipo, acessos), não da primeira mensagem.",
@@ -30,10 +30,10 @@ STRIP = {
 }
 UI = {
     "pt": {"strip_h": "Porque a Desire Agency", "sit": "Situação", "sol": "Como o site resolve", "pkg_note_cta": "Pedir um orçamento por escrito",
-           "offer_h": "Oferta de arranque, até 31 de dezembro de 2026", "more": "Para saber mais", "cares_cancel": "",
+           "offer_h": "Veja primeiro, pague após a aceitação", "more": "Para saber mais", "cares_cancel": "",
            "demo_open": "Ver demo →", "demo_mark": "Demo", "root_label": "Início", "crumb": "Sites por setor"},
     "en": {"strip_h": "Why Desire Agency", "sit": "Situation", "sol": "How the site solves it", "pkg_note_cta": "Get a written quote",
-           "offer_h": "Introductory offer, until 31 December 2026", "more": "Further reading", "cares_cancel": "",
+           "offer_h": "See it first, pay after approval", "more": "Further reading", "cares_cancel": "",
            "demo_open": "Open demo →", "demo_mark": "Demo", "root_label": "Home", "crumb": "Websites by industry"},
 }
 
@@ -81,7 +81,7 @@ V = {
       ("O site fica meu?", "Sim. Os ficheiros são seus e o domínio fica registado em seu nome. Não há mensalidade obrigatória; o Care (29 €/mês) é opcional."),
     ],
     "form_h": "Pedir orçamento para o seu restaurante ou café",
-    "form_p": "Conte-nos um pouco sobre o seu restaurante ou café. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas. " + OFFER_PT.split(", os primeiros")[0] + ", os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
+    "form_p": "Conte-nos um pouco sobre o seu restaurante ou café. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas. Pagamento apenas após a sua aceitação do site acabado, sem sinal.",
     "ph": "Ex.: Tenho um café na Graça e gostava de um site com a ementa em texto, horário e pedido de reserva, também em inglês.",
     "send": "Enviar pedido de orçamento", "subject": "Novo pedido (PT) – Restaurantes",
   },
@@ -119,7 +119,7 @@ V = {
       ("Will I own the site?", "Yes. You own the files, and the domain is set up in your name. There is no mandatory monthly fee; Care (€29/month) is optional."),
     ],
     "form_h": "Get a quote for your restaurant or café",
-    "form_p": "Tell us a little about your restaurant or café. We reply in writing, by email, with questions or a written quote – no obligation and no sales calls. Until 31 December 2026, the first clients get 25% off our public website packages.",
+    "form_p": "Tell us a little about your restaurant or café. We reply in writing, by email, with questions or a written quote – no obligation and no sales calls. Payment only after you approve the finished site, no deposit.",
     "ph": "E.g. I run a café in Graça and would like a site with the menu as text, opening hours and table requests, also in English.",
     "send": "Send quote request", "subject": "New enquiry (EN) – Restaurants",
   },
@@ -163,7 +163,7 @@ V = {
       ("O site fica meu?", "Sim. Os ficheiros são seus e o domínio fica registado em seu nome. Não há mensalidade obrigatória; o Care (29 €/mês) é opcional e cancela-se com 30 dias de aviso."),
     ],
     "form_h": "Pedir orçamento para a sua barbearia ou salão",
-    "form_p": "Conte-nos um pouco sobre a sua barbearia ou salão. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas. Até 31 de dezembro de 2026, os primeiros clientes têm 25% de desconto sobre os preços públicos dos pacotes de websites.",
+    "form_p": "Conte-nos um pouco sobre a sua barbearia ou salão. Respondemos por escrito, por e-mail, com perguntas ou um orçamento – sem compromisso e sem telefonemas. Pagamento apenas após a sua aceitação do site acabado, sem sinal.",
     "ph": "Ex.: Tenho uma barbearia em Arroios e gostava de um site com serviços, preços, horário e marcação por WhatsApp.",
     "send": "Enviar pedido de orçamento", "subject": "Novo pedido (PT) – Barbearias",
   },
@@ -198,7 +198,7 @@ V = {
       ("Will I own the site?", "Yes. You own the files, and the domain is set up in your name. There is no mandatory monthly fee; Care (€29/month) is optional and can be cancelled with 30 days’ notice."),
     ],
     "form_h": "Get a quote for your barbershop or salon",
-    "form_p": "Tell us a little about your barbershop or salon. We reply in writing, by email, with questions or a written quote – no obligation and no sales calls. Until 31 December 2026, the first clients get 25% off our public website packages.",
+    "form_p": "Tell us a little about your barbershop or salon. We reply in writing, by email, with questions or a written quote – no obligation and no sales calls. Payment only after you approve the finished site, no deposit.",
     "ph": "E.g. I run a barbershop in Arroios and would like a site with services, prices, opening hours and WhatsApp booking.",
     "send": "Send quote request", "subject": "New enquiry (EN) – Barbershops",
   },
@@ -389,8 +389,8 @@ def sitemap_entries():
 def llms_lines(site: str) -> str:
     out = []
     desc = {
-        "restaurantes": ("Restaurants & cafés in Lisbon", "Landing pages for restaurants and cafés in Lisbon: menu as text, correct opening hours, English menu, table requests and map. Written quote first, payment after you approve the site (no deposit), packages Vitrine from €390, Atelier from €750, Maison from €1,190, final prices (Art. 53 CIVA), until 31 December 2026 the first clients get 25% off, FAQ and links to fictional demo sites."),
-        "barbearias": ("Barbershops & salons in Lisbon", "Landing pages for barbershops and salons in Lisbon: services and prices as text, WhatsApp booking button, opening hours, gallery. Written quote first, payment after you approve the site (no deposit), packages Vitrine from €390, Atelier from €750, Maison from €1,190, final prices (Art. 53 CIVA), until 31 December 2026 the first clients get 25% off, FAQ and a fictional demo site."),
+        "restaurantes": ("Restaurants & cafés in Lisbon", "Landing pages for restaurants and cafés in Lisbon: menu as text, correct opening hours, English menu, table requests and map. Written quote first, payment after you approve the site (no deposit), packages Vitrine from €390, Atelier from €750, Maison from €1,190, final prices (Art. 53 CIVA), FAQ and links to fictional demo sites."),
+        "barbearias": ("Barbershops & salons in Lisbon", "Landing pages for barbershops and salons in Lisbon: services and prices as text, WhatsApp booking button, opening hours, gallery. Written quote first, payment after you approve the site (no deposit), packages Vitrine from €390, Atelier from €750, Maison from €1,190, final prices (Art. 53 CIVA), FAQ and a fictional demo site."),
     }
     for k in KEYS:
         t, d = desc[k]
