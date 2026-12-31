@@ -6,7 +6,7 @@
   if (!root || !i18nEl) return;
   var T = JSON.parse(i18nEl.textContent);
   var PK = { vitrine: { n: "Vitrine", p: 390 }, atelier: { n: "Atelier", p: 750 }, maison: { n: "Maison", p: 1190 } };
-  var GPP = 149, CARE = { none: 0, care: 29, plus: 49 }, DISC = 0.25, OFFER_END = "2026-12-31";
+  var GPP = 149, CARE = { none: 0, care: 29, plus: 49 };
   var PRESETS = {
     restaurant: { v: 30, m: 10, c: 30, menu: true, pages: false },
     barbershop: { v: 25, m: 12, c: 30, menu: false, pages: false },
@@ -22,11 +22,6 @@
   function setRadio(name, val) { var e = root.querySelector('input[name="' + name + '"][value="' + val + '"]'); if (e) e.checked = true; }
   function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
 
-  function offerActive() {
-    try { return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Lisbon" }) <= OFFER_END; }
-    catch (e) { return new Date() < new Date("2027-01-01T00:00:00Z"); }
-  }
-  var OFFER = offerActive();
 
   function applyPreset(key) {
     var p = PRESETS[key]; if (!p) return;
@@ -60,7 +55,7 @@
   var last = null;
   function render() {
     var s = state(), r = recommend(s), pk = PK[r.k];
-    var price = OFFER ? pk.p * (1 - DISC) : pk.p;
+    var price = pk.p;
     var once = price + (s.gpp ? GPP : 0), monthly = CARE[s.care];
     var year1 = once + monthly * 12;
     $("c-value-o").textContent = eur(s.v);
@@ -70,14 +65,11 @@
     $("r-name").textContent = pk.n;
     $("r-tag").textContent = T.pk[r.k].tag;
     $("r-now").textContent = eur(price);
-    var old = $("r-old"); old.hidden = !OFFER; old.textContent = eur(pk.p);
-    var off = $("r-offer"); off.hidden = !OFFER;
     var why = $("r-why"); why.textContent = "";
     r.why.forEach(function (w) { var li = document.createElement("li"); li.textContent = w; why.appendChild(li); });
 
     $("l-pkg-n").textContent = fmt(T.l.pkg, { n: pk.n });
     $("l-pkg-v").textContent = eur(price);
-    $("l-save").hidden = !OFFER; $("l-save-v").textContent = "\u2212" + eur(pk.p * DISC);
     $("l-gpp").hidden = !s.gpp;
     $("l-once-v").textContent = eur(once);
     $("l-care").hidden = !monthly;
@@ -99,8 +91,6 @@
     for (var i = 0; i < cards.length; i++) {
       var k = cards[i].getAttribute("data-pkg"), on = k === r.k;
       cards[i].classList.toggle("is-reco", on);
-      var ol = cards[i].querySelector(".offer-line");
-      if (ol) { ol.hidden = !OFFER; }
     }
     var bar = $("calc-bar");
     if (bar) { $("bar-name").textContent = pk.n; $("bar-price").textContent = T.l.from + " " + eur(price); }
@@ -113,7 +103,7 @@
     var x = last, s = x.s, L = T.sum, out = [];
     out.push(L.head);
     out.push(L.ind + ": " + T.ind[s.ind]);
-    out.push(L.pkg + ": " + x.pk.n + " - " + T.l.from + " " + eur(x.price) + (OFFER ? " (" + eur(x.pk.p) + " \u2212 25%, " + L.offer + ")" : ""));
+    out.push(L.pkg + ": " + x.pk.n + " - " + T.l.from + " " + eur(x.price));
     out.push(L.langs + ": " + (s.langs === "2" ? L.l2 : L.l1));
     var ex = [];
     if (s.menu) ex.push(L.menu);
@@ -122,7 +112,7 @@
     var add = [];
     if (s.gpp) add.push(T.l.gpp + " " + eur(GPP) + " " + L.once);
     if (x.monthly) add.push((s.care === "plus" ? T.l.carePlus : T.l.care) + " " + eur(x.monthly) + T.l.perMonth);
-    out.push(L.add + ": " + (add.length ? add.join("; ") + " (" + L.noOffer + ")" : L.none));
+    out.push(L.add + ": " + (add.length ? add.join("; ") : L.none));
     out.push(L.est + ": " + fmt(T.roi.calc, { m: s.m, c: s.c, v: eur(s.v), t: eur(x.val) }));
     return out.join("\n");
   }
